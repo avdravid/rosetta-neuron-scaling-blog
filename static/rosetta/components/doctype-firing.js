@@ -52,6 +52,13 @@ const EXAMPLES = {
   ],
 };
 
+// On-screen px per CSS px: the page may be scaled with CSS `zoom` (static/css/media.css),
+// and getBoundingClientRect()/clientX are in on-screen px. 1 when the page is not zoomed.
+const pageZoom = () => {
+  const h = document.documentElement;
+  return (h.getBoundingClientRect().width / h.offsetWidth) || 1;
+};
+
 export default async function mount(stage, ctx) {
   const [d3, D] = await Promise.all([ctx.d3(), ctx.data("doctype_firing.json")]);
   stage.style.minHeight = "";
@@ -223,8 +230,9 @@ export default async function mount(stage, ctx) {
     // place it: beside the group (right if it fits, else left); centred over the plot on narrow screens
     const { xc, step, y0 } = G;   // y1 used below for narrow screens
     const rootBox = root.node().getBoundingClientRect(), svgBox = svg.node().getBoundingClientRect();
-    const sx = svgBox.left - rootBox.left, sy = svgBox.top - rootBox.top;
-    const RW = rootBox.width, pw = Math.min(360, RW - 8);
+    const z = pageZoom();
+    const sx = (svgBox.left - rootBox.left) / z, sy = (svgBox.top - rootBox.top) / z;
+    const RW = rootBox.width / z, pw = Math.min(360, RW - 8);
     pop.style("width", `${pw}px`);
     const gl = sx + xc(c) - (step - xc.bandwidth()) / 2, gr = gl + step;
     let left;

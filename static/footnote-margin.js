@@ -42,42 +42,54 @@
     }
 
     function place(ref) {
-      var text = article.getBoundingClientRect();
-      var r = ref.getBoundingClientRect();
-      var vw = document.documentElement.clientWidth;
+      // Work in page coordinates in CSS px. The page may be scaled with CSS
+      // `zoom` (static/css/media.css), where getBoundingClientRect() returns
+      // on-screen px, so divide by the scale z (1 when the page is not zoomed).
+      var html = document.documentElement;
+      var root = html.getBoundingClientRect();
+      var z = (root.width / html.offsetWidth) || 1;
+      function box(el) {
+        var b = el.getBoundingClientRect();
+        return { left: (b.left - root.left) / z, right: (b.right - root.left) / z,
+                 top: (b.top - root.top) / z, bottom: (b.bottom - root.top) / z,
+                 width: b.width / z };
+      }
+      var text = box(article);
+      var r = box(ref);
+      var vw = html.clientWidth / z;
       var room = vw - text.right - 16;
       note.classList.remove("fn-margin--pop");
       if (room >= 180) {
         var w = Math.min(300, room - 32);
         note.style.width = w + "px";
-        note.style.left = (text.right + 32 + window.scrollX) + "px";
+        note.style.left = (text.right + 32) + "px";
         var top = r.top - 3;
-        note.style.top = (top + window.scrollY) + "px";
+        note.style.top = top + "px";
         // A wide figure (l-body-outset / l-page) can reach into the margin: if the
         // note would run into one, lift it so it ends just above the figure.
         var h = note.offsetHeight;
         var noteL = text.right + 32, noteR = noteL + w;
         article.querySelectorAll(".l-body-outset, .l-page, .l-screen").forEach(function (fig) {
-          var f = fig.getBoundingClientRect();
+          var f = box(fig);
           if (f.right <= noteL || f.left >= noteR) return;      // not in the margin column
           if (f.bottom <= top || f.top >= top + h) return;      // no vertical overlap
           if (f.top >= r.top) top = Math.min(top, f.top - h - 12);   // figure below: lift
         });
-        note.style.top = (top + window.scrollY) + "px";
+        note.style.top = top + "px";
       } else {
         note.classList.add("fn-margin--pop");
         var pw = Math.min(420, text.width);
         var left = Math.max(text.left, Math.min(r.left - 24, text.right - pw));
         note.style.width = pw + "px";
-        note.style.left = (left + window.scrollX) + "px";
+        note.style.left = left + "px";
         var ptop = r.bottom + 8, ph = note.offsetHeight;
         // flip above the marker if the popover would cover a figure below it
         var hit = Array.prototype.some.call(article.querySelectorAll(".rv-figure, .l-body-outset, .l-page, .l-screen"), function (fig) {
-          var f = fig.getBoundingClientRect();
+          var f = box(fig);
           return f.top >= r.bottom && f.top < ptop + ph && f.right > left && f.left < left + pw;
         });
         if (hit) ptop = r.top - ph - 8;
-        note.style.top = (ptop + window.scrollY) + "px";
+        note.style.top = ptop + "px";
       }
     }
 

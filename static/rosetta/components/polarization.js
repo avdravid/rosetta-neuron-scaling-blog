@@ -335,8 +335,9 @@ function mountAblation(d3, ctx, stage, abl) {
     }[d.key];
     sTip.html(body).classed("is-on", true);
     const tw = sTip.node().offsetWidth;
-    sTip.style("left", `${Math.min(box.width - tw, Math.max(0, r.left - box.left + 40))}px`)
-      .style("top", `${r.top - box.top - sTip.node().offsetHeight - 6}px`);
+    const z = pageZoom();
+    sTip.style("left", `${Math.min(box.width / z - tw, Math.max(0, (r.left - box.left) / z + 40))}px`)
+      .style("top", `${(r.top - box.top) / z - sTip.node().offsetHeight - 6}px`);
   }
   function growBars() {
     if (barsShown) return;
@@ -352,6 +353,13 @@ function mountAblation(d3, ctx, stage, abl) {
 }
 
 // ---------------------------------------------------------------------------
+// On-screen px per CSS px: the page may be scaled with CSS `zoom` (static/css/media.css),
+// and getBoundingClientRect()/clientX are in on-screen px. 1 when the page is not zoomed.
+const pageZoom = () => {
+  const h = document.documentElement;
+  return (h.getBoundingClientRect().width / h.offsetWidth) || 1;
+};
+
 export default async function mount(stage, ctx) {
   const d3 = await ctx.d3();
   stage.style.minHeight = "";

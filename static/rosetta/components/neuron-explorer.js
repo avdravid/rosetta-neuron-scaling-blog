@@ -28,6 +28,13 @@ const DEFAULT_NEURON = "pythia-160m_L0_U2626";   // "Abbreviated months": one cr
 const SHOW_CONTRAST = false;   // vision "Rosetta vs. Non-Rosetta" view (Figs. 21/22): hidden for now, code and data kept
 const MAX_CTX = 5;   // always the top 5 contexts by rank
 
+// On-screen px per CSS px: the page may be scaled with CSS `zoom` (static/css/media.css),
+// and getBoundingClientRect()/clientX are in on-screen px. 1 when the page is not zoomed.
+const pageZoom = () => {
+  const h = document.documentElement;
+  return (h.getBoundingClientRect().width / h.offsetWidth) || 1;
+};
+
 export default async function mount(stage, ctx) {
   const lang = await ctx.data("examples_language.json");
   // data-mode="contrast": a standalone Rosetta vs. Non-Rosetta figure (paper Figs. 19/20 for Pythia-6.9B,
@@ -194,7 +201,7 @@ export default async function mount(stage, ctx) {
       reach.push(center - first.offsetLeft, last.offsetLeft + last.offsetWidth - center);
       if (cx == null) {
         const sr = strip.getBoundingClientRect(), pr = panel.querySelector(".ne-ctxs").getBoundingClientRect();
-        cx = sr.left - pr.left + W / 2;
+        cx = (sr.left - pr.left) / pageZoom() + W / 2;
       }
     });
     // One visible window for every row: the same half-width on both sides of the peak, so all rows
@@ -341,10 +348,11 @@ export default async function mount(stage, ctx) {
     const rr = root.getBoundingClientRect(), tr = t.getBoundingClientRect();
     tip.classList.add("is-on");
     const tw = tip.offsetWidth;
-    let x = tr.left - rr.left + tr.width / 2 - tw / 2;
-    x = Math.max(0, Math.min(rr.width - tw, x));
+    const z = pageZoom();
+    let x = (tr.left - rr.left + tr.width / 2) / z - tw / 2;
+    x = Math.max(0, Math.min(rr.width / z - tw, x));
     tip.style.left = `${x}px`;
-    tip.style.top = `${tr.top - rr.top - tip.offsetHeight - 8}px`;
+    tip.style.top = `${(tr.top - rr.top) / z - tip.offsetHeight - 8}px`;
   });
   panel.addEventListener("pointerout", (ev) => {
     if (ev.target.closest && ev.target.closest(".ne-tok")) tip.classList.remove("is-on");

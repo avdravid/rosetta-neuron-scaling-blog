@@ -105,6 +105,13 @@ function rng(seed) {
   };
 }
 
+// On-screen px per CSS px: the page may be scaled with CSS `zoom` (static/css/media.css),
+// and getBoundingClientRect()/clientX are in on-screen px. 1 when the page is not zoomed.
+const pageZoom = () => {
+  const h = document.documentElement;
+  return (h.getBoundingClientRect().width / h.offsetWidth) || 1;
+};
+
 export default async function mount(stage, ctx) {
   const data = await ctx.data("scaling_language.json");
   const curve = data.curves.find((c) => c.key === "pythia_opt");
@@ -1133,8 +1140,8 @@ export default async function mount(stage, ctx) {
     draw(performance.now());
   }
   const local = (e) => {
-    const r = canvas.getBoundingClientRect();
-    return [e.clientX - r.left, e.clientY - r.top];
+    const r = canvas.getBoundingClientRect(), z = pageZoom();
+    return [(e.clientX - r.left) / z, (e.clientY - r.top) / z];
   };
   canvas.addEventListener("pointerenter", loadPairs);
   // While the growth animation runs, test against the scale on screen (the

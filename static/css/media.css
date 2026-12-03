@@ -90,6 +90,17 @@ span.fn-tooltip    { width: calc(100vw - 2.5em); left: 0; transform: none; }
   .site-footer     { padding: 1.5em 2em; }
 }
 
+/* ---- Page scale on wide screens ----
+   On screens >= 1280px the whole page renders at 75%, the same as browser zoom
+   at 75%. Applied only at >= 1280px so every breakpoint below is already in its
+   widest state, and the layout matches real browser zoom. vw-based lengths are
+   divided by --page-zoom, because 100vw inside a zoomed page is only 75% of the
+   window. */
+@media (min-width: 1280px) {
+  html  { zoom: 0.75; }
+  :root { --page-zoom: 0.75; }
+}
+
 /* ---- Desktop (>= 1024px): full multi-column grid ---- */
 
 @media (min-width: 1024px) {
@@ -100,7 +111,7 @@ span.fn-tooltip    { width: calc(100vw - 2.5em); left: 0; transform: none; }
      (the grid below is 1104px wide at its widest fixed tracks, so without the
      clamp figures were clipped on the right below ~1100px). */
   :root {
-    --vw-in:  calc(100vw - var(--sbw, 0px));
+    --vw-in:  calc((100vw - var(--sbw, 0px)) / var(--page-zoom, 1));
     --outset: min(calc(96px + var(--col-gap)),
                   calc((var(--vw-in) - var(--text-width)) / 2 - 16px));
   }

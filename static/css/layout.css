@@ -363,7 +363,7 @@ span.fn sup a {
 
 .post-body--wide {
   grid-column:   screen;
-  width:         min(880px, 100vw - 4em);
+  width:         min(880px, 100vw / var(--page-zoom, 1) - 4em);
   justify-self:  center;
   padding-top:   2em;
 }
@@ -507,7 +507,7 @@ span.fn sup a {
 body {
   display:        flex;
   flex-direction: column;
-  min-height:     100vh;
+  min-height:     calc(100vh / var(--page-zoom, 1));
 }
 
 body > * { flex-shrink: 0; }
@@ -591,7 +591,7 @@ nav.post-toc {
   align-self:    start;
   position:      sticky;
   top:           5em;
-  max-height:    calc(100vh - 6em);
+  max-height:    calc(100vh / var(--page-zoom, 1) - 6em);
   overflow-y:    auto;
   font-size:     0.82rem;
   line-height:   1.6em;

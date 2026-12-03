@@ -336,7 +336,9 @@ export default async function mount(stage, ctx) {
     // The right margin (curve names) is wider than the left (y axis), which leaves the plot area left of the
     // column's centre. Shift the drawing right by up to half the difference, letting the svg extend past the
     // figure's right edge, but only as far as the page has room (no horizontal scroll).
-    const room = document.documentElement.clientWidth - stage.getBoundingClientRect().right - 16;
+    // getBoundingClientRect() is in on-screen px; divide by the page's CSS zoom (static/css/media.css).
+    const html = document.documentElement, z = (html.getBoundingClientRect().width / html.offsetWidth) || 1;
+    const room = (html.clientWidth - stage.getBoundingClientRect().right) / z - 16;
     const d = keyMode ? 0 : Math.round(Math.max(0, Math.min((r - l) > 0 ? (W - r - l) / 2 : 0, room)));
     return { W: W + d, H, l: l + d, r: r + d, t, b: H - bm, keyMode };
   }
