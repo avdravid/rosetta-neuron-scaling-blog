@@ -1,0 +1,63 @@
+{
+ "provenance": {
+  "source_files": [
+   "/global/home/users/amildravid/rosetta-neuron-scaling/neuron_pop.pdf p.49 Figure 38 vector markers",
+   "/global/home/users/amildravid/rosetta-neuron-scaling/plot_scale_final.ipynb dino_x / dino_y (DINOv2 series)"
+  ],
+  "method": "DINOv2 series copied from notebook (same as Fig 3b Diffusion-DINOv2). DINOv3 series digitized from PDF markers (log-log, tick-calibrated); counts rounded to integers, x rounded.",
+  "paper_figure": "PDF Fig 38 (= camera-ready Fig 40): DINOv2 vs DINOv3 Rosetta counts (diffusion matching)",
+  "checked_against_paper": "Digitized DINOv2 markers = 1608/2703/3765 (notebook) within 0.02%, so the DINOv3 digitization has the same calibration."
+ },
+ "x_label": "Model size (# MLP neurons, mean over matched models)",
+ "y_label": "# Rosetta Neurons",
+ "dinov2": {
+  "x": [
+   34816.0,
+   92832.0,
+   163904.0
+  ],
+  "R": [
+   1608,
+   2703,
+   3765
+  ],
+  "models": [
+   [
+    "pMF DiT-B/16",
+    "DINOv2 ViT-B/14"
+   ],
+   [
+    "pMF DiT-L/16",
+    "DINOv2 ViT-L/14"
+   ],
+   [
+    "pMF DiT-H/16",
+    "DINOv2 ViT-g/14"
+   ]
+  ]
+ },
+ "dinov3": {
+  "x": [
+   34810,
+   92830,
+   163910,
+   302100
+  ],
+  "R": [
+   1514,
+   2631,
+   570,
+   2217
+  ],
+  "digitized_raw_R": [
+   1513.9,
+   2630.8,
+   569.9,
+   2216.8
+  ],
+  "models": "not_found: DINOv3 model names / neuron counts are not listed in the paper or repo. First three x equal the DINOv2 x (B/L/H-scale pMF pairs); the fourth (~302,100) is consistent with (276480 Flux.2-Klein-4B + 327680)/2 but this is an inference, not data."
+ },
+ "notes": [
+  "DINOv3 is non-monotonic: 1514 -> 2631 -> 570 -> 2217. The paper calls it 'an informative failure case'."
+ ]
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  $theme_init$
+
+  $ga_script$
+
+  <link rel="icon" href="$path_prefix$static/avdravid-logo.png" type="image/png">
+  <title>$if(title)$$title$$else$Rosetta Neurons$endif$</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script defer src="$path_prefix$static/macros.js"></script>
+  <script defer src="$path_prefix$static/math-render.js"></script>
+  $if(widget_script)$$widget_script$$endif$
+
+  $web_font_include$
+  <link rel="stylesheet" href="$path_prefix$static/style.css">
+  $rosetta_head$
+  <noscript><style>.rv-try{display:none}</style></noscript>
+  <script defer src="$path_prefix$static/toc.js"></script>
+  <script defer src="$path_prefix$static/footnote-margin.js"></script>
+  $mailerlite_includes$
+
+  <link rel="alternate" type="application/rss+xml" title="Rosetta Neurons" href="/feed.xml">
+
+  $if(description)$<meta name="description" content="$description$">$endif$
+  $if(author)$<meta name="author" content="$author$">$endif$
+</head>
+<body id="top">
+
+$nav_html$
+
+<div class="post-grid">
+
+  $if(sequence_title)$
+  <div class="sequence-nav-bar">
+    Part of <a href="$path_prefix$$sequence_landing_url$">$sequence_title$</a>$if(prev_url)$$if(next_url)$ &nbsp;·&nbsp; <a href="$path_prefix$$prev_url$">← Previous</a> &nbsp;·&nbsp; <a href="$path_prefix$$next_url$">Next →</a>$else$ &nbsp;·&nbsp; <a href="$path_prefix$$prev_url$">← Previous</a>$endif$$else$$if(next_url)$ &nbsp;·&nbsp; <a href="$path_prefix$$next_url$">Next →</a>$endif$$endif$
+  </div>
+  $endif$
+
+  <div class="post-header$if(sequence_title)$$else$ post-header--standalone$endif$">
+    $if(no_title)$$else$<h1>$if(display_title)$$display_title$$else$$title$$endif$</h1>$endif$
+    $if(no_byline)$
+    $else$
+    $if(byline)$
+    <p class="byline-plain">$byline$$if(date_display)$ <span class="byline-sep" aria-hidden="true">·</span> <time datetime="$date$">$date_display$</time>$endif$</p>
+    $if(byline_note)$<p class="byline-note">$byline_note$</p>$endif$
+    $else$
+    <div class="byline">
+      $byline_html$
+      $if(date_display)$
+      <div class="byline-section">
+        <span class="byline-label">Published</span>
+        <span class="byline-value"><time datetime="$date$">$date_display$</time></span>
+      </div>
+      $endif$
+    </div>
+    $endif$
+    $endif$
+    $if(paper_url)$
+    <nav class="post-links" aria-label="Paper resources">
+      <a href="$paper_url$">Paper <span aria-hidden="true">↗</span></a>
+      $if(project_url)$<a href="$project_url$">Project Page <span aria-hidden="true">↗</span></a>$endif$
+      $if(code_url)$<a href="$code_url$">Code <span aria-hidden="true">↗</span></a>$endif$
+    </nav>
+    $endif$
+  </div>
+
+  <article class="post-body$if(wide_body)$ post-body--wide$endif$">
+$body$
+  </article>
+
+  <!-- SEQUENCE_TOC_PLACEHOLDER -->
+
+  $if(no_comments)$
+  $else$
+  <div class="comments-section">
+    <h2>Comments</h2>
+    <script>
+      (function() {
+        var theme = localStorage.getItem('theme') || 'light';
+        var s = document.createElement('script');
+        s.src = 'https://giscus.app/client.js';
+        s.setAttribute('data-repo', '$giscus_repo$');
+        s.setAttribute('data-repo-id', '$giscus_repo_id$');
+        s.setAttribute('data-category', '$giscus_category$');
+        s.setAttribute('data-category-id', '$giscus_category_id$');
+        s.setAttribute('data-mapping', 'pathname');
+        s.setAttribute('data-strict', '0');
+        s.setAttribute('data-reactions-enabled', '0');
+        s.setAttribute('data-emit-metadata', '0');
+        s.setAttribute('data-input-position', 'bottom');
+        s.setAttribute('data-theme', theme);
+        s.setAttribute('data-lang', 'en');
+        s.setAttribute('crossorigin', 'anonymous');
+        s.async = true;
+        document.currentScript.parentNode.appendChild(s);
+      })();
+    </script>
+  </div>
+  $endif$
+
+</div>
+
+$footer_html$
+
+$theme_script$
+</body>
+</html>

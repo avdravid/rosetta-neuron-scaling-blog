@@ -1,0 +1,125 @@
+{
+ "provenance": {
+  "source_files": [
+   "/global/home/users/amildravid/rosetta-neuron-scaling/neuron_pop.pdf p.8 (Fig 6a) and p.38 (Fig 28a,b) vector drawings"
+  ],
+  "method": "No data file for vocabulary-space kurtosis exists in the repo. Values recovered from the PDF vector paths: the connecting polyline vertices of each series (blue #5DA5DA = Rosetta, red #F17C79 = non-Rosetta) mapped through a linear y / log10 x calibration fitted on the gray major gridlines (calibration residual <1e-4 units). x values snap to exact MLP neuron counts (all within 0.01% in log space). Rounded to 3 decimals; y resolution is ~0.002 units per 0.01 pt.",
+  "paper_figure": "Figure 6a (Pythia), Figure 28a (OPT), Figure 28b (Qwen2.5): mean excess kurtosis of cos(W_out[u], W_U[v]) over vocab, Rosetta vs non-Rosetta; Rosetta set per scale = OPT-Pythia matches (Pythia), see paper for OPT/Qwen.",
+  "checked_against_paper": "Digitized from the paper itself (repo PDF dated Jul 2026; identical bytes to rosetta_paper/2606.pdf). Marker centers coincide with polyline vertices. No independent repo source to cross-check.",
+  "status": "digitized_from_pdf"
+ },
+ "metric": "Mean excess kurtosis of vocabulary-space projections (cosine of neuron output weight with each unembedding row)",
+ "x_label": "Model size (# MLP neurons)",
+ "families": {
+  "Pythia": {
+   "paper_figure": "Figure 6a (p.8)",
+   "models": [
+    "Pythia-160M",
+    "Pythia-410M",
+    "Pythia-1.4B",
+    "Pythia-2.8B",
+    "Pythia-6.9B",
+    "Pythia-12B"
+   ],
+   "neurons": [
+    36864,
+    98304,
+    196608,
+    393216,
+    524288,
+    737280
+   ],
+   "rosetta_mean_excess_kurtosis": [
+    3.23,
+    3.5,
+    7.5,
+    10.54,
+    14.59,
+    22.0
+   ],
+   "non_rosetta_mean_excess_kurtosis": [
+    2.73,
+    0.44,
+    0.76,
+    0.8,
+    0.89,
+    0.99
+   ],
+   "digitization": {
+    "y_resolution_per_pt": 0.25,
+    "max_calibration_residual_y": 7.105427357601002e-15
+   },
+   "note": "Paper plots Pythia-2.8B at x=393216 although its MLP has 32x10240=327680 neurons; x kept as plotted."
+  },
+  "OPT": {
+   "paper_figure": "Figure 28a (p.38)",
+   "models": [
+    "OPT-1.3B",
+    "OPT-2.7B",
+    "OPT-6.7B",
+    "OPT-13B",
+    "OPT-30B"
+   ],
+   "neurons": [
+    196608,
+    327680,
+    524288,
+    819200,
+    1376256
+   ],
+   "rosetta_mean_excess_kurtosis": [
+    7.3,
+    9.65,
+    12.7,
+    13.7,
+    19.5
+   ],
+   "non_rosetta_mean_excess_kurtosis": [
+    1.6,
+    1.53,
+    1.9,
+    1.5,
+    1.25
+   ],
+   "digitization": {
+    "y_resolution_per_pt": 0.221,
+    "max_calibration_residual_y": 8.842788479057617e-05
+   }
+  },
+  "Qwen2.5": {
+   "paper_figure": "Figure 28b (p.38)",
+   "models": [
+    "Qwen2.5-1.5B",
+    "Qwen2.5-3B",
+    "Qwen2.5-7B",
+    "Qwen2.5-14B",
+    "Qwen2.5-32B"
+   ],
+   "neurons": [
+    250880,
+    396288,
+    530432,
+    663552,
+    1769472
+   ],
+   "rosetta_mean_excess_kurtosis": [
+    3.9,
+    6.2,
+    7.0,
+    8.0,
+    14.05
+   ],
+   "non_rosetta_mean_excess_kurtosis": [
+    1.3,
+    1.49,
+    1.82,
+    3.2,
+    1.8
+   ],
+   "digitization": {
+    "y_resolution_per_pt": 0.16,
+    "max_calibration_residual_y": 5.943510068107116e-05
+   }
+  }
+ }
+}

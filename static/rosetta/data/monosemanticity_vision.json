@@ -1,0 +1,241 @@
+{
+ "provenance": {
+  "source_files": [
+   "/global/home/users/amildravid/rosetta-neuron-scaling/neuron_pop.pdf p.8 Figure 6b, p.48 Figure 36 and Table 5, p.49 Figure 37 (vector markers and error bars; Table 5 text)"
+  ],
+  "method": "No judge outputs exist on disk (searched home + scratch for monosem/judge/vlm files). Rates and 95% CI half-widths digitized from PDF marker centres and error-bar line ends (linear y, tick-calibrated); marker centres coincide with bar midpoints within 0.002. Table 5 transcribed from the PDF text layer.",
+  "paper_figure": "Fig 6b (OpenCLIP); PDF Fig 37 = camera-ready Fig 39 (DINOv2, diffusion); PDF Fig 36 = camera-ready Fig 38 (top-k sensitivity); PDF Table 5 = camera-ready Table 7",
+  "checked_against_paper": "digitized_from_pdf; markers recovered at x = 36864/98304/163840/393216/983040 (OpenCLIP), 36864/98304/163840 (DINOv2), 32768/87360/163968 (pMF) to <0.02%, confirming calibration. No independent source to recompute rates."
+ },
+ "judge": "GPT-5.4, top-20 activating images + activation maps per neuron; 5 trials x 100 neurons; 95% CI",
+ "openclip": {
+  "figure": "6b",
+  "models": [
+   "OpenCLIP ViT-B/16",
+   "ViT-L/14",
+   "ViT-H/14",
+   "ViT-bigG/14",
+   "EVA-02-CLIP-E/14"
+  ],
+  "x": [
+   36864,
+   98304,
+   163840,
+   393216,
+   983040
+  ],
+  "rosetta": {
+   "rate": [
+    0.31,
+    0.363,
+    0.367,
+    0.518,
+    0.645
+   ],
+   "ci95_half": [
+    0.043,
+    0.057,
+    0.054,
+    0.071,
+    0.084
+   ],
+   "x_digitized": [
+    36865,
+    98308,
+    163849,
+    393244,
+    983127
+   ]
+  },
+  "non_rosetta": {
+   "rate": [
+    0.225,
+    0.165,
+    0.191,
+    0.165,
+    0.09
+   ],
+   "ci95_half": [
+    0.05,
+    0.053,
+    0.092,
+    0.072,
+    0.091
+   ],
+   "x_digitized": [
+    36865,
+    98308,
+    163849,
+    393244,
+    983127
+   ]
+  }
+ },
+ "dinov2": {
+  "figure": "PDF 37 left / camera-ready 39",
+  "models": [
+   "DINOv2 ViT-B/14",
+   "ViT-L/14",
+   "ViT-g/14"
+  ],
+  "x": [
+   36864,
+   98304,
+   163840
+  ],
+  "rosetta": {
+   "rate": [
+    0.377,
+    0.402,
+    0.51
+   ],
+   "ci95_half": [
+    0.07,
+    0.076,
+    0.084
+   ],
+   "x_digitized": [
+    36866,
+    98301,
+    163827
+   ]
+  },
+  "non_rosetta": {
+   "rate": [
+    0.298,
+    0.215,
+    0.155
+   ],
+   "ci95_half": [
+    0.059,
+    0.065,
+    0.079
+   ],
+   "x_digitized": [
+    36866,
+    98301,
+    163827
+   ]
+  }
+ },
+ "diffusion": {
+  "figure": "PDF 37 right / camera-ready 39",
+  "models": [
+   "pMF DiT-B/16",
+   "DiT-L/16",
+   "DiT-H/16"
+  ],
+  "x": [
+   32768,
+   87360,
+   163968
+  ],
+  "rosetta": {
+   "rate": [
+    0.357,
+    0.442,
+    0.48
+   ],
+   "ci95_half": [
+    0.09,
+    0.11,
+    0.094
+   ],
+   "x_digitized": [
+    32765,
+    87362,
+    163984
+   ]
+  },
+  "non_rosetta": {
+   "rate": [
+    0.208,
+    0.095,
+    0.085
+   ],
+   "ci95_half": [
+    0.089,
+    0.075,
+    0.069
+   ],
+   "x_digitized": [
+    32765,
+    87362,
+    163984
+   ]
+  }
+ },
+ "topk_sensitivity": {
+  "figure": "PDF 36 / camera-ready 38",
+  "k": [
+   2,
+   5,
+   10,
+   15,
+   20,
+   50
+  ],
+  "rosetta": [
+   0.64,
+   0.52,
+   0.4,
+   0.35,
+   0.29,
+   0.27
+  ],
+  "non_rosetta": [
+   0.45,
+   0.295,
+   0.275,
+   0.215,
+   0.2,
+   0.17
+  ],
+  "note": "Model not stated in the caption. Its k=20 values (0.29 / 0.20) do not equal any Fig 6b point (OpenCLIP B/16 is 0.31 / 0.225), so it is a separate run."
+ },
+ "judge_validation_table": {
+  "table": "PDF Table 5 / camera-ready Table 7",
+  "setup": "OpenCLIP ViT-B/16; 20-image composite, predict 5 positives among 10 held-out images; 5 runs x 100 neurons; 95% CI",
+  "rows": [
+   {
+    "model": "VLM-as-a-Judge",
+    "accuracy": [
+     0.792,
+     0.032
+    ],
+    "precision": [
+     0.865,
+     0.042
+    ],
+    "recall": [
+     0.698,
+     0.038
+    ],
+    "f1": [
+     0.764,
+     0.037
+    ]
+   },
+   {
+    "model": "Chance (expected)",
+    "accuracy": [
+     0.5,
+     null
+    ],
+    "precision": [
+     0.5,
+     null
+    ],
+    "recall": [
+     0.5,
+     null
+    ],
+    "f1": [
+     0.487,
+     null
+    ]
+   }
+  ],
+  "note": "Values are [mean, 95% CI half-width]. Text says chance recall/F1 are 0.4995/0.4865; the table prints 0.500/0.487."
+ }
+}

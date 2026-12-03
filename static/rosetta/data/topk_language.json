@@ -1,0 +1,138 @@
+{
+ "provenance": {
+  "source_files": [
+   "/global/home/users/amildravid/rosetta-neuron-scaling/neuron_pop.pdf p.27 (Figure 25 left) vector markers"
+  ],
+  "method": "Digitized from the PDF: marker centres mapped through the log axes calibrated on the 1e5/5e5 x ticks and 1e4/1e5 y ticks. The k=1 series reproduces the exact Fig 3a Pythia-OPT counts within 0.3% (2606 vs 2609 ... 20338 vs 20282), which bounds the digitizing error. x positions are the Pythia-OPT pair sizes (digitized x within 0.02% of them).",
+  "paper_figure": "Figure 25 (left), Pythia-OPT top-k robustness",
+  "checked_against_paper": "digitized_from_pdf; refits of the digitized points give c/alpha = 2.18/0.679, 2.52/0.748, 6.16/0.779, 35.41/0.706 vs legend 2.20/0.68, 2.51/0.75, 6.09/0.78, 35.39/0.71."
+ },
+ "x": [
+  36864.0,
+  98304.0,
+  196608.0,
+  360448.0,
+  524288.0,
+  778240.0
+ ],
+ "pair_models_at_x": [
+  [
+   "Pythia-160M",
+   "OPT-125M"
+  ],
+  [
+   "Pythia-410M",
+   "OPT-350M"
+  ],
+  [
+   "Pythia-1.4B",
+   "OPT-1.3B"
+  ],
+  [
+   "Pythia-2.8B",
+   "OPT-2.7B"
+  ],
+  [
+   "Pythia-6.9B",
+   "OPT-6.7B"
+  ],
+  [
+   "Pythia-12B",
+   "OPT-13B"
+  ]
+ ],
+ "k1_exact": [
+  2609,
+  5418,
+  9001,
+  13686,
+  16276,
+  20282
+ ],
+ "series": [
+  {
+   "k": 1,
+   "matched_pairs_digitized": [
+    2606,
+    5431,
+    8994,
+    13727,
+    16280,
+    20338
+   ],
+   "paper_fit": {
+    "c": 2.2,
+    "alpha": 0.68
+   },
+   "recomputed_fit_from_digitized": {
+    "c": 2.1774,
+    "alpha": 0.6788,
+    "r2_log": 0.9952
+   }
+  },
+  {
+   "k": 2,
+   "matched_pairs_digitized": [
+    6989,
+    12281,
+    23591,
+    34695,
+    47378,
+    67142
+   ],
+   "paper_fit": {
+    "c": 2.51,
+    "alpha": 0.75
+   },
+   "recomputed_fit_from_digitized": {
+    "c": 2.5175,
+    "alpha": 0.7478,
+    "r2_log": 0.9946
+   }
+  },
+  {
+   "k": 5,
+   "matched_pairs_digitized": [
+    24301,
+    40244,
+    90337,
+    120645,
+    180085,
+    249591
+   ],
+   "paper_fit": {
+    "c": 6.09,
+    "alpha": 0.78
+   },
+   "recomputed_fit_from_digitized": {
+    "c": 6.159,
+    "alpha": 0.779,
+    "r2_log": 0.9858
+   }
+  },
+  {
+   "k": 10,
+   "matched_pairs_digitized": [
+    60519,
+    100969,
+    235210,
+    300449,
+    375336,
+    490230
+   ],
+   "paper_fit": {
+    "c": 35.39,
+    "alpha": 0.71
+   },
+   "recomputed_fit_from_digitized": {
+    "c": 35.3864,
+    "alpha": 0.706,
+    "r2_log": 0.9795
+   }
+  }
+ ],
+ "precision": "about +/-0.3% per point (k>1 counts are digitized, round them in labels)",
+ "discrepancies": [
+  "No source table or run output for k=2,5,10 was found in the repo or scratch; values are digitized only."
+ ]
+}

@@ -1,0 +1,217 @@
+/* js-filter: one Rosetta Neuron as a data filter (Sec 5.3 / App F).
+   Every color is a viz-theme token, so a theme flip repaints without JS.
+   Local fallbacks only where a token might be missing. */
+
+.rv-figure[data-component="js-filter"] {
+  --jsf-hue:      var(--viz-rosetta, #56a2ff);
+  --jsf-hue-text: var(--viz-rosetta-text, #155dfc);
+  --jsf-hue-tint: var(--viz-rosetta-tint, #d6e6ff);
+  --jsf-code-lh:  1.62;
+}
+
+.rv-figure[data-component="js-filter"] .jsf { position: relative; }
+.rv-figure[data-component="js-filter"] .jsf-results { position: relative; }
+.rv-figure[data-component="js-filter"] svg { display: block; overflow: visible; }
+
+/* ---- text -------------------------------------------------------------- */
+.rv-figure[data-component="js-filter"] .jsf-title {
+  font-size: var(--viz-fs-name, 14px);
+  font-weight: var(--viz-w-medium, 500);
+  fill: var(--viz-ink);
+}
+.rv-figure[data-component="js-filter"] .jsf-sub,
+.rv-figure[data-component="js-filter"] .jsf-tick {
+  font-size: var(--viz-fs-note, 13px);
+  font-weight: var(--viz-w-light, 300);
+  fill: var(--viz-ink-2);
+}
+.rv-figure[data-component="js-filter"] .jsf-rowlab {
+  font-size: var(--viz-fs-name, 14px);
+  font-weight: var(--viz-w-light, 300);
+  fill: var(--viz-ink);
+}
+.rv-figure[data-component="js-filter"] .jsf-rowlab.is-rosetta    { fill: var(--viz-rosetta-text);    font-weight: var(--viz-w-regular, 400); }
+.rv-figure[data-component="js-filter"] .jsf-rowlab.is-nonrosetta { fill: var(--viz-nonrosetta-text); font-weight: var(--viz-w-regular, 400); }
+
+.rv-figure[data-component="js-filter"] .jsf-val,
+.rv-figure[data-component="js-filter"] .jsf-pval {
+  font-size: var(--viz-fs-note, 13px);
+  font-weight: var(--viz-w-light, 300);
+  fill: var(--viz-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.rv-figure[data-component="js-filter"] .jsf-val.is-rosetta,
+.rv-figure[data-component="js-filter"] .jsf-pval.is-rosetta    { fill: var(--viz-rosetta-text);    font-weight: var(--viz-w-regular, 400); }
+.rv-figure[data-component="js-filter"] .jsf-val.is-nonrosetta,
+.rv-figure[data-component="js-filter"] .jsf-pval.is-nonrosetta { fill: var(--viz-nonrosetta-text); font-weight: var(--viz-w-regular, 400); }
+.rv-figure[data-component="js-filter"] .jsf-na {
+  font-size: 12px; font-weight: var(--viz-w-light, 300); fill: var(--viz-ink-2); opacity: 0.8;
+}
+
+/* ---- axes ---------------------------------------------------------------- */
+.rv-figure[data-component="js-filter"] .viz-axis .domain { stroke: var(--viz-spine); }
+.rv-figure[data-component="js-filter"] .jsf-spine {
+  stroke: var(--viz-spine); stroke-width: 1px; shape-rendering: crispEdges;
+}
+
+/* ---- F1 bars --------------------------------------------------------------- */
+.rv-figure[data-component="js-filter"] .jsf-bar.is-rosetta    { fill: var(--viz-rosetta); }
+.rv-figure[data-component="js-filter"] .jsf-bar.is-nonrosetta { fill: var(--viz-nonrosetta); }
+.rv-figure[data-component="js-filter"] .jsf-bar.is-base       { fill: var(--viz-baseline); }
+.rv-figure[data-component="js-filter"] .jsf-bar.is-ref {
+  fill: var(--viz-ref-fill); stroke: var(--viz-ref-edge); stroke-width: 1.25px;
+}
+
+/* ---- perplexity marks --------------------------------------------------------- */
+.rv-figure[data-component="js-filter"] .jsf-base {
+  stroke: var(--viz-null); stroke-width: 1.5px; stroke-dasharray: 4 3;
+}
+.rv-figure[data-component="js-filter"] .jsf-baselab {
+  font-size: var(--viz-fs-note, 13px); font-weight: var(--viz-w-light, 300); fill: var(--viz-null-text);
+}
+.rv-figure[data-component="js-filter"] .jsf-stem {
+  stroke-width: 1.5px; stroke-linecap: round; opacity: 1;
+}
+.rv-figure[data-component="js-filter"] .jsf-stem.is-rosetta    { stroke: var(--viz-rosetta-tint); }
+.rv-figure[data-component="js-filter"] .jsf-stem.is-nonrosetta { stroke: var(--viz-nonrosetta-tint); }
+.rv-figure[data-component="js-filter"] .jsf-stem.is-base,
+.rv-figure[data-component="js-filter"] .jsf-stem.is-ref        { stroke: var(--viz-baseline); }
+
+/* Zoomed: the stem thins to a neutral hairline (and, in JS, ends at the CI's far end) so the
+   interval reads on its own. */
+.rv-figure[data-component="js-filter"] .jsf-stem {
+  transition: stroke 300ms var(--viz-ease-in, ease-out), stroke-width 300ms var(--viz-ease-in, ease-out);
+}
+.rv-figure[data-component="js-filter"] .jsf-results.is-zoomed .jsf-stem {
+  stroke: var(--viz-baseline); stroke-width: 1px;
+}
+
+/* 95% CI: a 2px line in the series' 400 hue, no caps -- never the stem's tint */
+.rv-figure[data-component="js-filter"] .jsf-ci {
+  stroke-width: 2px; stroke-linecap: butt;
+}
+.rv-figure[data-component="js-filter"] .jsf-ci.is-rosetta    { stroke: var(--viz-rosetta); }
+.rv-figure[data-component="js-filter"] .jsf-ci.is-nonrosetta { stroke: var(--viz-nonrosetta); }
+.rv-figure[data-component="js-filter"] .jsf-ci.is-base       { stroke: var(--viz-null); }
+.rv-figure[data-component="js-filter"] .jsf-ci.is-ref        { stroke: var(--viz-ref-edge); }
+
+.rv-figure[data-component="js-filter"] .jsf-dot { stroke: var(--viz-field); stroke-width: 1.5px; }
+.rv-figure[data-component="js-filter"] .jsf-dot.is-rosetta    { fill: var(--viz-rosetta); }
+.rv-figure[data-component="js-filter"] .jsf-dot.is-nonrosetta { fill: var(--viz-nonrosetta); }
+.rv-figure[data-component="js-filter"] .jsf-dot.is-base       { fill: var(--viz-null); }
+.rv-figure[data-component="js-filter"] .jsf-dot.is-ref        { fill: var(--viz-ref-fill); stroke: var(--viz-ref-edge); }
+
+/* ---- hover / focus rows --------------------------------------------------------- */
+.rv-figure[data-component="js-filter"] .jsf-hits rect { cursor: default; outline: none; }
+.rv-figure[data-component="js-filter"] .jsf-hits rect:hover,
+.rv-figure[data-component="js-filter"] .jsf-hits rect:focus-visible {
+  fill: var(--viz-ink) !important; fill-opacity: 0.035;
+}
+.rv-figure[data-component="js-filter"] .jsf-hits rect:focus-visible {
+  stroke: var(--viz-focus); stroke-width: 2px;
+}
+.rv-figure[data-component="js-filter"] .jsf-tip { max-width: 300px; }
+
+/* ---- zoom toggle (over the perplexity title row) -------------------------------- */
+.rv-figure[data-component="js-filter"] .jsf-zoom {
+  position: absolute; z-index: 2;
+  font-family: var(--viz-font-sans); font-size: var(--viz-fs-ui, 13px); font-weight: var(--viz-w-light, 300);
+}
+/* compact height: the toggle sits in the title row, just above the "Base 6.73" label */
+.rv-figure[data-component="js-filter"] .jsf-zoom button { padding: 3px 11px; min-height: 28px; }
+
+/* ---- throughput strip --------------------------------------------------------------- */
+.rv-figure[data-component="js-filter"] .jsf-cost { margin-top: 26px; }
+.rv-figure[data-component="js-filter"] .jsf-ghost {
+  fill: none; stroke: var(--viz-rule); stroke-width: 1px;
+}
+.rv-figure[data-component="js-filter"] .jsf-cell.is-base    { fill: var(--viz-null); }
+.rv-figure[data-component="js-filter"] .jsf-cell.is-head    { fill: var(--viz-ink-2); }
+.rv-figure[data-component="js-filter"] .jsf-cell.is-rosetta { fill: var(--viz-rosetta); }
+.rv-figure[data-component="js-filter"] .jsf-stop {
+  stroke: var(--viz-rosetta); stroke-width: 1px; stroke-dasharray: 2 2; opacity: 0.9;
+}
+.rv-figure[data-component="js-filter"] .jsf-rate {
+  font-size: var(--viz-fs-note, 13px); font-weight: var(--viz-w-light, 300); fill: var(--viz-ink-2);
+}
+.rv-figure[data-component="js-filter"] .jsf-rate-n { font-weight: var(--viz-w-regular, 400); fill: var(--viz-ink); }
+.rv-figure[data-component="js-filter"] .jsf-rate.is-rosetta .jsf-rate-n { fill: var(--viz-rosetta-text); }
+.rv-figure[data-component="js-filter"] .jsf-rate-x { font-weight: var(--viz-w-medium, 500); fill: var(--viz-rosetta-text); }
+
+/* ---- retrieved code ------------------------------------------------------------------ */
+.rv-figure[data-component="js-filter"] .jsf-code { margin-top: 30px; }
+.rv-figure[data-component="js-filter"] .jsf-code[data-k="nonrosetta"] {
+  --jsf-hue:      var(--viz-nonrosetta, #ff6568);
+  --jsf-hue-text: var(--viz-nonrosetta-text, #e40016);
+  --jsf-hue-tint: var(--viz-nonrosetta-tint, #fed5d7);
+}
+.rv-figure[data-component="js-filter"] .jsf-code-top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 16px; margin-bottom: 12px;
+}
+.rv-figure[data-component="js-filter"] .jsf-code-title {
+  font-size: var(--viz-fs-name, 14px); font-weight: var(--viz-w-medium, 500); color: var(--viz-ink);
+}
+.rv-figure[data-component="js-filter"] .jsf-codeseg { font-size: var(--viz-fs-ui, 13px); }
+.rv-figure[data-component="js-filter"] .jsf-code-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  font-size: var(--viz-fs-ui, 13px); color: var(--viz-ink-2);
+  margin-bottom: 10px;
+}
+.rv-figure[data-component="js-filter"] .jsf-code-who { flex: 1 1 auto; }
+.rv-figure[data-component="js-filter"] .jsf-code-label { display: inline-flex; align-items: center; gap: 6px; }
+.rv-figure[data-component="js-filter"] .jsf-code-label-k { color: var(--viz-ink-2); }
+
+.rv-figure[data-component="js-filter"] .jsf-code-box {
+  position: relative;
+  max-height: calc(15 * var(--jsf-code-lh) * 12.5px + 30px);
+  overflow: auto;
+  background: var(--viz-field);
+  border-left: 3px solid var(--jsf-hue);
+  border-radius: 0 2px 2px 0;
+  transition: border-color var(--viz-dur-fade, 450ms) var(--viz-ease-in, ease-out);
+  outline: none;
+}
+.rv-figure[data-component="js-filter"] .jsf-code-box:focus-visible {
+  box-shadow: 0 0 0 2px var(--viz-focus);
+}
+.rv-figure[data-component="js-filter"] .jsf-code-box.has-more {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent);
+}
+.rv-figure[data-component="js-filter"] pre.jsf-pre {
+  margin: 0; border: 0; border-radius: 0; background: transparent;
+  padding: 14px 18px 16px 0;
+  font-family: var(--viz-font-mono); font-size: 12.5px; font-weight: 400;
+  line-height: var(--jsf-code-lh); color: var(--viz-ink);
+  tab-size: 4; white-space: pre; overflow: visible;
+  transition: opacity 170ms var(--viz-ease-in, ease-out), transform 170ms var(--viz-ease-in, ease-out);
+}
+.rv-figure[data-component="js-filter"] .jsf-code.is-swapping pre.jsf-pre { opacity: 0; transform: translateY(3px); }
+.rv-figure[data-component="js-filter"] .jsf-ln { display: block; }
+.rv-figure[data-component="js-filter"] .jsf-no {
+  display: inline-block; width: 4.2ch; padding-right: 1.6ch; text-align: right;
+  color: var(--viz-ink-2); opacity: 0.55; user-select: none; -webkit-user-select: none;
+}
+/* syntax tint: the neuron's own hue for keywords, weight for names, grey for the rest */
+.rv-figure[data-component="js-filter"] .t-k { color: var(--jsf-hue-text); }
+.rv-figure[data-component="js-filter"] .t-f { font-weight: 700; }
+.rv-figure[data-component="js-filter"] .t-c { color: var(--viz-ink); letter-spacing: 0.01em; }
+.rv-figure[data-component="js-filter"] .t-s,
+.rv-figure[data-component="js-filter"] .t-n { color: var(--viz-ink-2); }
+.rv-figure[data-component="js-filter"] .t-p { color: var(--viz-ink-2); }
+.rv-figure[data-component="js-filter"] .t-v { color: var(--viz-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-figure[data-component="js-filter"] pre.jsf-pre,
+  .rv-figure[data-component="js-filter"] .jsf-code-box,
+  .rv-figure[data-component="js-filter"] .jsf-stem { transition: none; }
+}
+
+/* theme helper classes (.viz .is-rosetta etc.) also set stroke; text here never wants one */
+.rv-figure[data-component="js-filter"] text { stroke: none; }
+
+@media (max-width: 719px) {
+  .rv-figure[data-component="js-filter"] .jsf-code-who { order: 3; flex-basis: 100%; }
+  .rv-figure[data-component="js-filter"] .jsf-code-label { margin-left: auto; }
+}

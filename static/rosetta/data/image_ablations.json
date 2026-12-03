@@ -1,0 +1,95 @@
+{
+ "provenance": {
+  "source_files": [
+   "/global/home/users/amildravid/rosetta-neuron-scaling/neuron_pop.pdf p.46 Figures 34 and 35 vector markers",
+   "/global/home/users/amildravid/rosetta-neuron-scaling/openclip_vitb16_quickgelu_metaclip_fullcc/run_metadata.json + best_buddies.json (1000-image run, 638 pairs)"
+  ],
+  "method": "Digitized from PDF marker centres with tick-mark calibration (x log, y linear). Counts rounded to integers (they land within 0.15 of an integer). Image counts identified as 1,10,100,1e3,1e4,2.5e4,5e4 (digitized x within 0.5% of these).",
+  "paper_figure": "PDF Fig 34 (= camera-ready Fig 36): # images ablation, pMF DiT-B/16 vs OpenCLIP ViT-B/16; PDF Fig 35 (= camera-ready Fig 37): real (ImageNet val) vs diffusion-generated images, OpenCLIP ViT-B/16 vs DINOv2 ViT-B/14",
+  "checked_against_paper": "Fig 34 count at 50k images = 708 = Fig 3b OpenCLIP B point; count at 1000 images = 638 = len(best_buddies.json) of the local 1000-image pMF-B/16 x OpenCLIP B/16 run. Fig 35: 4466/4788 = 0.933 matches text 'approximately 93%'; Jaccard 0.79-0.81 matches 'roughly 0.8'."
+ },
+ "image_count_ablation": {
+  "pair": [
+   "pMF DiT-B/16",
+   "OpenCLIP ViT-B/16"
+  ],
+  "n_images": [
+   1,
+   10,
+   100,
+   1000,
+   10000,
+   25000,
+   50000
+  ],
+  "rosetta_count": [
+   1680,
+   984,
+   589,
+   638,
+   675,
+   720,
+   708
+  ],
+  "jaccard_with_previous_scale": {
+   "n_images": [
+    10,
+    100,
+    1000,
+    10000,
+    25000,
+    50000
+   ],
+   "jaccard": [
+    0.047,
+    0.12,
+    0.228,
+    0.642,
+    0.874,
+    0.973
+   ]
+  }
+ },
+ "real_vs_generated": {
+  "pair": [
+   "OpenCLIP ViT-B/16",
+   "DINOv2 ViT-B/14"
+  ],
+  "n_images": [
+   1,
+   10,
+   100,
+   1000,
+   10000,
+   25000,
+   50000
+  ],
+  "rosetta_count_real_imagenet_val": [
+   2485,
+   2855,
+   4134,
+   4701,
+   4795,
+   4780,
+   4788
+  ],
+  "rosetta_count_diffusion_generated": [
+   2217,
+   2754,
+   3699,
+   4146,
+   4331,
+   4463,
+   4466
+  ],
+  "jaccard_real_vs_generated": [
+   0.08,
+   0.18,
+   0.403,
+   0.545,
+   0.67,
+   0.79,
+   0.81
+  ]
+ }
+}

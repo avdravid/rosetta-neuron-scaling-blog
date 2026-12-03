@@ -1,0 +1,47 @@
+{
+ "provenance": {
+  "source_files": [
+   "/global/home/users/amildravid/rosetta-neuron-scaling/language/plot_ablation_perplexity.py (ppl, err arrays)",
+   "user message in Claude session e4641349 (transcript ~/.claude/projects/-global-home-users-amildravid-rosetta-neuron-scaling/e4641349-304f-47df-b667-01e099f2caf8.jsonl) quoting the paper text",
+   "/global/home/users/amildravid/rosetta-neuron-scaling/example_neurons/gpt2/correlations/best_buddies.json (2672 Pythia-160M/GPT-2 pairs, for the per-layer counts)"
+  ],
+  "method": "Perplexities copied from the plotting script, which equals the user-quoted paper sentence: \"Ablating Rosetta Neurons raises perplexity from 12.47 to 103.80, compared with 15.75+/-0.12 for the layer-matched non-Rosetta controls.\" No ablation run output (logs/json) exists in the repo. Per-layer counts are computed from the 2672-pair Pythia-160M vs GPT-2 best-buddies file, whose size matches the stated 2,672 Rosetta neurons.",
+  "paper_figure": "Camera-ready ablation figure (task calls it Fig 30); not in the on-disk PDF.",
+  "checked_against_paper": "Not checkable against the on-disk PDF; matches the user-quoted camera-ready text exactly. The +/-0.12 is described as across 5 random layer-matched control sets; whether it is SD or CI is not stated.",
+  "status": "paper_stated_only"
+ },
+ "model": "Pythia-160M",
+ "eval": "Pile validation perplexity (lower is better)",
+ "n_neurons_total": 36864,
+ "n_ablated": 2672,
+ "rosetta_set": "Pythia-160M neurons in Pythia-GPT2 mutual best-buddy pairs",
+ "conditions": [
+  {
+   "label": "No ablation",
+   "ppl": 12.47
+  },
+  {
+   "label": "Non-Rosetta (5 random layer-matched sets)",
+   "ppl": 15.75,
+   "err": 0.12
+  },
+  {
+   "label": "Rosetta",
+   "ppl": 103.8
+  }
+ ],
+ "rosetta_per_layer_count": [
+  306,
+  84,
+  104,
+  109,
+  291,
+  274,
+  303,
+  278,
+  307,
+  218,
+  186,
+  212
+ ]
+}

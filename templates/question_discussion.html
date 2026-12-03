@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- GA_SCRIPT -->
+
+  <link rel="icon" href="/static/avdravid-logo.png" type="image/png">
+  <title>{{TITLE}}</title>
+
+  <!-- KATEX -->
+  <script defer src="/static/math-render.js"></script>
+
+  <!-- WEB_FONT -->
+
+  <link rel="stylesheet" href="/static/style.css">
+  <!-- MAILERLITE -->
+
+  <link rel="alternate" type="application/rss+xml" title="Rosetta Neurons" href="/feed.xml">
+
+  <meta name="description" content="Discussion page for open question: {{TITLE}}">
+</head>
+<body id="top">
+
+<!-- NAV -->
+
+<div class="post-grid">
+
+  <div class="post-header" style="margin-bottom:0;">
+    <div class="sequence-nav-bar" style="padding-top:0; margin-bottom:0.5em; display:flex; justify-content:space-between; align-items:baseline;">
+      <a href="/openquestions">← Open Questions</a>
+      {{SOURCE_LINK}}
+    </div>
+    <h1 style="margin-bottom:0;">{{TITLE}}</h1>
+  </div>
+
+  <article class="post-body">
+    <hr style="margin-top:0.75em; margin-bottom:1.5em;">
+    <blockquote class="oq-question-text">{{TEXT}}</blockquote>
+
+    {{DETAILS}}
+
+    {{CONTEXT_LINK}}
+
+  </article>
+
+  <div class="comments-section">
+    <h2>Discussion</h2>
+    <!-- GISCUS -->
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<!-- THEME_SCRIPT -->
+</body>
+</html>

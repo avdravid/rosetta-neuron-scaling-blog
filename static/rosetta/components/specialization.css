@@ -1,0 +1,100 @@
+/* specialization: document-type firing bars + depth heatmap.
+   Local tokens (not in viz-theme): --spz-heat-hi = the dark end of the single-hue (blue) depth ramp. */
+.rv-figure[data-component="specialization"] {
+  --spz-heat-hi: #193cb8;              /* blue-800: high end of the depth ramp on light */
+  --spz-pad: 22px;                     /* scrubber inset so end labels fit             */
+}
+[data-theme="dark"] .rv-figure[data-component="specialization"] {
+  --spz-heat-hi: #dbeafe;              /* blue-100: on dark, more = lighter            */
+}
+
+.rv-figure[data-component="specialization"] .spz { position: relative; }
+
+.rv-figure[data-component="specialization"] .spz-controls { margin-bottom: 14px; }
+
+/* title line: the state being shown, named in the hue */
+.spz-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 4px 16px; margin: 0 0 6px;
+}
+.spz-title { font-size: 17px; line-height: 1.25; font-weight: var(--viz-w-light, 300); color: var(--viz-ink); }
+.spz-model { font-weight: var(--viz-w-medium, 500); margin-right: 0.45em; font-variant-numeric: tabular-nums; }
+.spz-setname { font-weight: var(--viz-w-regular, 400); }
+.spz-key {
+  display: inline-flex; flex-wrap: wrap; gap: 4px 14px; align-items: center;
+  font-size: var(--viz-fs-note, 13px); color: var(--viz-ink-2);
+}
+.spz-keyitem { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.spz-keyitem svg { display: inline-block; overflow: visible; }
+
+.spz-svg { display: block; overflow: visible; }
+.spz-layer { transition: opacity var(--viz-dur-fade, 450ms) var(--viz-ease-in, ease-out); }
+.spz-row { outline: none; cursor: default; }
+.spz-row .spz-focus { opacity: 0; }
+.spz-row:focus-visible .spz-focus { opacity: 1; stroke: var(--viz-focus) !important; stroke-width: 2px; }
+.spz-cat { font-size: var(--viz-fs-name, 14px); }
+.spz-side text, .spz .viz-note { font-size: var(--viz-fs-note, 13px); font-weight: var(--viz-w-light, 300); }
+
+/* tooltip */
+.spz-tip { white-space: nowrap; }
+.spz-tip .spz-dim { color: var(--viz-ink-2); }
+
+/* ---- size scrubber -------------------------------------------------------- */
+.spz-scale {
+  display: flex; align-items: center; gap: 14px;
+  margin-top: 6px; padding-top: 2px;
+}
+.spz-play {
+  display: inline-flex; align-items: center; gap: 7px; flex: none;
+  min-width: 88px; justify-content: center; margin-left: auto;
+  font-family: var(--viz-font-sans); font-size: var(--viz-fs-ui, 13px);
+}
+.spz-play svg { flex: none; }
+.spz-track {
+  position: relative; flex: 1 1 auto; height: 46px; min-width: 200px;
+  cursor: pointer; touch-action: none; border-radius: 6px; outline: none;
+}
+.spz-track:focus-visible { outline: 2px solid var(--viz-focus); outline-offset: 2px; }
+.spz-rail {
+  position: absolute; left: var(--spz-pad); right: var(--spz-pad); top: 12px; height: 2px;
+  background: var(--viz-rule); border-radius: 1px;
+}
+.spz-rail-on { right: auto; background: var(--viz-ink); }
+.spz-stops { position: absolute; inset: 0; }
+.spz-stop {
+  position: absolute; top: 0; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  padding: 7px 4px 2px; pointer-events: none;
+  font: inherit; color: var(--viz-ink-2);
+}
+.spz-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--viz-page, #fff); border: 1.5px solid var(--viz-null);
+  box-sizing: border-box;
+  transition: border-color var(--viz-dur-hover, 150ms), background-color var(--viz-dur-hover, 150ms);
+}
+.spz-stop.is-past .spz-dot { border-color: var(--viz-ink); background: var(--viz-ink); }
+.spz-lab {
+  font-size: var(--viz-fs-ui, 13px); line-height: 1; font-variant-numeric: tabular-nums;
+  transition: color var(--viz-dur-hover, 150ms);
+}
+.spz-stop.is-on .spz-lab { color: var(--viz-ink); font-weight: var(--viz-w-medium, 500); }
+.spz-handle {
+  position: absolute; top: 13px; width: 16px; height: 16px; margin: -8px 0 0 -8px;
+  border-radius: 50%; background: var(--viz-ink);
+  box-shadow: 0 0 0 3px var(--viz-page, #fff), 0 1px 3px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+/* screen-reader only */
+.spz-sr {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; border: 0;
+}
+
+@media (max-width: 480px) {
+  .spz-scale { gap: 10px; }
+  .spz-play { min-width: 0; padding: 5px 10px; }
+  .spz-play span { display: none; }
+  .spz-title { font-size: 16px; }
+}

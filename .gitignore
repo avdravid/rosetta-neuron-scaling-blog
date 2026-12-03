@@ -1,0 +1,14 @@
+# build output
+build/
+
+# macOS-specific files
+.DS_Store
+
+# python
+.venv
+__pycache__/
+
+# Claude Code worktrees
+.claude
+.claude/worktrees/
+group-viz/

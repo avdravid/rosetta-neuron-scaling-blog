@@ -1,0 +1,131 @@
+{
+ "provenance": {
+  "source_files": [
+   "/global/home/users/amildravid/rosetta-neuron-scaling/neuron_pop.pdf p.27 Figure 25 right panel vector markers",
+   "/global/home/users/amildravid/rosetta-neuron-scaling/plot_scale_final.ipynb clip_x / clip_y (k=1 and x positions)"
+  ],
+  "method": "k=1 counts from the notebook; k=2,5,10 digitized from the PDF vector markers using the panel's tick marks (log-log). The PDF contains a duplicate x-shifted copy of every marker; the copy lying on the fitted line was used. Fits recomputed by OLS in log-log on the digitized values.",
+  "paper_figure": "Figure 25 right (Diffusion-OpenCLIP top-k robustness); camera-ready numbering also Fig 25",
+  "checked_against_paper": "k=1 digitized values equal notebook clip_y within 0.03%. Recomputed fits: k=1 1.13x^0.63, k=2 3.81x^0.61, k=5 9.90x^0.64 (paper 9.91), k=10 60.19x^0.56 (paper 60.21): all match to legend precision except a <=0.1% prefactor rounding difference."
+ },
+ "x_label": "Model size (# MLP neurons, mean of diffusion + OpenCLIP)",
+ "y_label": "# Matched Neuron Pairs (mutual top-k)",
+ "x": [
+  34816.0,
+  92832.0,
+  163904.0,
+  252608.0,
+  629760.0
+ ],
+ "models": [
+  [
+   "pMF DiT-B/16",
+   "OpenCLIP ViT-B/16"
+  ],
+  [
+   "pMF DiT-L/16",
+   "OpenCLIP ViT-L/14"
+  ],
+  [
+   "pMF DiT-H/16",
+   "OpenCLIP ViT-H/14"
+  ],
+  [
+   "Sana DiT-1.6B",
+   "OpenCLIP ViT-bigG/14"
+  ],
+  [
+   "Flux.2-Klein-DiT-4B",
+   "OpenCLIP EVA-02-CLIP-E/14"
+  ]
+ ],
+ "series": [
+  {
+   "k": 1,
+   "paper_fit": {
+    "c": 1.13,
+    "alpha": 0.63
+   },
+   "R": [
+    708,
+    1600,
+    2189,
+    2753,
+    4431
+   ],
+   "R_source": "notebook clip_y (exact)",
+   "digitized_R": [
+    707.9,
+    1599.7,
+    2188.6,
+    2752.5,
+    4430.2
+   ],
+   "recomputed_fit": {
+    "c": 1.1252,
+    "alpha": 0.6258,
+    "r2_log": 0.9838
+   }
+  },
+  {
+   "k": 2,
+   "paper_fit": {
+    "c": 3.81,
+    "alpha": 0.61
+   },
+   "R": [
+    2325,
+    4179,
+    5399,
+    7199,
+    13997
+   ],
+   "R_source": "digitized_from_pdf (rounded to integer; k=1 check shows <=0.03% error)",
+   "recomputed_fit": {
+    "c": 3.8078,
+    "alpha": 0.6102,
+    "r2_log": 0.993
+   }
+  },
+  {
+   "k": 5,
+   "paper_fit": {
+    "c": 9.91,
+    "alpha": 0.64
+   },
+   "R": [
+    7109,
+    16005,
+    20195,
+    29047,
+    45421
+   ],
+   "R_source": "digitized_from_pdf (rounded to integer; k=1 check shows <=0.03% error)",
+   "recomputed_fit": {
+    "c": 9.9071,
+    "alpha": 0.6365,
+    "r2_log": 0.9858
+   }
+  },
+  {
+   "k": 10,
+   "paper_fit": {
+    "c": 60.21,
+    "alpha": 0.56
+   },
+   "R": [
+    19338,
+    45956,
+    52335,
+    63368,
+    106977
+   ],
+   "R_source": "digitized_from_pdf (rounded to integer; k=1 check shows <=0.03% error)",
+   "recomputed_fit": {
+    "c": 60.1974,
+    "alpha": 0.5632,
+    "r2_log": 0.9639
+   }
+  }
+ ]
+}

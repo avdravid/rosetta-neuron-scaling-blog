@@ -1,0 +1,2672 @@
+{
+ "_meta": {
+  "generated": "2026-11-23",
+  "generator": "blog_notes/ex/build_vision.py (scratchpad)",
+  "pairs_description": "Paper Figs. 14-18: for each Rosetta pair (pMF DiT diffusion model vs OpenCLIP), 3 top-activating images, each with both models' activation maps and overlays. Tiles are cut from the paper PDF's embedded rasters (no on-disk source exists), resized to 224px JPEG.",
+  "vitl_description": "Paper Figs. 21/22: OpenCLIP ViT-L/14 Rosetta vs non-Rosetta neurons, from the on-disk top-k PNGs (224px). Includes the top-6 by rank plus every image the paper shows; paper_position gives its slot (1-6, reading order) in the figure. Paper tiles were matched to on-disk overlays by mean absolute pixel difference (tolerance MATCH_TOL=12 on 0-255).",
+  "image_paths": "Relative to static/rosetta/ (e.g. prefix with the site's /static/rosetta/ URL).",
+  "correlation": "Not displayed: the paper prints no r for vision pairs. correlation_on_disk keeps the Pearson value from the on-disk best_buddies.json for that model pair (Fig. 14 from a 1,000-image check run), as provenance only.",
+  "discrepancies": [
+   "Fig. 14b caption: DiT-B/16 L11/U610; on disk the unit matched to OpenCLIP L4/U415 is L11/U1610.",
+   "Fig. 15a (DiT-L/16 L0/U1228 vs ViT-L/14 L1/U1669) is not in openclip_vitl14_dfn2b/best_buddies.json.",
+   "Fig. 21 caption L14/U1675: the on-disk folder whose images match the figure is layer14_neuron0675.",
+   "Fig. 21 L19/U17 is labelled Rosetta in the paper but is stored under 'random' and is not a mutual top-1 pair on disk.",
+   "Fig. 14 correlations come from openclip_vitb16_quickgelu_metaclip_fullcc (run_metadata num_images=1000); this may not be the exact run behind the paper's ViT-B/16 count."
+  ],
+  "provenance": [
+   {
+    "id": "fig14a",
+    "source": "neuron_pop.pdf p.20 xref 1595",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig14b",
+    "source": "neuron_pop.pdf p.20 xref 1598",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig14c",
+    "source": "neuron_pop.pdf p.20 xref 1601",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig14d",
+    "source": "neuron_pop.pdf p.20 xref 1604",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig15a",
+    "source": "neuron_pop.pdf p.20 xref 1607",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig15b",
+    "source": "neuron_pop.pdf p.20 xref 1610",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig15c",
+    "source": "neuron_pop.pdf p.20 xref 1613",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig15d",
+    "source": "neuron_pop.pdf p.20 xref 1616",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig16a",
+    "source": "neuron_pop.pdf p.21 xref 1622",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig16b",
+    "source": "neuron_pop.pdf p.21 xref 1625",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig16c",
+    "source": "neuron_pop.pdf p.21 xref 1628",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig16d",
+    "source": "neuron_pop.pdf p.21 xref 1631",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig17a",
+    "source": "neuron_pop.pdf p.21 xref 1634",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig17b",
+    "source": "neuron_pop.pdf p.21 xref 1637",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig17c",
+    "source": "neuron_pop.pdf p.21 xref 1640",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig17d",
+    "source": "neuron_pop.pdf p.21 xref 1643",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig18a",
+    "source": "neuron_pop.pdf p.22 xref 1654",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig18b",
+    "source": "neuron_pop.pdf p.22 xref 1657",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig18c",
+    "source": "neuron_pop.pdf p.22 xref 1660",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "fig18d",
+    "source": "neuron_pop.pdf p.22 xref 1663",
+    "status": "extracted_from_pdf"
+   },
+   {
+    "id": "openclip-vitl14_L14_U1675",
+    "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer14_neuron0675",
+    "status": "found_exact"
+   },
+   {
+    "id": "openclip-vitl14_L8_U1585",
+    "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer08_neuron1585",
+    "status": "found_exact"
+   },
+   {
+    "id": "openclip-vitl14_L0_U617",
+    "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer00_neuron0617",
+    "status": "found_exact"
+   },
+   {
+    "id": "openclip-vitl14_L19_U17",
+    "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/random/layer19_neuron0017",
+    "status": "found_exact"
+   },
+   {
+    "id": "openclip-vitl14_L14_U2181",
+    "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer14_neuron2181",
+    "status": "found_exact"
+   },
+   {
+    "id": "openclip-vitl14_L8_U232",
+    "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer08_neuron0232",
+    "status": "found_exact"
+   },
+   {
+    "id": "openclip-vitl14_L0_U2089",
+    "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer00_neuron2089",
+    "status": "found_exact"
+   },
+   {
+    "id": "openclip-vitl14_L19_U837",
+    "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer19_neuron0837",
+    "status": "found_exact"
+   }
+  ],
+  "id_policy": "Displayed IDs are the paper's caption IDs: pairs use gen/disc.layer and .unit (Fig. 14b DiT-B/16 L11/U610 as captioned; gen.unit_on_disk = 1610 is provenance), ViT-L/14 units use model.unit (= unit_paper; Fig. 21 L14/U1675; unit_on_disk = 675 is provenance).",
+  "display_names": "Figs. 17-18 display the paper's Table 3 run names (Sana DiT-1.6B; Flux.2-Klein-DiT-4B with OpenCLIP EVA-02-CLIP-E/14), which the post and Fig. 7 also use; the figure captions' short forms (DiT-1.6B, DiT-4B, OpenCLIP ViT-4.4B) are kept in display_paper_caption.",
+  "labels": "Concept labels for the pairs (field 'label') were written for the blog by looking at each pair's three top images and activation maps; the paper's figures do not label them."
+ },
+ "pairs": [
+  {
+   "id": "fig14a",
+   "figure": "14a",
+   "gen": {
+    "display": "DiT-B/16",
+    "family": "pMF DiT (diffusion)",
+    "layer": 7,
+    "unit": 879
+   },
+   "disc": {
+    "display": "OpenCLIP ViT-B/16",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 7,
+    "unit": 1879
+   },
+   "best_buddy_record": {
+    "correlation": 0.5768,
+    "pmf_layer_idx": 7,
+    "pmf_layer_name": "pmf_shared_07",
+    "pmf_neuron": 879,
+    "file": "openclip_vitb16_quickgelu_metaclip_fullcc/best_buddies.json"
+   },
+   "note": null,
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig14a_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig14a_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig14a_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig14a_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig14a_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig14a_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig14a_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig14a_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig14a_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig14a_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig14a_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig14a_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig14a_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig14a_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig14a_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 20,
+    "xref": 1595,
+    "pdf_rect_pt": [
+     140.1,
+     72.0,
+     298.5,
+     187.4
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     286,
+     285
+    ]
+   },
+   "correlation_on_disk": 0.5768,
+   "label": "Car and bus windows"
+  },
+  {
+   "id": "fig14b",
+   "figure": "14b",
+   "gen": {
+    "display": "DiT-B/16",
+    "family": "pMF DiT (diffusion)",
+    "layer": 11,
+    "unit": 610,
+    "unit_on_disk": 1610
+   },
+   "disc": {
+    "display": "OpenCLIP ViT-B/16",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 4,
+    "unit": 415
+   },
+   "best_buddy_record": {
+    "correlation": 0.5248,
+    "pmf_layer_idx": 11,
+    "pmf_layer_name": "pmf_u_03",
+    "pmf_neuron": 1610,
+    "file": "openclip_vitb16_quickgelu_metaclip_fullcc/best_buddies.json"
+   },
+   "note": "on disk the matched DiT unit is L11/U1610 (pmf_u_03); paper caption says L11/U610",
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig14b_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig14b_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig14b_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig14b_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig14b_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig14b_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig14b_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig14b_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig14b_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig14b_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig14b_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig14b_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig14b_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig14b_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig14b_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 20,
+    "xref": 1598,
+    "pdf_rect_pt": [
+     313.5,
+     72.0,
+     471.9,
+     187.4
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     287,
+     285
+    ]
+   },
+   "correlation_on_disk": 0.5248,
+   "label": "Grass"
+  },
+  {
+   "id": "fig14c",
+   "figure": "14c",
+   "gen": {
+    "display": "DiT-B/16",
+    "family": "pMF DiT (diffusion)",
+    "layer": 11,
+    "unit": 1641
+   },
+   "disc": {
+    "display": "OpenCLIP ViT-B/16",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 4,
+    "unit": 730
+   },
+   "best_buddy_record": {
+    "correlation": 0.5462,
+    "pmf_layer_idx": 11,
+    "pmf_layer_name": "pmf_u_03",
+    "pmf_neuron": 1641,
+    "file": "openclip_vitb16_quickgelu_metaclip_fullcc/best_buddies.json"
+   },
+   "note": null,
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig14c_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig14c_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig14c_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig14c_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig14c_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig14c_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig14c_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig14c_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig14c_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig14c_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig14c_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig14c_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig14c_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig14c_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig14c_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 20,
+    "xref": 1601,
+    "pdf_rect_pt": [
+     140.1,
+     219.3,
+     298.5,
+     334.7
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     287,
+     284
+    ]
+   },
+   "correlation_on_disk": 0.5462,
+   "label": "Fur"
+  },
+  {
+   "id": "fig14d",
+   "figure": "14d",
+   "gen": {
+    "display": "DiT-B/16",
+    "family": "pMF DiT (diffusion)",
+    "layer": 10,
+    "unit": 1516
+   },
+   "disc": {
+    "display": "OpenCLIP ViT-B/16",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 4,
+    "unit": 689
+   },
+   "best_buddy_record": {
+    "correlation": 0.6676,
+    "pmf_layer_idx": 10,
+    "pmf_layer_name": "pmf_u_02",
+    "pmf_neuron": 1516,
+    "file": "openclip_vitb16_quickgelu_metaclip_fullcc/best_buddies.json"
+   },
+   "note": null,
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig14d_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig14d_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig14d_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig14d_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig14d_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig14d_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig14d_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig14d_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig14d_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig14d_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig14d_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig14d_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig14d_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig14d_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig14d_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 20,
+    "xref": 1604,
+    "pdf_rect_pt": [
+     313.5,
+     219.3,
+     471.9,
+     334.7
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     286,
+     286
+    ]
+   },
+   "correlation_on_disk": 0.6676,
+   "label": "Bokeh"
+  },
+  {
+   "id": "fig15a",
+   "figure": "15a",
+   "gen": {
+    "display": "DiT-L/16",
+    "family": "pMF DiT (diffusion)",
+    "layer": 0,
+    "unit": 1228
+   },
+   "disc": {
+    "display": "OpenCLIP ViT-L/14",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 1,
+    "unit": 1669
+   },
+   "best_buddy_record": null,
+   "note": "disc unit L1/U1669 not among the 1600 mutual-top-1 pairs in openclip_vitl14_dfn2b/best_buddies.json",
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig15a_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig15a_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig15a_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig15a_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig15a_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig15a_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig15a_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig15a_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig15a_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig15a_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig15a_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig15a_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig15a_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig15a_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig15a_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 20,
+    "xref": 1607,
+    "pdf_rect_pt": [
+     140.1,
+     410.4,
+     298.5,
+     525.8
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     286,
+     285
+    ]
+   },
+   "correlation_on_disk": null,
+   "label": "Bottom edge of the image"
+  },
+  {
+   "id": "fig15b",
+   "figure": "15b",
+   "gen": {
+    "display": "DiT-L/16",
+    "family": "pMF DiT (diffusion)",
+    "layer": 31,
+    "unit": 15
+   },
+   "disc": {
+    "display": "OpenCLIP ViT-L/14",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 0,
+    "unit": 1207
+   },
+   "best_buddy_record": {
+    "correlation": 0.768,
+    "pmf_layer_idx": 31,
+    "pmf_layer_name": "pmf_u_07",
+    "pmf_neuron": 15,
+    "file": "openclip_vitl14_dfn2b/best_buddies.json"
+   },
+   "note": null,
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig15b_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig15b_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig15b_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig15b_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig15b_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig15b_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig15b_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig15b_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig15b_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig15b_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig15b_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig15b_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig15b_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig15b_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig15b_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 20,
+    "xref": 1610,
+    "pdf_rect_pt": [
+     313.5,
+     410.4,
+     471.9,
+     525.8
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     286,
+     285
+    ]
+   },
+   "correlation_on_disk": 0.768,
+   "label": "Red and orange backgrounds"
+  },
+  {
+   "id": "fig15c",
+   "figure": "15c",
+   "gen": {
+    "display": "DiT-L/16",
+    "family": "pMF DiT (diffusion)",
+    "layer": 31,
+    "unit": 1752
+   },
+   "disc": {
+    "display": "OpenCLIP ViT-L/14",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 0,
+    "unit": 3894
+   },
+   "best_buddy_record": {
+    "correlation": 0.8253,
+    "pmf_layer_idx": 31,
+    "pmf_layer_name": "pmf_u_07",
+    "pmf_neuron": 1752,
+    "file": "openclip_vitl14_dfn2b/best_buddies.json"
+   },
+   "note": null,
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig15c_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig15c_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig15c_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig15c_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig15c_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig15c_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig15c_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig15c_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig15c_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig15c_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig15c_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig15c_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig15c_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig15c_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig15c_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 20,
+    "xref": 1613,
+    "pdf_rect_pt": [
+     140.1,
+     557.7,
+     298.5,
+     673.1
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     286,
+     285
+    ]
+   },
+   "correlation_on_disk": 0.8253,
+   "label": "Light blue backgrounds"
+  },
+  {
+   "id": "fig15d",
+   "figure": "15d",
+   "gen": {
+    "display": "DiT-L/16",
+    "family": "pMF DiT (diffusion)",
+    "layer": 31,
+    "unit": 816
+   },
+   "disc": {
+    "display": "OpenCLIP ViT-L/14",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 0,
+    "unit": 2394
+   },
+   "best_buddy_record": {
+    "correlation": 0.8047,
+    "pmf_layer_idx": 31,
+    "pmf_layer_name": "pmf_u_07",
+    "pmf_neuron": 816,
+    "file": "openclip_vitl14_dfn2b/best_buddies.json"
+   },
+   "note": null,
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig15d_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig15d_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig15d_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig15d_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig15d_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig15d_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig15d_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig15d_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig15d_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig15d_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig15d_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig15d_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig15d_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig15d_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig15d_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 20,
+    "xref": 1616,
+    "pdf_rect_pt": [
+     313.5,
+     557.7,
+     471.9,
+     673.1
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     287,
+     285
+    ]
+   },
+   "correlation_on_disk": 0.8047,
+   "label": "Green"
+  },
+  {
+   "id": "fig16a",
+   "figure": "16a",
+   "gen": {
+    "display": "DiT-H/16",
+    "family": "pMF DiT (diffusion)",
+    "layer": 45,
+    "unit": 1346
+   },
+   "disc": {
+    "display": "OpenCLIP ViT-H/14",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 1,
+    "unit": 3383
+   },
+   "best_buddy_record": {
+    "correlation": 0.6882,
+    "pmf_layer_idx": 45,
+    "pmf_layer_name": "pmf_u_05",
+    "pmf_neuron": 1346,
+    "file": "openclip_vith14_laion2b_s32b_b79k copy/best_buddies.json"
+   },
+   "note": null,
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig16a_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig16a_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig16a_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig16a_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig16a_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig16a_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig16a_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig16a_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig16a_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig16a_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig16a_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig16a_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig16a_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig16a_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig16a_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 21,
+    "xref": 1622,
+    "pdf_rect_pt": [
+     140.1,
+     72.0,
+     298.5,
+     187.4
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     288,
+     285
+    ]
+   },
+   "correlation_on_disk": 0.6882,
+   "label": "Pale backgrounds"
+  },
+  {
+   "id": "fig16b",
+   "figure": "16b",
+   "gen": {
+    "display": "DiT-H/16",
+    "family": "pMF DiT (diffusion)",
+    "layer": 47,
+    "unit": 1097
+   },
+   "disc": {
+    "display": "OpenCLIP ViT-H/14",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 1,
+    "unit": 4324
+   },
+   "best_buddy_record": {
+    "correlation": 0.7516,
+    "pmf_layer_idx": 47,
+    "pmf_layer_name": "pmf_u_07",
+    "pmf_neuron": 1097,
+    "file": "openclip_vith14_laion2b_s32b_b79k copy/best_buddies.json"
+   },
+   "note": null,
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig16b_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig16b_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig16b_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig16b_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig16b_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig16b_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig16b_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig16b_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig16b_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig16b_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig16b_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig16b_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig16b_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig16b_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig16b_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 21,
+    "xref": 1625,
+    "pdf_rect_pt": [
+     313.5,
+     72.0,
+     471.9,
+     187.4
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     287,
+     286
+    ]
+   },
+   "correlation_on_disk": 0.7516,
+   "label": "Honeycomb texture"
+  },
+  {
+   "id": "fig16c",
+   "figure": "16c",
+   "gen": {
+    "display": "DiT-H/16",
+    "family": "pMF DiT (diffusion)",
+    "layer": 47,
+    "unit": 1230
+   },
+   "disc": {
+    "display": "OpenCLIP ViT-H/14",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 0,
+    "unit": 3495
+   },
+   "best_buddy_record": {
+    "correlation": 0.6605,
+    "pmf_layer_idx": 47,
+    "pmf_layer_name": "pmf_u_07",
+    "pmf_neuron": 1230,
+    "file": "openclip_vith14_laion2b_s32b_b79k copy/best_buddies.json"
+   },
+   "note": null,
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig16c_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig16c_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig16c_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig16c_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig16c_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig16c_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig16c_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig16c_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig16c_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig16c_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig16c_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig16c_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig16c_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig16c_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig16c_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 21,
+    "xref": 1628,
+    "pdf_rect_pt": [
+     140.1,
+     219.3,
+     298.5,
+     334.7
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     287,
+     285
+    ]
+   },
+   "correlation_on_disk": 0.6605,
+   "label": "Sky"
+  },
+  {
+   "id": "fig16d",
+   "figure": "16d",
+   "gen": {
+    "display": "DiT-H/16",
+    "family": "pMF DiT (diffusion)",
+    "layer": 47,
+    "unit": 300
+   },
+   "disc": {
+    "display": "OpenCLIP ViT-H/14",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 0,
+    "unit": 477
+   },
+   "best_buddy_record": {
+    "correlation": 0.7745,
+    "pmf_layer_idx": 47,
+    "pmf_layer_name": "pmf_u_07",
+    "pmf_neuron": 300,
+    "file": "openclip_vith14_laion2b_s32b_b79k copy/best_buddies.json"
+   },
+   "note": null,
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig16d_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig16d_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig16d_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig16d_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig16d_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig16d_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig16d_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig16d_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig16d_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig16d_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig16d_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig16d_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig16d_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig16d_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig16d_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 21,
+    "xref": 1631,
+    "pdf_rect_pt": [
+     313.5,
+     219.3,
+     471.9,
+     334.7
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     287,
+     285
+    ]
+   },
+   "correlation_on_disk": 0.7745,
+   "label": "Black"
+  },
+  {
+   "id": "fig17a",
+   "figure": "17a",
+   "gen": {
+    "display": "Sana DiT-1.6B",
+    "family": "Sana DiT",
+    "layer": 44,
+    "unit": 2447,
+    "display_paper_caption": "DiT-1.6B"
+   },
+   "disc": {
+    "display": "OpenCLIP ViT-bigG/14",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 29,
+    "unit": 2762
+   },
+   "best_buddy_record": null,
+   "note": "no best_buddies.json on disk for this model pair",
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig17a_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig17a_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig17a_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig17a_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig17a_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig17a_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig17a_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig17a_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig17a_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig17a_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig17a_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig17a_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig17a_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig17a_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig17a_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 21,
+    "xref": 1634,
+    "pdf_rect_pt": [
+     140.1,
+     410.4,
+     298.5,
+     525.8
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     286,
+     284
+    ]
+   },
+   "correlation_on_disk": null,
+   "label": "Underwater scenes"
+  },
+  {
+   "id": "fig17b",
+   "figure": "17b",
+   "gen": {
+    "display": "Sana DiT-1.6B",
+    "family": "Sana DiT",
+    "layer": 12,
+    "unit": 2668,
+    "display_paper_caption": "DiT-1.6B"
+   },
+   "disc": {
+    "display": "OpenCLIP ViT-bigG/14",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 20,
+    "unit": 203
+   },
+   "best_buddy_record": null,
+   "note": "no best_buddies.json on disk for this model pair",
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig17b_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig17b_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig17b_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig17b_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig17b_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig17b_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig17b_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig17b_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig17b_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig17b_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig17b_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig17b_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig17b_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig17b_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig17b_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 21,
+    "xref": 1637,
+    "pdf_rect_pt": [
+     313.5,
+     410.4,
+     471.9,
+     525.8
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     286,
+     285
+    ]
+   },
+   "correlation_on_disk": null,
+   "label": "Ground beneath objects"
+  },
+  {
+   "id": "fig17c",
+   "figure": "17c",
+   "gen": {
+    "display": "Sana DiT-1.6B",
+    "family": "Sana DiT",
+    "layer": 6,
+    "unit": 3382,
+    "display_paper_caption": "DiT-1.6B"
+   },
+   "disc": {
+    "display": "OpenCLIP ViT-bigG/14",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 39,
+    "unit": 7045
+   },
+   "best_buddy_record": null,
+   "note": "no best_buddies.json on disk for this model pair",
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig17c_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig17c_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig17c_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig17c_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig17c_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig17c_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig17c_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig17c_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig17c_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig17c_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig17c_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig17c_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig17c_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig17c_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig17c_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 21,
+    "xref": 1640,
+    "pdf_rect_pt": [
+     140.1,
+     557.7,
+     298.5,
+     673.1
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     286,
+     285
+    ]
+   },
+   "correlation_on_disk": null,
+   "label": "Neckties"
+  },
+  {
+   "id": "fig17d",
+   "figure": "17d",
+   "gen": {
+    "display": "Sana DiT-1.6B",
+    "family": "Sana DiT",
+    "layer": 9,
+    "unit": 2940,
+    "display_paper_caption": "DiT-1.6B"
+   },
+   "disc": {
+    "display": "OpenCLIP ViT-bigG/14",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 28,
+    "unit": 2265
+   },
+   "best_buddy_record": null,
+   "note": "no best_buddies.json on disk for this model pair",
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig17d_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig17d_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig17d_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig17d_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig17d_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig17d_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig17d_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig17d_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig17d_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig17d_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig17d_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig17d_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig17d_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig17d_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig17d_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 21,
+    "xref": 1643,
+    "pdf_rect_pt": [
+     313.5,
+     557.7,
+     471.9,
+     673.1
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     286,
+     285
+    ]
+   },
+   "correlation_on_disk": null,
+   "label": "Background behind thin objects"
+  },
+  {
+   "id": "fig18a",
+   "figure": "18a",
+   "gen": {
+    "display": "Flux.2-Klein-DiT-4B",
+    "family": "Flux.2-Klein DiT",
+    "layer": 8,
+    "unit": 4935,
+    "display_paper_caption": "DiT-4B"
+   },
+   "disc": {
+    "display": "OpenCLIP EVA-02-CLIP-E/14 (4.4B)",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 41,
+    "unit": 7020,
+    "display_paper_caption": "OpenCLIP ViT-4.4B"
+   },
+   "best_buddy_record": null,
+   "note": "no best_buddies.json on disk for this model pair",
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig18a_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig18a_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig18a_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig18a_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig18a_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig18a_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig18a_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig18a_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig18a_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig18a_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig18a_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig18a_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig18a_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig18a_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig18a_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 22,
+    "xref": 1654,
+    "pdf_rect_pt": [
+     141.4,
+     72.0,
+     299.8,
+     187.4
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     286,
+     285
+    ]
+   },
+   "correlation_on_disk": null,
+   "label": "Digital display digits"
+  },
+  {
+   "id": "fig18b",
+   "figure": "18b",
+   "gen": {
+    "display": "Flux.2-Klein-DiT-4B",
+    "family": "Flux.2-Klein DiT",
+    "layer": 2,
+    "unit": 4833,
+    "display_paper_caption": "DiT-4B"
+   },
+   "disc": {
+    "display": "OpenCLIP EVA-02-CLIP-E/14 (4.4B)",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 36,
+    "unit": 14930,
+    "display_paper_caption": "OpenCLIP ViT-4.4B"
+   },
+   "best_buddy_record": null,
+   "note": "no best_buddies.json on disk for this model pair",
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig18b_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig18b_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig18b_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig18b_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig18b_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig18b_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig18b_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig18b_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig18b_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig18b_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig18b_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig18b_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig18b_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig18b_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig18b_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 22,
+    "xref": 1657,
+    "pdf_rect_pt": [
+     311.7,
+     72.0,
+     471.1,
+     188.4
+    ],
+    "native_px": [
+     1500,
+     1095
+    ],
+    "tile_native_px": [
+     286,
+     285
+    ]
+   },
+   "correlation_on_disk": null,
+   "label": "Animal foreheads"
+  },
+  {
+   "id": "fig18c",
+   "figure": "18c",
+   "gen": {
+    "display": "Flux.2-Klein-DiT-4B",
+    "family": "Flux.2-Klein DiT",
+    "layer": 9,
+    "unit": 3974,
+    "display_paper_caption": "DiT-4B"
+   },
+   "disc": {
+    "display": "OpenCLIP EVA-02-CLIP-E/14 (4.4B)",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 45,
+    "unit": 10399,
+    "display_paper_caption": "OpenCLIP ViT-4.4B"
+   },
+   "best_buddy_record": null,
+   "note": "no best_buddies.json on disk for this model pair",
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig18c_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig18c_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig18c_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig18c_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig18c_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig18c_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig18c_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig18c_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig18c_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig18c_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig18c_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig18c_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig18c_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig18c_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig18c_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 22,
+    "xref": 1660,
+    "pdf_rect_pt": [
+     141.4,
+     224.3,
+     299.8,
+     339.7
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     286,
+     285
+    ]
+   },
+   "correlation_on_disk": null,
+   "label": "Bird chests"
+  },
+  {
+   "id": "fig18d",
+   "figure": "18d",
+   "gen": {
+    "display": "Flux.2-Klein-DiT-4B",
+    "family": "Flux.2-Klein DiT",
+    "layer": 9,
+    "unit": 8380,
+    "display_paper_caption": "DiT-4B"
+   },
+   "disc": {
+    "display": "OpenCLIP EVA-02-CLIP-E/14 (4.4B)",
+    "family": "OpenCLIP (contrastive)",
+    "layer": 41,
+    "unit": 5498,
+    "display_paper_caption": "OpenCLIP ViT-4.4B"
+   },
+   "best_buddy_record": null,
+   "note": "no best_buddies.json on disk for this model pair",
+   "rows": [
+    {
+     "image": "img/examples/vision/pairs/fig18d_r0_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig18d_r0_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig18d_r0_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig18d_r0_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig18d_r0_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig18d_r1_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig18d_r1_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig18d_r1_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig18d_r1_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig18d_r1_disc_overlay.jpg"
+    },
+    {
+     "image": "img/examples/vision/pairs/fig18d_r2_image.jpg",
+     "gen_map": "img/examples/vision/pairs/fig18d_r2_gen_map.jpg",
+     "gen_overlay": "img/examples/vision/pairs/fig18d_r2_gen_overlay.jpg",
+     "disc_map": "img/examples/vision/pairs/fig18d_r2_disc_map.jpg",
+     "disc_overlay": "img/examples/vision/pairs/fig18d_r2_disc_overlay.jpg"
+    }
+   ],
+   "columns": [
+    "image",
+    "gen_map",
+    "gen_overlay",
+    "disc_map",
+    "disc_overlay"
+   ],
+   "source": {
+    "pdf": "neuron_pop.pdf",
+    "page": 22,
+    "xref": 1663,
+    "pdf_rect_pt": [
+     312.2,
+     224.3,
+     470.6,
+     339.7
+    ],
+    "native_px": [
+     1491,
+     1086
+    ],
+    "tile_native_px": [
+     286,
+     285
+    ]
+   },
+   "correlation_on_disk": null,
+   "label": "Bridge cables"
+  }
+ ],
+ "vitl_single_model": [
+  {
+   "id": "openclip-vitl14_L14_U1675",
+   "figure": "21",
+   "kind": "rosetta",
+   "model": {
+    "display": "OpenCLIP ViT-L/14",
+    "pretrained": "dfn2b",
+    "layer": 14,
+    "unit_paper": 1675,
+    "unit_on_disk": 675,
+    "unit": 1675
+   },
+   "rosetta_match_on_disk": {
+    "pmf_display": "DiT-L/16",
+    "pmf_layer_idx": 17,
+    "pmf_layer_name": "pmf_shared_17",
+    "pmf_neuron": 2664,
+    "correlation": 0.3391,
+    "file": "openclip_vitl14_dfn2b/best_buddies.json"
+   },
+   "rosetta_status_verified": true,
+   "notes": [
+    "Paper caption says L14/U1675; the matching on-disk folder (images identical to the figure) is layer14_neuron0675, i.e. U675."
+   ],
+   "images": [
+    {
+     "rank": 0,
+     "max_activation": 13.984,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L14_U1675_top00_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L14_U1675_top00_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 1,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer14_neuron0675/top00_max13.984_overlay.png"
+    },
+    {
+     "rank": 1,
+     "max_activation": 13.742,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L14_U1675_top01_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L14_U1675_top01_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 2,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer14_neuron0675/top01_max13.742_overlay.png"
+    },
+    {
+     "rank": 2,
+     "max_activation": 12.977,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L14_U1675_top02_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L14_U1675_top02_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 3,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer14_neuron0675/top02_max12.977_overlay.png"
+    },
+    {
+     "rank": 3,
+     "max_activation": 12.711,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L14_U1675_top03_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L14_U1675_top03_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 4,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer14_neuron0675/top03_max12.711_overlay.png"
+    },
+    {
+     "rank": 4,
+     "max_activation": 12.688,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L14_U1675_top04_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L14_U1675_top04_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 5,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer14_neuron0675/top04_max12.688_overlay.png"
+    },
+    {
+     "rank": 5,
+     "max_activation": 12.5,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L14_U1675_top05_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L14_U1675_top05_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 6,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer14_neuron0675/top05_max12.500_overlay.png"
+    }
+   ],
+   "paper_shown_ranks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "paper_match_quality": [
+    {
+     "rank": 0,
+     "mean_abs_px_diff": 3.62,
+     "pdf_xref": 1795,
+     "matched": true
+    },
+    {
+     "rank": 1,
+     "mean_abs_px_diff": 2.98,
+     "pdf_xref": 1817,
+     "matched": true
+    },
+    {
+     "rank": 2,
+     "mean_abs_px_diff": 1.71,
+     "pdf_xref": 1829,
+     "matched": true
+    },
+    {
+     "rank": 3,
+     "mean_abs_px_diff": 2.6,
+     "pdf_xref": 1831,
+     "matched": true
+    },
+    {
+     "rank": 4,
+     "mean_abs_px_diff": 2.26,
+     "pdf_xref": 1833,
+     "matched": true
+    },
+    {
+     "rank": 5,
+     "mean_abs_px_diff": 3.77,
+     "pdf_xref": 1835,
+     "matched": true
+    }
+   ],
+   "source_dir": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer14_neuron0675",
+   "dataset": "ImageNet images (folder name topk_imagenet / topk_random_layers); per-image max activation from filename"
+  },
+  {
+   "id": "openclip-vitl14_L8_U1585",
+   "figure": "21",
+   "kind": "rosetta",
+   "model": {
+    "display": "OpenCLIP ViT-L/14",
+    "pretrained": "dfn2b",
+    "layer": 8,
+    "unit_paper": 1585,
+    "unit_on_disk": 1585,
+    "unit": 1585
+   },
+   "rosetta_match_on_disk": {
+    "pmf_display": "DiT-L/16",
+    "pmf_layer_idx": 17,
+    "pmf_layer_name": "pmf_shared_17",
+    "pmf_neuron": 702,
+    "correlation": 0.4438,
+    "file": "openclip_vitl14_dfn2b/best_buddies.json"
+   },
+   "rosetta_status_verified": true,
+   "notes": [],
+   "images": [
+    {
+     "rank": 0,
+     "max_activation": 6.574,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top00_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top00_overlay.jpg",
+     "in_paper_figure": false,
+     "paper_position": null,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer08_neuron1585/top00_max6.574_overlay.png"
+    },
+    {
+     "rank": 1,
+     "max_activation": 6.203,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top01_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top01_overlay.jpg",
+     "in_paper_figure": false,
+     "paper_position": null,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer08_neuron1585/top01_max6.203_overlay.png"
+    },
+    {
+     "rank": 2,
+     "max_activation": 5.871,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top02_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top02_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 6,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer08_neuron1585/top02_max5.871_overlay.png"
+    },
+    {
+     "rank": 3,
+     "max_activation": 5.852,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top03_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top03_overlay.jpg",
+     "in_paper_figure": false,
+     "paper_position": null,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer08_neuron1585/top03_max5.852_overlay.png"
+    },
+    {
+     "rank": 4,
+     "max_activation": 5.688,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top04_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top04_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 5,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer08_neuron1585/top04_max5.688_overlay.png"
+    },
+    {
+     "rank": 5,
+     "max_activation": 5.574,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top05_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top05_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 3,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer08_neuron1585/top05_max5.574_overlay.png"
+    },
+    {
+     "rank": 8,
+     "max_activation": 5.289,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top08_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top08_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 4,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer08_neuron1585/top08_max5.289_overlay.png"
+    },
+    {
+     "rank": 10,
+     "max_activation": 5.27,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top10_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top10_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 1,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer08_neuron1585/top10_max5.270_overlay.png"
+    },
+    {
+     "rank": 13,
+     "max_activation": 5.016,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top13_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L8_U1585_top13_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 2,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer08_neuron1585/top13_max5.016_overlay.png"
+    }
+   ],
+   "paper_shown_ranks": [
+    10,
+    13,
+    5,
+    8,
+    4,
+    2
+   ],
+   "paper_match_quality": [
+    {
+     "rank": 10,
+     "mean_abs_px_diff": 2.2,
+     "pdf_xref": 1799,
+     "matched": true
+    },
+    {
+     "rank": 13,
+     "mean_abs_px_diff": 2.35,
+     "pdf_xref": 1797,
+     "matched": true
+    },
+    {
+     "rank": 5,
+     "mean_abs_px_diff": 1.69,
+     "pdf_xref": 1841,
+     "matched": true
+    },
+    {
+     "rank": 8,
+     "mean_abs_px_diff": 1.9,
+     "pdf_xref": 1801,
+     "matched": true
+    },
+    {
+     "rank": 4,
+     "mean_abs_px_diff": 2.34,
+     "pdf_xref": 1839,
+     "matched": true
+    },
+    {
+     "rank": 2,
+     "mean_abs_px_diff": 2.32,
+     "pdf_xref": 1837,
+     "matched": true
+    }
+   ],
+   "source_dir": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer08_neuron1585",
+   "dataset": "ImageNet images (folder name topk_imagenet / topk_random_layers); per-image max activation from filename"
+  },
+  {
+   "id": "openclip-vitl14_L0_U617",
+   "figure": "21",
+   "kind": "rosetta",
+   "model": {
+    "display": "OpenCLIP ViT-L/14",
+    "pretrained": "dfn2b",
+    "layer": 0,
+    "unit_paper": 617,
+    "unit_on_disk": 617,
+    "unit": 617
+   },
+   "rosetta_match_on_disk": {
+    "pmf_display": "DiT-L/16",
+    "pmf_layer_idx": 31,
+    "pmf_layer_name": "pmf_u_07",
+    "pmf_neuron": 1103,
+    "correlation": 0.755,
+    "file": "openclip_vitl14_dfn2b/best_buddies.json"
+   },
+   "rosetta_status_verified": true,
+   "notes": [
+    "3 of the 6 images in the paper panel have no pixel match among the 20 on-disk top images for this unit (they likely come from a different image sample); they are not included."
+   ],
+   "images": [
+    {
+     "rank": 0,
+     "max_activation": 5.004,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L0_U617_top00_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L0_U617_top00_overlay.jpg",
+     "in_paper_figure": false,
+     "paper_position": null,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer00_neuron0617/top00_max5.004_overlay.png"
+    },
+    {
+     "rank": 1,
+     "max_activation": 4.77,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L0_U617_top01_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L0_U617_top01_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 6,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer00_neuron0617/top01_max4.770_overlay.png"
+    },
+    {
+     "rank": 2,
+     "max_activation": 4.648,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L0_U617_top02_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L0_U617_top02_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 1,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer00_neuron0617/top02_max4.648_overlay.png"
+    },
+    {
+     "rank": 3,
+     "max_activation": 4.633,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L0_U617_top03_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L0_U617_top03_overlay.jpg",
+     "in_paper_figure": false,
+     "paper_position": null,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer00_neuron0617/top03_max4.633_overlay.png"
+    },
+    {
+     "rank": 4,
+     "max_activation": 4.617,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L0_U617_top04_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L0_U617_top04_overlay.jpg",
+     "in_paper_figure": false,
+     "paper_position": null,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer00_neuron0617/top04_max4.617_overlay.png"
+    },
+    {
+     "rank": 5,
+     "max_activation": 4.59,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L0_U617_top05_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L0_U617_top05_overlay.jpg",
+     "in_paper_figure": false,
+     "paper_position": null,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer00_neuron0617/top05_max4.590_overlay.png"
+    },
+    {
+     "rank": 16,
+     "max_activation": 4.441,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L0_U617_top16_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L0_U617_top16_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 4,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer00_neuron0617/top16_max4.441_overlay.png"
+    }
+   ],
+   "paper_shown_ranks": [
+    2,
+    16,
+    1
+   ],
+   "paper_match_quality": [
+    {
+     "rank": 2,
+     "mean_abs_px_diff": 1.7,
+     "pdf_xref": 1807,
+     "matched": true
+    },
+    {
+     "rank": null,
+     "mean_abs_px_diff": 35.66,
+     "pdf_xref": 1809,
+     "matched": false
+    },
+    {
+     "rank": null,
+     "mean_abs_px_diff": 33.24,
+     "pdf_xref": 1803,
+     "matched": false
+    },
+    {
+     "rank": 16,
+     "mean_abs_px_diff": 1.66,
+     "pdf_xref": 1813,
+     "matched": true
+    },
+    {
+     "rank": null,
+     "mean_abs_px_diff": 28.9,
+     "pdf_xref": 1811,
+     "matched": false
+    },
+    {
+     "rank": 1,
+     "mean_abs_px_diff": 1.87,
+     "pdf_xref": 1805,
+     "matched": true
+    }
+   ],
+   "source_dir": "openclip_vitl14_dfn2b/topk_imagenet_pngs/rosetta/layer00_neuron0617",
+   "dataset": "ImageNet images (folder name topk_imagenet / topk_random_layers); per-image max activation from filename"
+  },
+  {
+   "id": "openclip-vitl14_L19_U17",
+   "figure": "21",
+   "kind": "rosetta",
+   "model": {
+    "display": "OpenCLIP ViT-L/14",
+    "pretrained": "dfn2b",
+    "layer": 19,
+    "unit_paper": 17,
+    "unit_on_disk": 17,
+    "unit": 17
+   },
+   "rosetta_match_on_disk": null,
+   "rosetta_status_verified": false,
+   "notes": [
+    "Paper labels this a Rosetta neuron, but on disk it sits in the 'random' folder and L19/U17 is not among the 1600 DiT-L/16 vs ViT-L/14 mutual-top-1 pairs in best_buddies.json. Treat its Rosetta status as unverified."
+   ],
+   "images": [
+    {
+     "rank": 0,
+     "max_activation": 5.301,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L19_U17_top00_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L19_U17_top00_overlay.jpg",
+     "in_paper_figure": false,
+     "paper_position": null,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/random/layer19_neuron0017/top00_max5.301_overlay.png"
+    },
+    {
+     "rank": 1,
+     "max_activation": 5.238,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L19_U17_top01_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L19_U17_top01_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 6,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/random/layer19_neuron0017/top01_max5.238_overlay.png"
+    },
+    {
+     "rank": 2,
+     "max_activation": 4.855,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L19_U17_top02_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L19_U17_top02_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 1,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/random/layer19_neuron0017/top02_max4.855_overlay.png"
+    },
+    {
+     "rank": 3,
+     "max_activation": 4.812,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L19_U17_top03_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L19_U17_top03_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 4,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/random/layer19_neuron0017/top03_max4.812_overlay.png"
+    },
+    {
+     "rank": 4,
+     "max_activation": 4.812,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L19_U17_top04_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L19_U17_top04_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 3,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/random/layer19_neuron0017/top04_max4.812_overlay.png"
+    },
+    {
+     "rank": 5,
+     "max_activation": 4.73,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L19_U17_top05_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L19_U17_top05_overlay.jpg",
+     "in_paper_figure": false,
+     "paper_position": null,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/random/layer19_neuron0017/top05_max4.730_overlay.png"
+    },
+    {
+     "rank": 10,
+     "max_activation": 4.199,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L19_U17_top10_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L19_U17_top10_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 2,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/random/layer19_neuron0017/top10_max4.199_overlay.png"
+    },
+    {
+     "rank": 13,
+     "max_activation": 3.818,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L19_U17_top13_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L19_U17_top13_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 5,
+     "source": "openclip_vitl14_dfn2b/topk_imagenet_pngs/random/layer19_neuron0017/top13_max3.818_overlay.png"
+    }
+   ],
+   "paper_shown_ranks": [
+    2,
+    10,
+    4,
+    3,
+    13,
+    1
+   ],
+   "paper_match_quality": [
+    {
+     "rank": 2,
+     "mean_abs_px_diff": 5.07,
+     "pdf_xref": 1825,
+     "matched": true
+    },
+    {
+     "rank": 10,
+     "mean_abs_px_diff": 7.84,
+     "pdf_xref": 1815,
+     "matched": true
+    },
+    {
+     "rank": 4,
+     "mean_abs_px_diff": 3.89,
+     "pdf_xref": 1819,
+     "matched": true
+    },
+    {
+     "rank": 3,
+     "mean_abs_px_diff": 4.68,
+     "pdf_xref": 1823,
+     "matched": true
+    },
+    {
+     "rank": 13,
+     "mean_abs_px_diff": 4.78,
+     "pdf_xref": 1821,
+     "matched": true
+    },
+    {
+     "rank": 1,
+     "mean_abs_px_diff": 6.09,
+     "pdf_xref": 1827,
+     "matched": true
+    }
+   ],
+   "source_dir": "openclip_vitl14_dfn2b/topk_imagenet_pngs/random/layer19_neuron0017",
+   "dataset": "ImageNet images (folder name topk_imagenet / topk_random_layers); per-image max activation from filename"
+  },
+  {
+   "id": "openclip-vitl14_L14_U2181",
+   "figure": "22",
+   "kind": "non_rosetta",
+   "model": {
+    "display": "OpenCLIP ViT-L/14",
+    "pretrained": "dfn2b",
+    "layer": 14,
+    "unit_paper": 2181,
+    "unit_on_disk": 2181,
+    "unit": 2181
+   },
+   "rosetta_match_on_disk": null,
+   "rosetta_status_verified": true,
+   "notes": [],
+   "images": [
+    {
+     "rank": 0,
+     "max_activation": 5.195,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L14_U2181_top00_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L14_U2181_top00_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 5,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer14_neuron2181/top00_max5.195_overlay.png"
+    },
+    {
+     "rank": 1,
+     "max_activation": 5.195,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L14_U2181_top01_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L14_U2181_top01_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 4,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer14_neuron2181/top01_max5.195_overlay.png"
+    },
+    {
+     "rank": 2,
+     "max_activation": 5.133,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L14_U2181_top02_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L14_U2181_top02_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 3,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer14_neuron2181/top02_max5.133_overlay.png"
+    },
+    {
+     "rank": 3,
+     "max_activation": 4.504,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L14_U2181_top03_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L14_U2181_top03_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 2,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer14_neuron2181/top03_max4.504_overlay.png"
+    },
+    {
+     "rank": 4,
+     "max_activation": 4.422,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L14_U2181_top04_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L14_U2181_top04_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 1,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer14_neuron2181/top04_max4.422_overlay.png"
+    },
+    {
+     "rank": 5,
+     "max_activation": 4.422,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L14_U2181_top05_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L14_U2181_top05_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 6,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer14_neuron2181/top05_max4.422_overlay.png"
+    }
+   ],
+   "paper_shown_ranks": [
+    4,
+    3,
+    2,
+    1,
+    0,
+    5
+   ],
+   "paper_match_quality": [
+    {
+     "rank": 4,
+     "mean_abs_px_diff": 3.26,
+     "pdf_xref": 1961,
+     "matched": true
+    },
+    {
+     "rank": 3,
+     "mean_abs_px_diff": 3.91,
+     "pdf_xref": 1959,
+     "matched": true
+    },
+    {
+     "rank": 2,
+     "mean_abs_px_diff": 3.53,
+     "pdf_xref": 1957,
+     "matched": true
+    },
+    {
+     "rank": 1,
+     "mean_abs_px_diff": 3.63,
+     "pdf_xref": 1955,
+     "matched": true
+    },
+    {
+     "rank": 0,
+     "mean_abs_px_diff": 2.92,
+     "pdf_xref": 1953,
+     "matched": true
+    },
+    {
+     "rank": 5,
+     "mean_abs_px_diff": 3.87,
+     "pdf_xref": 1963,
+     "matched": true
+    }
+   ],
+   "source_dir": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer14_neuron2181",
+   "dataset": "ImageNet images (folder name topk_imagenet / topk_random_layers); per-image max activation from filename"
+  },
+  {
+   "id": "openclip-vitl14_L8_U232",
+   "figure": "22",
+   "kind": "non_rosetta",
+   "model": {
+    "display": "OpenCLIP ViT-L/14",
+    "pretrained": "dfn2b",
+    "layer": 8,
+    "unit_paper": 232,
+    "unit_on_disk": 232,
+    "unit": 232
+   },
+   "rosetta_match_on_disk": null,
+   "rosetta_status_verified": true,
+   "notes": [],
+   "images": [
+    {
+     "rank": 0,
+     "max_activation": 2.652,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L8_U232_top00_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L8_U232_top00_overlay.jpg",
+     "in_paper_figure": false,
+     "paper_position": null,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer08_neuron0232/top00_max2.652_overlay.png"
+    },
+    {
+     "rank": 1,
+     "max_activation": 2.484,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L8_U232_top01_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L8_U232_top01_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 4,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer08_neuron0232/top01_max2.484_overlay.png"
+    },
+    {
+     "rank": 2,
+     "max_activation": 2.465,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L8_U232_top02_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L8_U232_top02_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 5,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer08_neuron0232/top02_max2.465_overlay.png"
+    },
+    {
+     "rank": 3,
+     "max_activation": 2.365,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L8_U232_top03_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L8_U232_top03_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 6,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer08_neuron0232/top03_max2.365_overlay.png"
+    },
+    {
+     "rank": 4,
+     "max_activation": 2.201,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L8_U232_top04_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L8_U232_top04_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 3,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer08_neuron0232/top04_max2.201_overlay.png"
+    },
+    {
+     "rank": 5,
+     "max_activation": 2.158,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L8_U232_top05_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L8_U232_top05_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 2,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer08_neuron0232/top05_max2.158_overlay.png"
+    },
+    {
+     "rank": 6,
+     "max_activation": 2.139,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L8_U232_top06_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L8_U232_top06_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 1,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer08_neuron0232/top06_max2.139_overlay.png"
+    }
+   ],
+   "paper_shown_ranks": [
+    6,
+    5,
+    4,
+    1,
+    2,
+    3
+   ],
+   "paper_match_quality": [
+    {
+     "rank": 6,
+     "mean_abs_px_diff": 1.92,
+     "pdf_xref": 1985,
+     "matched": true
+    },
+    {
+     "rank": 5,
+     "mean_abs_px_diff": 2.82,
+     "pdf_xref": 1983,
+     "matched": true
+    },
+    {
+     "rank": 4,
+     "mean_abs_px_diff": 3.08,
+     "pdf_xref": 1981,
+     "matched": true
+    },
+    {
+     "rank": 1,
+     "mean_abs_px_diff": 2.7,
+     "pdf_xref": 1945,
+     "matched": true
+    },
+    {
+     "rank": 2,
+     "mean_abs_px_diff": 3.59,
+     "pdf_xref": 1967,
+     "matched": true
+    },
+    {
+     "rank": 3,
+     "mean_abs_px_diff": 1.75,
+     "pdf_xref": 1979,
+     "matched": true
+    }
+   ],
+   "source_dir": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer08_neuron0232",
+   "dataset": "ImageNet images (folder name topk_imagenet / topk_random_layers); per-image max activation from filename"
+  },
+  {
+   "id": "openclip-vitl14_L0_U2089",
+   "figure": "22",
+   "kind": "non_rosetta",
+   "model": {
+    "display": "OpenCLIP ViT-L/14",
+    "pretrained": "dfn2b",
+    "layer": 0,
+    "unit_paper": 2089,
+    "unit_on_disk": 2089,
+    "unit": 2089
+   },
+   "rosetta_match_on_disk": null,
+   "rosetta_status_verified": true,
+   "notes": [],
+   "images": [
+    {
+     "rank": 0,
+     "max_activation": 2.307,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L0_U2089_top00_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L0_U2089_top00_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 4,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer00_neuron2089/top00_max2.307_overlay.png"
+    },
+    {
+     "rank": 1,
+     "max_activation": 2.297,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L0_U2089_top01_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L0_U2089_top01_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 5,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer00_neuron2089/top01_max2.297_overlay.png"
+    },
+    {
+     "rank": 2,
+     "max_activation": 2.164,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L0_U2089_top02_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L0_U2089_top02_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 6,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer00_neuron2089/top02_max2.164_overlay.png"
+    },
+    {
+     "rank": 3,
+     "max_activation": 2.109,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L0_U2089_top03_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L0_U2089_top03_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 3,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer00_neuron2089/top03_max2.109_overlay.png"
+    },
+    {
+     "rank": 4,
+     "max_activation": 2.076,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L0_U2089_top04_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L0_U2089_top04_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 2,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer00_neuron2089/top04_max2.076_overlay.png"
+    },
+    {
+     "rank": 5,
+     "max_activation": 2.072,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L0_U2089_top05_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L0_U2089_top05_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 1,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer00_neuron2089/top05_max2.072_overlay.png"
+    }
+   ],
+   "paper_shown_ranks": [
+    5,
+    4,
+    3,
+    0,
+    1,
+    2
+   ],
+   "paper_match_quality": [
+    {
+     "rank": 5,
+     "mean_abs_px_diff": 2.88,
+     "pdf_xref": 1977,
+     "matched": true
+    },
+    {
+     "rank": 4,
+     "mean_abs_px_diff": 1.55,
+     "pdf_xref": 1975,
+     "matched": true
+    },
+    {
+     "rank": 3,
+     "mean_abs_px_diff": 2.34,
+     "pdf_xref": 1973,
+     "matched": true
+    },
+    {
+     "rank": 0,
+     "mean_abs_px_diff": 2.4,
+     "pdf_xref": 1965,
+     "matched": true
+    },
+    {
+     "rank": 1,
+     "mean_abs_px_diff": 2.26,
+     "pdf_xref": 1969,
+     "matched": true
+    },
+    {
+     "rank": 2,
+     "mean_abs_px_diff": 3.53,
+     "pdf_xref": 1971,
+     "matched": true
+    }
+   ],
+   "source_dir": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer00_neuron2089",
+   "dataset": "ImageNet images (folder name topk_imagenet / topk_random_layers); per-image max activation from filename"
+  },
+  {
+   "id": "openclip-vitl14_L19_U837",
+   "figure": "22",
+   "kind": "non_rosetta",
+   "model": {
+    "display": "OpenCLIP ViT-L/14",
+    "pretrained": "dfn2b",
+    "layer": 19,
+    "unit_paper": 837,
+    "unit_on_disk": 837,
+    "unit": 837
+   },
+   "rosetta_match_on_disk": null,
+   "rosetta_status_verified": true,
+   "notes": [],
+   "images": [
+    {
+     "rank": 0,
+     "max_activation": 6.496,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L19_U837_top00_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L19_U837_top00_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 2,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer19_neuron0837/top00_max6.496_overlay.png"
+    },
+    {
+     "rank": 1,
+     "max_activation": 6.105,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L19_U837_top01_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L19_U837_top01_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 3,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer19_neuron0837/top01_max6.105_overlay.png"
+    },
+    {
+     "rank": 2,
+     "max_activation": 5.828,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L19_U837_top02_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L19_U837_top02_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 6,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer19_neuron0837/top02_max5.828_overlay.png"
+    },
+    {
+     "rank": 3,
+     "max_activation": 5.781,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L19_U837_top03_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L19_U837_top03_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 5,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer19_neuron0837/top03_max5.781_overlay.png"
+    },
+    {
+     "rank": 4,
+     "max_activation": 5.363,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L19_U837_top04_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L19_U837_top04_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 4,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer19_neuron0837/top04_max5.363_overlay.png"
+    },
+    {
+     "rank": 5,
+     "max_activation": 5.344,
+     "image": "img/examples/vision/vitl/openclip-vitl14_L19_U837_top05_image.jpg",
+     "overlay": "img/examples/vision/vitl/openclip-vitl14_L19_U837_top05_overlay.jpg",
+     "in_paper_figure": true,
+     "paper_position": 1,
+     "source": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer19_neuron0837/top05_max5.344_overlay.png"
+    }
+   ],
+   "paper_shown_ranks": [
+    5,
+    0,
+    1,
+    4,
+    3,
+    2
+   ],
+   "paper_match_quality": [
+    {
+     "rank": 5,
+     "mean_abs_px_diff": 4.07,
+     "pdf_xref": 1951,
+     "matched": true
+    },
+    {
+     "rank": 0,
+     "mean_abs_px_diff": 4.08,
+     "pdf_xref": 1987,
+     "matched": true
+    },
+    {
+     "rank": 1,
+     "mean_abs_px_diff": 2.35,
+     "pdf_xref": 1989,
+     "matched": true
+    },
+    {
+     "rank": 4,
+     "mean_abs_px_diff": 4.21,
+     "pdf_xref": 1949,
+     "matched": true
+    },
+    {
+     "rank": 3,
+     "mean_abs_px_diff": 3.19,
+     "pdf_xref": 1947,
+     "matched": true
+    },
+    {
+     "rank": 2,
+     "mean_abs_px_diff": 4.37,
+     "pdf_xref": 1991,
+     "matched": true
+    }
+   ],
+   "source_dir": "openclip_vitl14_dfn2b/topk_random_layers_0_8_14_19_pngs/random/layer19_neuron0837",
+   "dataset": "ImageNet images (folder name topk_imagenet / topk_random_layers); per-image max activation from filename"
+  }
+ ]
+}

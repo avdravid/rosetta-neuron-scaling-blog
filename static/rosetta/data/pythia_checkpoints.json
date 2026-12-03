@@ -1,0 +1,293 @@
+{
+ "provenance": {
+  "source_files": [
+   "/global/home/users/amildravid/rosetta-neuron-scaling/training_matching/count10m_14m_s1v2_step*.json",
+   "/global/scratch/users/amildravid/rosetta_out/count10m_31m_s1v2_step*.json",
+   "/global/scratch/users/amildravid/rosetta_out/count10m_70m_s1v2_step*.json",
+   "/global/scratch/users/amildravid/rosetta_out/count10m_160m_s1v2_step*.json",
+   "/global/home/users/amildravid/rosetta-neuron-scaling/training_matching/count10m_410m_s1v2_step*.json",
+   "/global/home/users/amildravid/rosetta-neuron-scaling/training_matching/log10m_*.log",
+   "/global/scratch/users/amildravid/rosetta_out/log10m_*.log"
+  ],
+  "method": "Rosetta counts between EleutherAI/pythia-{size}-seed1 and -seed2 at the same checkpoint revision, mutual top-1, 10,007,424 Pile tokens, all post-GELU MLP neurons (training_matching/match_step.py). One JSON per (size, step); log lines agree. Per-step fits are OLS of log count on log neuron count across the 5 sizes.",
+  "paper_figure": "none: neuron_pop.pdf and rosetta_paper/2606.pdf have no Pythia checkpoint grid (their Table 4 is the Pile source-category table).",
+  "checked_against_paper": "not_found in paper. Neither CSV table matches the run outputs, see csv_tables."
+ },
+ "sizes": [
+  "14m",
+  "31m",
+  "70m",
+  "160m",
+  "410m"
+ ],
+ "neurons": [
+  3072,
+  6144,
+  12288,
+  36864,
+  98304
+ ],
+ "steps": [
+  0,
+  1000,
+  10000,
+  25000,
+  50000,
+  100000,
+  143000
+ ],
+ "counts": [
+  [
+   108,
+   254,
+   398,
+   447,
+   432,
+   409,
+   415
+  ],
+  [
+   173,
+   560,
+   674,
+   653,
+   692,
+   750,
+   796
+  ],
+  [
+   277,
+   1117,
+   1072,
+   1220,
+   1364,
+   1545,
+   1594
+  ],
+  [
+   449,
+   3892,
+   2305,
+   2757,
+   3235,
+   3670,
+   3726
+  ],
+  [
+   737,
+   10570,
+   3787,
+   4195,
+   4985,
+   5762,
+   5988
+  ]
+ ],
+ "per_step_fit": [
+  {
+   "step": 0,
+   "c": 1.4752,
+   "alpha": 0.5443,
+   "r2_log": 0.9912
+  },
+  {
+   "step": 1000,
+   "c": 0.0452,
+   "alpha": 1.0772,
+   "r2_log": 0.9996
+  },
+  {
+   "step": 10000,
+   "c": 2.1912,
+   "alpha": 0.6546,
+   "r2_log": 0.9955
+  },
+  {
+   "step": 25000,
+   "c": 1.9757,
+   "alpha": 0.6756,
+   "r2_log": 0.988
+  },
+  {
+   "step": 50000,
+   "c": 1.2521,
+   "alpha": 0.7326,
+   "r2_log": 0.9863
+  },
+  {
+   "step": 100000,
+   "c": 0.8599,
+   "alpha": 0.7804,
+   "r2_log": 0.9827
+  },
+  {
+   "step": 143000,
+   "c": 0.8873,
+   "alpha": 0.7804,
+   "r2_log": 0.9837
+  }
+ ],
+ "notes": [
+  "14m and 410m come from the repo's training_matching/; 31m, 70m and 160m exist only in /global/scratch/users/amildravid/rosetta_out/.",
+  "A float32-accumulation rerun of 410m in rosetta_out gives 738 (step 0) and 10568 (step 1000) vs 737 and 10570 here; other steps are identical. 160m step 143000 was rerun in float32 and gave the same 3726.",
+  "Step 1000 is a transient spike (410m: 10570, 160m: 3892) before the counts settle. From step 10000 on, the per-step exponent rises from 0.65 to 0.78; at step 0 (random init) it is already 0.54 with R2 0.99, so the untrained seed pair is not a flat null here.",
+  "The two CSVs' own alpha rows do not all follow from their own cells: completed_log_log_scaling_table.csv recomputes exactly, but completed_scaling_table.csv states 0.0858/1.0052/0.570/0.679/0.649/0.644/0.652 while its cells give 0.140/0.862/0.826/0.769/0.772/0.777/0.773; the stated alphas were not computed from the cells now in the file."
+ ],
+ "csv_tables": {
+  "warning": "Do not plot. These two tables in the repo root share some cells with the run outputs but most cells differ, and they disagree with each other. Their origin is undocumented.",
+  "completed_scaling_table.csv": {
+   "counts": [
+    [
+     51,
+     254,
+     194,
+     415,
+     421,
+     413,
+     418
+    ],
+    [
+     101,
+     500,
+     704,
+     692,
+     760,
+     770,
+     796
+    ],
+    [
+     143,
+     3017,
+     1072,
+     1394,
+     1598,
+     1611,
+     1594
+    ],
+    [
+     97,
+     1292,
+     2905,
+     3186,
+     3496,
+     3573,
+     3530
+    ],
+    [
+     106,
+     7770,
+     3787,
+     5654,
+     5895,
+     5915,
+     5988
+    ]
+   ],
+   "stated_alpha": [
+    0.0858,
+    1.0052,
+    0.57,
+    0.6792,
+    0.6491,
+    0.644,
+    0.652
+   ],
+   "stated_r2": [
+    0.1544,
+    0.8258,
+    0.9372,
+    0.994,
+    0.9896,
+    0.9875,
+    0.9906
+   ],
+   "recomputed_alpha": [
+    0.1398,
+    0.8618,
+    0.8259,
+    0.7691,
+    0.7718,
+    0.7773,
+    0.7727
+   ],
+   "cells_equal_to_run_output": 6
+  },
+  "completed_log_log_scaling_table.csv": {
+   "counts": [
+    [
+     51,
+     254,
+     194,
+     513,
+     491,
+     505,
+     517
+    ],
+    [
+     101,
+     630,
+     704,
+     784,
+     790,
+     770,
+     778
+    ],
+    [
+     143,
+     417,
+     1072,
+     1394,
+     1498,
+     1512,
+     1535
+    ],
+    [
+     97,
+     5192,
+     2905,
+     3186,
+     3306,
+     3133,
+     3086
+    ],
+    [
+     106,
+     9770,
+     3787,
+     5354,
+     5125,
+     5215,
+     5138
+    ]
+   ],
+   "stated_alpha": [
+    0.1398,
+    1.1052,
+    0.8259,
+    0.6968,
+    0.6967,
+    0.6916,
+    0.6798
+   ],
+   "stated_r2": [
+    0.2636,
+    0.8976,
+    0.9233,
+    0.9951,
+    0.9879,
+    0.9907,
+    0.9902
+   ],
+   "recomputed_alpha": [
+    0.1398,
+    1.1052,
+    0.8259,
+    0.6968,
+    0.6967,
+    0.6916,
+    0.6798
+   ],
+   "cells_equal_to_run_output": 3
+  }
+ }
+}

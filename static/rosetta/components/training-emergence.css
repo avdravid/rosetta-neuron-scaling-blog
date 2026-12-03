@@ -1,0 +1,80 @@
+/* training-emergence: scoped styles. Hue = Rosetta (one series of Rosetta Neuron counts);
+   the --viz-set-N ramp stays Figure 4's ranking of matched sets. */
+.rv-figure[data-component="training-emergence"] {
+  --te-hue: var(--viz-rosetta, #56a2ff);
+  --te-hue-text: var(--viz-rosetta-text, #155dfc);
+}
+
+.rv-figure[data-component="training-emergence"] .te-controls { margin-bottom: 6px; gap: 8px 14px; }
+.rv-figure[data-component="training-emergence"] .te-play {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-width: 92px; justify-content: center;
+}
+.rv-figure[data-component="training-emergence"] .te-play-icon { flex: none; overflow: visible; }
+.rv-figure[data-component="training-emergence"] .te-readout {
+  font-size: var(--viz-fs-ui, 13px); color: var(--viz-ink-2); font-variant-numeric: tabular-nums;
+}
+.rv-figure[data-component="training-emergence"] .te-readout b {
+  font-weight: var(--viz-w-regular, 400); color: var(--viz-ink);
+}
+.rv-figure[data-component="training-emergence"] .te-sep { margin: 0 0.55em; color: var(--viz-ink-2); }
+
+/* main panel */
+.rv-figure[data-component="training-emergence"] .te-xaxis .tick text { fill: var(--viz-ink); }
+.rv-figure[data-component="training-emergence"] .te-tick-size { fill: var(--viz-ink-2); }
+.rv-figure[data-component="training-emergence"] .te-pt { fill: var(--te-hue); stroke: var(--viz-field); stroke-width: 1.5px; }
+.rv-figure[data-component="training-emergence"] .te-trail circle { fill: var(--viz-null); stroke: none; }
+.rv-figure[data-component="training-emergence"] .te-fit {
+  fill: none; stroke: var(--te-hue); stroke-width: var(--viz-stroke-fit, 2px); stroke-dasharray: var(--viz-dash-fit, 6 4);
+}
+.rv-figure[data-component="training-emergence"] .te-ghost {
+  fill: none; stroke: var(--viz-null); stroke-width: 1.5px; stroke-dasharray: var(--viz-dash-null, 2 3);
+}
+.rv-figure[data-component="training-emergence"] .te-fitname { fill: var(--te-hue-text); }
+.rv-figure[data-component="training-emergence"] .te-fitsub { fill: var(--viz-ink-2); }
+.rv-figure[data-component="training-emergence"] .te-ghostname { fill: var(--viz-null-text); }
+.rv-figure[data-component="training-emergence"] .te-hit circle { cursor: default; }
+
+/* time panel */
+.rv-figure[data-component="training-emergence"] .te-time {
+  margin-top: 4px; border-radius: 2px; touch-action: pan-y; -webkit-tap-highlight-color: transparent;
+}
+.rv-figure[data-component="training-emergence"] .te-time:focus { outline: none; }
+.rv-figure[data-component="training-emergence"] .te-time:focus-visible {
+  outline: 2px solid var(--viz-focus); outline-offset: 2px;
+}
+.rv-figure[data-component="training-emergence"] .te-thit { cursor: pointer; }
+.rv-figure[data-component="training-emergence"] .te-rowtitle { fill: var(--viz-ink); font-size: 15px; }
+.rv-figure[data-component="training-emergence"] .te-rowaxis .domain { stroke: var(--viz-spine); }
+.rv-figure[data-component="training-emergence"] .te-spark-back {
+  fill: none; stroke: var(--viz-baseline); stroke-width: 1.5px;
+}
+.rv-figure[data-component="training-emergence"] .te-spark {
+  fill: none; stroke: var(--te-hue); stroke-width: var(--viz-stroke-line, 2px); stroke-linecap: round; stroke-linejoin: round;
+}
+.rv-figure[data-component="training-emergence"] .te-sdot {
+  fill: var(--viz-field); stroke: var(--viz-baseline); stroke-width: 1.5px;
+}
+.rv-figure[data-component="training-emergence"] .te-sdot.is-on { fill: var(--te-hue); stroke: var(--viz-field); }
+.rv-figure[data-component="training-emergence"] .te-spark-value {
+  fill: var(--viz-ink); font-size: var(--viz-fs-note, 13px); font-weight: var(--viz-w-regular, 400);
+  paint-order: stroke; stroke: var(--viz-field); stroke-width: 3px; stroke-linejoin: round;
+}
+.rv-figure[data-component="training-emergence"] .te-settled path { fill: none; stroke: var(--viz-ink-2); stroke-width: 1px; }
+.rv-figure[data-component="training-emergence"] .te-settled text { fill: var(--viz-ink-2); }
+.rv-figure[data-component="training-emergence"] .te-cursor { stroke: var(--viz-ink-2); stroke-width: 1px; stroke-dasharray: 1 2; }
+.rv-figure[data-component="training-emergence"] .te-tspine { stroke: var(--viz-spine); stroke-width: 1px; shape-rendering: crispEdges; }
+.rv-figure[data-component="training-emergence"] .te-ttick line { stroke: var(--viz-tick); stroke-width: 1px; }
+.rv-figure[data-component="training-emergence"] .te-tstep {
+  fill: var(--viz-ink); font-size: var(--viz-fs-tick, 13px); font-weight: var(--viz-w-light, 300);
+}
+.rv-figure[data-component="training-emergence"] .te-ttok {
+  fill: var(--viz-ink-2); font-size: var(--viz-fs-tick, 13px); font-weight: var(--viz-w-light, 300);
+}
+.rv-figure[data-component="training-emergence"] .te-ttick.is-cur .te-tstep,
+.rv-figure[data-component="training-emergence"] .te-ttick.is-cur .te-ttok { font-weight: var(--viz-w-medium, 500); fill: var(--viz-ink); }
+.rv-figure[data-component="training-emergence"] .te-tlabel { fill: var(--viz-ink); font-size: var(--viz-fs-tick, 13px); }
+.rv-figure[data-component="training-emergence"] .te-tlabel2 { fill: var(--viz-ink-2); }
+.rv-figure[data-component="training-emergence"] .te-handle { fill: var(--viz-ink); stroke: var(--viz-page); stroke-width: 2px; }
+
+/* Ground = page (--viz-page equals the site background in both themes). */
+.rv-figure[data-component="training-emergence"] .te-root { background: var(--viz-page); }

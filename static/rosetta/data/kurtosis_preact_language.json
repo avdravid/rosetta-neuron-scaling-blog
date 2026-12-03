@@ -1,0 +1,93 @@
+{
+ "provenance": {
+  "source_files": [
+   "/global/home/users/amildravid/rosetta-neuron-scaling/beta_analysis/plot_kurtosis_scaling.py (PANELS[0] hard-coded arrays)",
+   "user-supplied table image \"Pre-Activation Mean Excess Kurtosis in Pythia\" pasted in Claude session 76b3cdf3 (transcript ~/.claude/projects/-global-home-users-amildravid-rosetta-neuron-scaling/76b3cdf3-0feb-438f-b2f7-32be7c65a531.jsonl), from which the script values were typed",
+   "/global/home/users/amildravid/rosetta-neuron-scaling/kurtosis_preact_scaling_language.png (rendered figure)",
+   "/global/home/users/amildravid/rosetta-neuron-scaling/beta_analysis/kurtosis_pythia*_1m_pre.npz (secondary, see repo_rerun)"
+  ],
+  "method": "Headline values copied from the script arrays, which equal the user-supplied 2-decimal table exactly (verified by viewing the extracted image). They are NOT recomputable from repo npz files: the npz runs use 3-model anchor sets (Pythia+OPT+GPT2/Qwen), cover only 160M/2.8B/6.9B/12B, and give different means (see repo_rerun).",
+  "paper_figure": "Camera-ready pre-activation kurtosis figure (task calls it Fig 29a). NOT present in the repo copy of neuron_pop.pdf, so could not be checked against the PDF.",
+  "checked_against_paper": "Not checkable: the on-disk PDF predates this figure. Matches the user-provided table to 2 dp.",
+  "status": "paper_stated_only"
+ },
+ "metric": "Mean excess kurtosis of MLP pre-activations over Pile tokens",
+ "models": [
+  "Pythia-160M",
+  "Pythia-410M",
+  "Pythia-1.4B",
+  "Pythia-2.8B",
+  "Pythia-6.9B",
+  "Pythia-12B"
+ ],
+ "neurons": [
+  36864,
+  98304,
+  196608,
+  393216,
+  524288,
+  737280
+ ],
+ "neurons_note": "x positions used by plot_kurtosis_scaling.py / paper Fig 6 (2.8B plotted at 393216; true MLP count 327680).",
+ "rosetta": [
+  1.39,
+  1.53,
+  1.63,
+  1.71,
+  2.52,
+  3.8
+ ],
+ "non_rosetta": [
+  0.45,
+  0.4,
+  0.31,
+  0.3,
+  0.25,
+  0.21
+ ],
+ "repo_rerun": {
+  "note": "Independent fp32 reruns in beta_analysis/ (1.01M Pile-val tokens, anchors = 3-model intersection sets, NOT the paper's OPT-Pythia pairwise sets). Only 2.8B Rosetta mean (1.708) agrees with the headline (1.71). Do not plot these as the paper result.",
+  "by_model": {
+   "Pythia-160M": {
+    "file": "beta_analysis/kurtosis_pythia160m_1m_pre.npz",
+    "n_rosetta": 1494,
+    "n_neurons": 36864,
+    "rosetta_mean": 1.48,
+    "non_rosetta_mean": 0.327,
+    "rosetta_median": 0.893,
+    "non_rosetta_median": 0.198,
+    "n_tokens": 1009586
+   },
+   "Pythia-2.8B": {
+    "file": "beta_analysis/kurtosis_pythia2p8b_1m_pre.npz",
+    "n_rosetta": 4370,
+    "n_neurons": 327680,
+    "rosetta_mean": 1.708,
+    "non_rosetta_mean": 0.356,
+    "rosetta_median": 1.049,
+    "non_rosetta_median": 0.227,
+    "n_tokens": 1009586
+   },
+   "Pythia-6.9B": {
+    "file": "beta_analysis/kurtosis_pythia6p9b_1m_pre.npz",
+    "n_rosetta": 5306,
+    "n_neurons": 524288,
+    "rosetta_mean": 2.167,
+    "non_rosetta_mean": 0.325,
+    "rosetta_median": 1.283,
+    "non_rosetta_median": 0.197,
+    "n_tokens": 1009586
+   },
+   "Pythia-12B": {
+    "file": "beta_analysis/kurtosis_pythia12b_1m_pre.npz",
+    "n_rosetta": 7342,
+    "n_neurons": 737280,
+    "rosetta_mean": 2.145,
+    "non_rosetta_mean": 0.35,
+    "rosetta_median": 1.164,
+    "non_rosetta_median": 0.206,
+    "n_tokens": 1009586
+   }
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "provenance": {
+  "source_files": [
+   "/global/home/users/amildravid/rosetta-neuron-scaling/neuron_pop.pdf p.46 (Figure 33 left and right) vector markers"
+  ],
+  "method": "Digitized from the PDF: x on log ticks 1e3..1e8, y on linear ticks (1e4,1.5e4,2e4 left; 0..1 right); calibration residuals <1e-6. Counts land within 0.001 of integers, so they are stored as integers; Jaccard values land within 1e-4 of three-decimal numbers.",
+  "paper_figure": "Figure 33 (Appendix G.1). The task brief called this Fig 35; in neuron_pop.pdf Fig 35 is the vision image-distribution ablation.",
+  "checked_against_paper": "digitized_from_pdf; no source data file was found to compare against."
+ },
+ "pair": [
+  "Pythia-6.9B",
+  "OPT-6.7B"
+ ],
+ "tokens": [
+  1000,
+  10000,
+  100000,
+  1000000,
+  10000000,
+  100000000
+ ],
+ "rosetta_count": [
+  19564,
+  17127,
+  16111,
+  14655,
+  13686,
+  13400
+ ],
+ "jaccard_tokens": [
+  10000,
+  100000,
+  1000000,
+  10000000,
+  100000000
+ ],
+ "jaccard_with_previous_scale": [
+  0.121,
+  0.389,
+  0.522,
+  0.78,
+  0.863
+ ],
+ "discrepancies": [
+  "The 1e7-token count (13686) equals the Pythia-2.8B vs OPT-2.7B count (rosetta_3b_10mdata_pythia_anchor best_buddies_stats total_pairs = 13686), not the Pythia-6.9B vs OPT-6.7B count (run 14276, Fig 3a plots 16276). Either the caption names the wrong pair or the main run differs; worth checking before quoting.",
+  "The counts fall as tokens grow (fewer spurious matches with more data); the blog text should not describe this as growth."
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "provenance": {
+  "source_files": [
+   "/global/home/users/amildravid/rosetta-neuron-scaling/neuron_pop.pdf p.10 Table 1 (text layer)",
+   "/global/home/users/amildravid/rosetta-neuron-scaling/data_selection_codesearchnet.md",
+   "/global/home/users/amildravid/rosetta-neuron-scaling/EXPERIMENTS.md (sections 3-8)",
+   "/global/home/users/amildravid/rosetta-neuron-scaling/codexglue_code_text/prompt_scores_pythia69b.npz",
+   "/global/home/users/amildravid/rosetta-neuron-scaling/codexglue_code_text/gpt2_token_lengths_train.npz"
+  ],
+  "method": "Table 1 rows (F1, test PPL mean +/- 95% CI over 3 GPT2-1.5B rank-1 LoRA runs) copied from the PDF text. Baseline F1s from the writeups; Pythia-6.9B prompting F1 (0.98299) and random analytic F1 (0.06302) re-computed here on CPU from the cached score/length npz files with a 16,000,000-token budget, matching the writeups. DSIR and fastText were not re-run (CPU ~10 min each, no saved outputs); their values are from the markdown. Early-exit throughput from EXPERIMENTS.md section 7 (no log file on disk).",
+  "paper_figure": "Table 1 (main text) and the camera-ready baselines table (task calls it Table 6; not in the on-disk PDF).",
+  "checked_against_paper": "Table 1 values exact from PDF text. Baseline rows cannot be checked against the on-disk PDF (camera-ready table absent).",
+  "status": "Table 1: found_exact; prompting/random: recomputed_matches; DSIR/fastText/speedup: found_exact in markdown, not re-run",
+  "repo_only_fields": "Not printed in the camera-ready and not displayed by the figure: setup.pool_functions (908,224), setup.pool_gpt2_tokens, early_exit.documents (2,046) and the '(3,885 seeds)' in the DSIR method name. Kept as repo provenance only."
+ },
+ "setup": {
+  "pool_functions": 908224,
+  "pool_gpt2_tokens": 257353340,
+  "target": "JavaScript",
+  "target_functions": 58025,
+  "target_tokens": 16552966,
+  "budget_tokens": 16000000,
+  "test_functions": 3291,
+  "dataset": "CodeXGLUE code-to-text (semeru/code-text-*), the CodeSearchNet subset that matches Appendix F"
+ },
+ "neurons": {
+  "rosetta": {
+   "model": "Pythia-6.9B",
+   "layer": 16,
+   "unit": 11168
+  },
+  "non_rosetta": {
+   "model": "Pythia-6.9B",
+   "layer": 16,
+   "unit": 12873
+  }
+ },
+ "table1": [
+  {
+   "method": "Base model",
+   "f1": null,
+   "ppl": 6.73
+  },
+  {
+   "method": "Random",
+   "f1": 0.06,
+   "ppl": 3.59,
+   "ppl_ci95": 0.07
+  },
+  {
+   "method": "Non-Rosetta",
+   "f1": 0.09,
+   "ppl": 3.23,
+   "ppl_ci95": 0.07
+  },
+  {
+   "method": "Rosetta",
+   "f1": 0.98,
+   "ppl": 3.02,
+   "ppl_ci95": 0.05
+  },
+  {
+   "method": "Oracle",
+   "f1": 1.0,
+   "ppl": 3.01,
+   "ppl_ci95": 0.04
+  }
+ ],
+ "baselines_f1": [
+  {
+   "method": "Oracle",
+   "consumes": "full labels",
+   "f1": 1.0,
+   "source": "paper Table 1"
+  },
+  {
+   "method": "fastText (supervised)",
+   "consumes": "12.86M labeled tokens, both classes",
+   "precision": 0.9964,
+   "recall": 0.9733,
+   "f1": 0.9847,
+   "source": "data_selection_codesearchnet.md 3.2"
+  },
+  {
+   "method": "Pythia-6.9B prompting",
+   "consumes": "concept name",
+   "precision": 0.9893,
+   "recall": 0.9768,
+   "f1": 0.983,
+   "source": "recomputed from prompt_scores_pythia69b.npz"
+  },
+  {
+   "method": "Rosetta neuron (L16/U11168)",
+   "consumes": "concept name",
+   "f1": 0.98,
+   "source": "paper Table 1"
+  },
+  {
+   "method": "DSIR (3,885 seeds)",
+   "consumes": "1.06M tokens of JS examples",
+   "precision": 0.8534,
+   "recall": 0.8108,
+   "f1": 0.8316,
+   "source": "data_selection_codesearchnet.md 3.3"
+  },
+  {
+   "method": "Non-Rosetta neuron (L16/U12873)",
+   "consumes": "concept name",
+   "f1": 0.09,
+   "source": "paper Table 1"
+  },
+  {
+   "method": "Random (3 seeds)",
+   "consumes": "nothing",
+   "precision": 0.0638,
+   "recall": 0.0622,
+   "f1": 0.063,
+   "f1_sd": 0.0003,
+   "source": "data_selection_codesearchnet.md 3.1; analytic 0.06302 recomputed"
+  }
+ ],
+ "dsir_seed_scaling": {
+  "seeds": [
+   100,
+   1000,
+   3885
+  ],
+  "f1_raw_sum": [
+   0.4085,
+   0.733,
+   0.8316
+  ],
+  "f1_length_normalized": [
+   0.5209,
+   0.7755,
+   0.8263
+  ]
+ },
+ "prompt_selected_composition": {
+  "javascript": 56677,
+  "java": 388,
+  "go": 114,
+  "php": 74,
+  "python": 34,
+  "ruby": 4
+ },
+ "early_exit": {
+  "documents": 2046,
+  "prompt_seconds": 22.98,
+  "prompt_docs_per_s": 89.0,
+  "neuron_seconds": 11.44,
+  "neuron_docs_per_s": 178.8,
+  "speedup": 2.01,
+  "note": "Neuron path runs layers 0-16 only (no LM head, no suffix tokens); saving is layer-dependent."
+ }
+}

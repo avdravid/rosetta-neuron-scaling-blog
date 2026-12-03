@@ -1,0 +1,27 @@
+/* demo-hello: stub tokens used ONLY if viz-theme.css (--viz-*) is missing */
+.rv-figure[data-component="demo-hello"] {
+  --demo-fg:    rgba(0, 0, 0, 0.8);
+  --demo-muted: rgba(0, 0, 0, 0.5);
+  --demo-grid:  rgba(0, 0, 0, 0.08);
+  --demo-line:  #5DA5DA;
+  --demo-surface: transparent;
+}
+[data-theme="dark"] .rv-figure[data-component="demo-hello"] {
+  --demo-fg:    rgba(255, 255, 255, 0.88);
+  --demo-muted: rgba(255, 255, 255, 0.55);
+  --demo-grid:  rgba(255, 255, 255, 0.10);
+  --demo-line:  #7FB8E3;
+  --demo-surface: #16181c;
+}
+.rv-figure[data-component="demo-hello"] > .rv-stage {
+  background: var(--viz-card-fill, var(--demo-surface));
+  border-radius: 6px;
+}
+.rv-figure[data-component="demo-hello"] .demo-label {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.rv-figure[data-component="demo-hello"] .rv-controls {
+  color: var(--viz-ink-2, var(--demo-muted));
+  padding: 0 0.75em 0.5em;
+}

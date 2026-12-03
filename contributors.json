@@ -1,0 +1,30 @@
+{
+  "editors": [],
+  "team": [],
+  "contributors": [
+    {
+      "name": "Amil Dravid",
+      "url": "https://avdravid.github.io/",
+      "affiliation": "UC Berkeley",
+      "photo": ""
+    },
+    {
+      "name": "Yasaman Bahri",
+      "url": "https://sites.google.com/view/yasamanbahri/home/",
+      "affiliation": "UC Berkeley",
+      "photo": ""
+    },
+    {
+      "name": "Alexei A. Efros",
+      "url": "https://people.eecs.berkeley.edu/~efros/",
+      "affiliation": "UC Berkeley",
+      "photo": ""
+    },
+    {
+      "name": "Yossi Gandelsman",
+      "url": "https://yossigandelsman.github.io/",
+      "affiliation": "",
+      "photo": ""
+    }
+  ]
+}

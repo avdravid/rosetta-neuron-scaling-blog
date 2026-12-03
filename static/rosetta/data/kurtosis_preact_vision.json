@@ -1,0 +1,99 @@
+{
+ "provenance": {
+  "source_files": [
+   "/global/home/users/amildravid/rosetta-neuron-scaling/beta_analysis/plot_kurtosis_scaling.py (PANELS['vision']; values transcribed there from a table image the user supplied in an earlier session)",
+   "/global/home/users/amildravid/rosetta-neuron-scaling/openclip_*/kurtosis/kurtosis_openclip_pre_50k.npz (per-neuron fp32 pre-GELU excess kurtosis over 50k ImageNet-val images; is_rosetta mask from that dir's best_buddies.json)",
+   "/global/home/users/amildravid/rosetta-neuron-scaling/kurtosis_preact_scaling_vision.png (the figure drawn from these values)"
+  ],
+  "method": "Mean excess kurtosis of OpenCLIP pre-activations (pre-GELU), Rosetta vs non-Rosetta (Rosetta = OpenCLIP side of Diffusion-OpenCLIP mutual top-1 pairs). The 5-point series is the table in plot_kurtosis_scaling.py; the three local npz files were re-averaged as a check.",
+  "paper_figure": "camera-ready Fig 29b (not present in the repo's neuron_pop.pdf build, so not checkable against a PDF)",
+  "checked_against_paper": "B/16 (0.906 / 0.651) and L/14 (3.274 / 0.533) recompute to the table values. H/14 does NOT: the local npz gives 2.749 / 0.589 vs table 3.20 / 0.45. bigG/14 and EVA-E/14 have no local npz (not_found)."
+ },
+ "x_label": "Model size (# MLP neurons, OpenCLIP)",
+ "y_label": "Mean excess kurtosis (pre-activation)",
+ "models": [
+  "OpenCLIP ViT-B/16 (86M)",
+  "ViT-L/14 (300M)",
+  "ViT-H/14 (630M)",
+  "ViT-bigG/14 (1.8B)",
+  "EVA-02-CLIP-E/14 (4.4B)"
+ ],
+ "x": [
+  36864,
+  98304,
+  163840,
+  393216,
+  983040
+ ],
+ "rosetta": [
+  0.91,
+  3.27,
+  3.2,
+  3.57,
+  4.11
+ ],
+ "non_rosetta": [
+  0.65,
+  0.53,
+  0.45,
+  0.33,
+  0.29
+ ],
+ "local_recompute": [
+  {
+   "dir": "openclip_vitb16_quickgelu_metaclip_fullcc",
+   "model": "ViT-B-16-quickgelu/metaclip_fullcc",
+   "site": "pre-gelu",
+   "n_images": 50000,
+   "n_rosetta": 638,
+   "n_neurons": 36864,
+   "mean_rosetta": 0.906,
+   "mean_non_rosetta": 0.651,
+   "median_rosetta": 0.603,
+   "median_non_rosetta": 0.33,
+   "table_value": [
+    0.91,
+    0.65
+   ],
+   "status": "recomputed_matches_paper"
+  },
+  {
+   "dir": "openclip_vitl14_dfn2b",
+   "model": "ViT-L-14/dfn2b",
+   "site": "pre-gelu",
+   "n_images": 50000,
+   "n_rosetta": 1600,
+   "n_neurons": 98304,
+   "mean_rosetta": 3.274,
+   "mean_non_rosetta": 0.533,
+   "median_rosetta": 1.568,
+   "median_non_rosetta": 0.328,
+   "table_value": [
+    3.27,
+    0.53
+   ],
+   "status": "recomputed_matches_paper"
+  },
+  {
+   "dir": "openclip_vith14_laion2b_s32b_b79k copy",
+   "model": "ViT-H-14/laion2b_s32b_b79k",
+   "site": "pre-gelu",
+   "n_images": 50000,
+   "n_rosetta": 2189,
+   "n_neurons": 163840,
+   "mean_rosetta": 2.749,
+   "mean_non_rosetta": 0.589,
+   "median_rosetta": 1.703,
+   "median_non_rosetta": 0.361,
+   "table_value": [
+    3.2,
+    0.45
+   ],
+   "status": "recomputed_mismatch"
+  }
+ ],
+ "notes": [
+  "The B/16 npz uses the ViT-B-16-quickgelu / metaclip_fullcc tower whose Rosetta mask comes from a 1000-image matching run (638 pairs), not the 50k-image run behind Fig 3b (708 pairs).",
+  "Pre-activation excess kurtosis can be negative (about 16% of units); means, not log-scale summaries, are plotted."
+ ]
+}

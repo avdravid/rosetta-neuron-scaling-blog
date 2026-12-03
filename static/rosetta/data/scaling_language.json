@@ -1,0 +1,477 @@
+{
+ "provenance": {
+  "source_files": [
+   "/global/home/users/amildravid/rosetta-neuron-scaling/plot_scale_final.ipynb (cell 1, arrays *_x/*_y; identical arrays in cells 2-4 and slideshow_aligned_rosetta_plots.py)",
+   "/global/home/users/amildravid/rosetta-neuron-scaling/neuron_pop.pdf p.5 vector markers (check only)",
+   "/global/home/users/amildravid/rosetta-neuron-scaling/*/correlations/best_buddies_stats.json, */rosetta/rosetta_anchors.json, */run.log (cross-check only)"
+  ],
+  "method": "Counts and x positions copied from the hardcoded arrays the paper figure was drawn from; x = mean total MLP neuron count of the matched models as written in the notebook. Fits recomputed with np.polyfit(log x, log R, 1) as plot_power_law() does. Every PDF marker was digitized (axis calibration from tick marks, residual <1e-4 decade) and agrees with the notebook arrays within 0.3%.",
+  "paper_figure": "Figure 3a (neuron_pop.pdf p.5); models in Table 2",
+  "checked_against_paper": "recomputed_matches_paper: all five recomputed (c, alpha) round to the legend values; digitized PDF markers match notebook values within 0.3%."
+ },
+ "x_label": "Model size (# MLP neurons, mean over matched models)",
+ "y_label": "# Rosetta Neurons",
+ "fit_form": "R = c * x^alpha, OLS in natural-log space",
+ "curves": [
+  {
+   "key": "opt_qwen",
+   "label": "OPT\u2013Qwen2.5",
+   "collapsed": false,
+   "families": [
+    "OPT",
+    "Qwen2.5"
+   ],
+   "paper_fit": {
+    "c": 12.43,
+    "alpha": 0.57
+   },
+   "recomputed_fit": {
+    "c": 12.4275,
+    "alpha": 0.5714,
+    "r2_log": 0.99
+   },
+   "fit_from_architecture_x": {
+    "c": 12.6034,
+    "alpha": 0.5712,
+    "r2_log": 0.9893
+   },
+   "points": [
+    {
+     "models": [
+      "OPT-1.3B",
+      "Qwen2.5-1.5B"
+     ],
+     "x": 223744.0,
+     "R": 14890,
+     "x_from_architecture": 223744.0,
+     "digitized_R": 14866
+    },
+    {
+     "models": [
+      "OPT-2.7B",
+      "Qwen2.5-3B"
+     ],
+     "x": 361984.0,
+     "R": 18034,
+     "x_from_architecture": 361984.0,
+     "digitized_R": 17992
+    },
+    {
+     "models": [
+      "OPT-6.7B",
+      "Qwen2.5-7B"
+     ],
+     "x": 580000.0,
+     "R": 24000,
+     "x_from_architecture": 527360.0,
+     "digitized_R": 23956
+    },
+    {
+     "models": [
+      "OPT-13B",
+      "Qwen2.5-14B"
+     ],
+     "x": 741376.0,
+     "R": 27000,
+     "x_from_architecture": 741376.0,
+     "digitized_R": 26991
+    },
+    {
+     "models": [
+      "OPT-30B",
+      "Qwen2.5-32B"
+     ],
+     "x": 1572864.0,
+     "R": 45000,
+     "x_from_architecture": 1572864.0,
+     "digitized_R": 44972
+    }
+   ]
+  },
+  {
+   "key": "pythia_opt",
+   "label": "Pythia\u2013OPT",
+   "collapsed": false,
+   "families": [
+    "Pythia",
+    "OPT"
+   ],
+   "paper_fit": {
+    "c": 2.2,
+    "alpha": 0.68
+   },
+   "recomputed_fit": {
+    "c": 2.1978,
+    "alpha": 0.6779,
+    "r2_log": 0.9952
+   },
+   "fit_from_architecture_x": {
+    "c": 2.1306,
+    "alpha": 0.6813,
+    "r2_log": 0.9914
+   },
+   "points": [
+    {
+     "models": [
+      "Pythia-160M",
+      "OPT-125M"
+     ],
+     "x": 36864.0,
+     "R": 2609,
+     "x_from_architecture": 36864.0,
+     "digitized_R": 2605,
+     "member_neurons_as_plotted": [
+      36864,
+      36864
+     ],
+     "repo_run_values": {
+      "pythia_opt_gpt2_rosetta/facebook_opt-125m/correlations/best_buddies_stats.json": 3092,
+      "outputs_anchor_pythia160m_gpt2_opt125m/facebook_opt-125m/correlations/best_buddies_stats.json": 2684
+     }
+    },
+    {
+     "models": [
+      "Pythia-410M",
+      "OPT-350M"
+     ],
+     "x": 98304.0,
+     "R": 5418,
+     "x_from_architecture": 98304.0,
+     "digitized_R": 5406,
+     "member_neurons_as_plotted": [
+      98304,
+      98304
+     ],
+     "repo_run_values": {
+      "rosetta_0_5b_10m/facebook_opt-350m/correlations/best_buddies_stats.json": 3425
+     }
+    },
+    {
+     "models": [
+      "Pythia-1.4B",
+      "OPT-1.3B"
+     ],
+     "x": 196608.0,
+     "R": 9001,
+     "x_from_architecture": 196608.0,
+     "digitized_R": 9008,
+     "member_neurons_as_plotted": [
+      196608,
+      196608
+     ]
+    },
+    {
+     "models": [
+      "Pythia-2.8B",
+      "OPT-2.7B"
+     ],
+     "x": 360448.0,
+     "R": 13686,
+     "x_from_architecture": 327680.0,
+     "digitized_R": 13708,
+     "member_neurons_as_plotted": [
+      393216,
+      327680
+     ],
+     "repo_run_values": {
+      "rosetta_3b_10mdata_pythia_anchor/facebook_opt-2.7b/correlations/best_buddies_stats.json": 13686
+     }
+    },
+    {
+     "models": [
+      "Pythia-6.9B",
+      "OPT-6.7B"
+     ],
+     "x": 524288.0,
+     "R": 16276,
+     "x_from_architecture": 524288.0,
+     "digitized_R": 16277,
+     "member_neurons_as_plotted": [
+      524288,
+      524288
+     ],
+     "repo_run_values": {
+      "rosetta_7b_10m/facebook_opt-6.7b/correlations/best_buddies_stats.json": 14276
+     }
+    },
+    {
+     "models": [
+      "Pythia-12B",
+      "OPT-13B"
+     ],
+     "x": 778240.0,
+     "R": 20282,
+     "x_from_architecture": 778240.0,
+     "digitized_R": 20272,
+     "member_neurons_as_plotted": [
+      737280,
+      819200
+     ],
+     "repo_run_values": {
+      "pythia_opt_qwen_12b/facebook_opt-13b/correlations/best_buddies_stats.json": 19282
+     }
+    }
+   ]
+  },
+  {
+   "key": "pythia_gpt2",
+   "label": "Pythia\u2013GPT2",
+   "collapsed": false,
+   "families": [
+    "Pythia",
+    "GPT2"
+   ],
+   "paper_fit": {
+    "c": 7.98,
+    "alpha": 0.54
+   },
+   "recomputed_fit": {
+    "c": 7.9766,
+    "alpha": 0.544,
+    "r2_log": 0.9999
+   },
+   "fit_from_architecture_x": {
+    "c": 7.9766,
+    "alpha": 0.544,
+    "r2_log": 0.9999
+   },
+   "points": [
+    {
+     "models": [
+      "Pythia-160M",
+      "GPT2-124M"
+     ],
+     "x": 36864.0,
+     "R": 2441,
+     "x_from_architecture": 36864.0,
+     "digitized_R": 2437,
+     "member_neurons_as_plotted": [
+      36864,
+      36864
+     ],
+     "repo_run_values": {
+      "pythia_opt_gpt2_rosetta/gpt2/correlations/best_buddies_stats.json": 2919,
+      "outputs_anchor_pythia160m_gpt2_opt125m/gpt2/correlations/best_buddies_stats.json": 2672
+     }
+    },
+    {
+     "models": [
+      "Pythia-410M",
+      "GPT2-355M"
+     ],
+     "x": 98304.0,
+     "R": 4118,
+     "x_from_architecture": 98304.0,
+     "digitized_R": 4119,
+     "member_neurons_as_plotted": [
+      98304,
+      98304
+     ],
+     "repo_run_values": {
+      "rosetta_0_5b_10m/gpt2-medium/correlations/best_buddies_stats.json": 4018
+     }
+    },
+    {
+     "models": [
+      "Pythia-1.4B",
+      "GPT2-1.5B"
+     ],
+     "x": 251904.0,
+     "R": 6945,
+     "x_from_architecture": 251904.0,
+     "digitized_R": 6962,
+     "member_neurons_as_plotted": [
+      196608,
+      307200
+     ]
+    }
+   ]
+  },
+  {
+   "key": "opt_pythia_gpt2",
+   "label": "OPT\u2013Pythia\u2013GPT2",
+   "collapsed": true,
+   "families": [
+    "Pythia",
+    "OPT",
+    "GPT2"
+   ],
+   "paper_fit": {
+    "c": 2.43,
+    "alpha": 0.59
+   },
+   "recomputed_fit": {
+    "c": 2.4348,
+    "alpha": 0.5913,
+    "r2_log": 0.9769
+   },
+   "fit_from_architecture_x": {
+    "c": 2.4348,
+    "alpha": 0.5913,
+    "r2_log": 0.9769
+   },
+   "points": [
+    {
+     "models": [
+      "Pythia-160M",
+      "OPT-125M",
+      "GPT2-124M"
+     ],
+     "x": 36864.0,
+     "R": 1278,
+     "x_from_architecture": 36864.0,
+     "digitized_R": 1280,
+     "member_neurons_as_plotted": [
+      36864,
+      36864,
+      36864
+     ],
+     "repo_run_values": {
+      "pythia_opt_gpt2_rosetta/rosetta/rosetta_anchors.json": 1494,
+      "outputs_anchor_pythia160m_gpt2_opt125m/rosetta/rosetta_anchors.json": 1316
+     }
+    },
+    {
+     "models": [
+      "Pythia-410M",
+      "OPT-350M",
+      "GPT2-355M"
+     ],
+     "x": 98304.0,
+     "R": 1980,
+     "x_from_architecture": 98304.0,
+     "digitized_R": 1985,
+     "member_neurons_as_plotted": [
+      98304,
+      98304,
+      98304
+     ],
+     "repo_run_values": {
+      "rosetta_0_5b_10m/rosetta/rosetta_anchors.json": 1680
+     }
+    },
+    {
+     "models": [
+      "Pythia-1.4B",
+      "OPT-1.3B",
+      "GPT2-1.5B"
+     ],
+     "x": 233472.0,
+     "R": 3830,
+     "x_from_architecture": 233472.0,
+     "digitized_R": 3834,
+     "member_neurons_as_plotted": [
+      196608,
+      196608,
+      307200
+     ]
+    }
+   ]
+  },
+  {
+   "key": "pythia_opt_qwen",
+   "label": "Pythia\u2013OPT\u2013Qwen2.5",
+   "collapsed": true,
+   "families": [
+    "Pythia",
+    "OPT",
+    "Qwen2.5"
+   ],
+   "paper_fit": {
+    "c": 1.99,
+    "alpha": 0.6
+   },
+   "recomputed_fit": {
+    "c": 1.9936,
+    "alpha": 0.6017,
+    "r2_log": 0.9867
+   },
+   "fit_from_architecture_x": {
+    "c": 2.1595,
+    "alpha": 0.5962,
+    "r2_log": 0.9888
+   },
+   "points": [
+    {
+     "models": [
+      "Pythia-1.4B",
+      "OPT-1.3B",
+      "Qwen2.5-1.5B"
+     ],
+     "x": 214698.67,
+     "R": 3294,
+     "x_from_architecture": 214698.67,
+     "digitized_R": 3291,
+     "member_neurons_as_plotted": [
+      196608,
+      196608,
+      250880
+     ]
+    },
+    {
+     "models": [
+      "Pythia-2.8B",
+      "OPT-2.7B",
+      "Qwen2.5-3B"
+     ],
+     "x": 372394.67,
+     "R": 4383,
+     "x_from_architecture": 350549.33,
+     "digitized_R": 4382,
+     "member_neurons_as_plotted": [
+      393216,
+      327680,
+      396288
+     ],
+     "repo_run_values": {
+      "rosetta_3b_10mdata_pythia_anchor/rosetta/rosetta_anchors.json": 4370
+     }
+    },
+    {
+     "models": [
+      "Pythia-6.9B",
+      "OPT-6.7B",
+      "Qwen2.5-7B"
+     ],
+     "x": 526336.0,
+     "R": 5306,
+     "x_from_architecture": 526336.0,
+     "digitized_R": 5304,
+     "member_neurons_as_plotted": [
+      524288,
+      524288,
+      530432
+     ],
+     "repo_run_values": {
+      "rosetta_7b_10m/rosetta/rosetta_anchors.json": 5306
+     }
+    },
+    {
+     "models": [
+      "Pythia-12B",
+      "OPT-13B",
+      "Qwen2.5-14B"
+     ],
+     "x": 740010.67,
+     "R": 7042,
+     "x_from_architecture": 740010.67,
+     "digitized_R": 7029,
+     "member_neurons_as_plotted": [
+      737280,
+      819200,
+      663552
+     ],
+     "repo_run_values": {
+      "pythia_opt_qwen_12b/rosetta/rosetta_anchors.json": 7342
+     }
+    }
+   ]
+  }
+ ],
+ "discrepancies": [
+  "Pythia-2.8B is entered as 393216 neurons in the notebook (Pythia-OPT and Pythia-OPT-Qwen2.5 x arrays); its architecture and run.log give 327680. The plotted x for the 2.8B pair is 360448 instead of 327680, and 372053.33 instead of 350549.33 for the collapsed curve. See fit_from_architecture_x for the effect.",
+  "OPT-Qwen2.5 x for the 7B pair is entered as 580000; the architecture mean (OPT-6.7B 524288, Qwen2.5-7B 530432) is 527360.",
+  "OPT-Qwen2.5 counts at 7B/14B/32B are round numbers (24000, 27000, 45000); no OPT-vs-Qwen2.5 run output exists in the repo to check them.",
+  "Where a repo run exists, some plotted counts differ from it: Pythia-OPT 6.9B plotted 16276 vs run 14276; 12B plotted 20282 vs run 19282; Pythia-OPT-Qwen2.5 12B plotted 7042 vs run 7342; 2.8B plotted 4383 vs run 4370; Pythia-GPT2 410M plotted 4118 vs run 4018. The 160M/410M repo runs use OpenWebText or a different setup and do not match either. Only Pythia-OPT 2.8B (13686) and Pythia-OPT-Qwen2.5 6.9B (5306) match exactly. The blog should plot the paper values (column R)."
+ ]
+}
