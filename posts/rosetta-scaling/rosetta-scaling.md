@@ -66,7 +66,7 @@ Why does taking a look at individual neurons even make sense in the first place?
 
 ### How should we discover interesting neurons?
 
-If we want to characterize some lawful behavior of neurons, we can’t naively enumerate every single one — neurons may reflect quirks of a particular model, while others may not respond to anything we can easily recognize. A very natural thing to try is the approach of [Bau et al. (2017)](https://arxiv.org/abs/1704.05796). In their “Network Dissection” line of work, they compare where individual units activate in an image with labeled segmentation masks corresponding to concepts such as objects, colors, etc. We could try a similar approach for language by labeling particular tokens. This gives a systematic way to identify interpretable units, but limits the search to the concepts covered by those annotations. The real world is heavy-tailed, and we can’t possibly label every single concept. In fact, we may not even know what concepts to look for a priori.
+If we want to characterize some lawful behavior of neurons, we can’t naively enumerate all potential explanations for every single neuron — neurons may reflect quirks of a particular model, while others may not respond to anything we can easily recognize. A very natural thing to try is the approach of [Bau et al. (2017)](https://arxiv.org/abs/1704.05796). In their “Network Dissection” line of work, they compare where individual units activate in an image with labeled segmentation masks corresponding to concepts such as objects, colors, etc. We could try a similar approach for language by labeling particular tokens. This gives a systematic way to identify interpretable units, but limits the search to the concepts covered by those annotations. The real world is heavy-tailed, and we can’t possibly label every single concept. In fact, we may not even know what concepts to look for a priori.
 
 Instead we are motivated by a theme that has been quite powerful in the natural sciences: *universality*. It’s based on the idea that some interesting properties can recur across different systems in the world despite differences in their particular details. Some examples of this include [convergent evolution](https://en.wikipedia.org/wiki/Convergent_evolution) in biology and [universality classes](https://en.wikipedia.org/wiki/Universality_class) in statistical mechanics. Different systems can independently arrive at similar behaviors because they face similar constraints or processes in our world. Universality suggests that this structure reflects something fundamental about the world rather than an idiosyncrasy of one system. So the question we ask is:
 
@@ -131,7 +131,7 @@ I was also encouraged by Universal Neurons in GPT2 Language Models ([Gurnee et a
 
 **Model families and data.** We matched pairs of models across several base model families: Pythia, GPT-2, OPT and Qwen-2.5 for language; DINOv2, Pixio, OpenCLIP and conditional diffusion transformers for vision. We go up to ~30B parameters for language and ~5B for vision. In the language setting, each pair of models used for matching was evaluated on a shared set of approximately 10 million tokens formed by sampling sequences i.i.d. from The Pile ([Gao et al., 2020](https://arxiv.org/abs/2101.00027)). For vision models, we follow the procedure from our original paper and match a generative model with a discriminative model. We sample 50,000 class-balanced images from a diffusion model by conditioning on ImageNet-1k labels and then pass these images through the discriminative model. Ablations on these choices are provided in [the paper](https://arxiv.org/pdf/2606.03990#page=48).
 
-**Forming the scaling curves.** We form our scaling curves by taking two model families at approximately matched scale, finding the Rosetta Neurons, and repeating at increasingly larger model sizes from the same two families. This gives a scaling law for the Rosetta Neurons among that pair of models. We can collapse these curves into a single trajectory based on the more general notion of a Rosetta Neuron from [Section 2.3](#rosetta-neuron-matching-procedure): if two or more curves share a single model family, then we use that family as the anchor and retain only neurons that have a match in every other family. This produces a stricter notion of universality by keeping neurons shared across more than two model families.[^collapse]
+**Forming the scaling curves.** We form our scaling curves by taking two model families at approximately matched scale, finding the Rosetta Neurons, and repeating at increasingly larger model sizes from the same two families. This gives a scaling law for the Rosetta Neurons among that pair of models. We can collapse these curves into a single trajectory based on the more general notion of a Rosetta Neuron from [Section 2.3](#rosetta-neuron-matching-procedure): if two or more curves share a single model family, then we use that family as the anchor and retain only neurons that have a match in every other family. This produces a stricter notion of universality by keeping neurons shared across more than two model families.
 
 We hypothesize that the number of Rosetta Neurons follows a power law as a function of model size — as do [many things in the world](https://www.youtube.com/watch?v=fCn8zs912OE)! So, we model the number of discovered Rosetta Neurons as a power law in model size, $|\mathcal{R}| = c\,x^{\alpha}$, where $|\mathcal{R}|$ denotes the number of discovered neuron correspondences. Since the matched models are at approximately the same scale, we use their average total neuron count $x$ to represent the scale of the matched models. Here, the exponent $\alpha$ is the most interesting quantity,[^exponent] since it tells us how quickly the number of Rosetta Neurons grows with scale. The constant $c$ depends more strongly on the particular model families and experimental setting.
 
@@ -292,7 +292,7 @@ Our results suggest that, as models grow, more of their neurons may be mixing mo
 
 Understanding the extent to which representations are shared across systems has been of interest in both deep learning ([Raghu et al., 2017](https://arxiv.org/abs/1706.05806); [Morcos et al., 2018](https://arxiv.org/abs/1806.05759); [Kornblith et al., 2019](https://arxiv.org/abs/1905.00414); [Bansal et al., 2021](https://arxiv.org/abs/2106.07682); [Lenc & Vedaldi, 2015](https://arxiv.org/abs/1411.5908); [Li et al., 2015](https://arxiv.org/abs/1511.07543)) and neuroscience ([Kriegeskorte et al., 2008](https://doi.org/10.3389/neuro.06.004.2008); [Haxby et al., 2011](https://doi.org/10.1016/j.neuron.2011.08.026); [Hasson et al., 2004](https://doi.org/10.1126/science.1089506); [Williams et al., 2021](https://arxiv.org/abs/2110.14739); [Canatar et al., 2023](https://arxiv.org/abs/2309.12821)). Recently, this question has gained renewed attention through the Platonic Representation Hypothesis ([Huh et al., 2024](https://arxiv.org/abs/2405.07987)), which proposes that models converge toward a shared representation of reality with scale, even when trained on different modalities. Recent work has questioned what is actually converging: shared neighborhoods rather than global geometry ([Gröger et al., 2026](https://arxiv.org/abs/2602.14486)), relational structure rather than metric distances ([You et al., 2026](https://arxiv.org/abs/2609.27252)), and coarse semantic overlap rather than fine-grained alignment ([Koepke et al., 2026](https://arxiv.org/abs/2604.18572)).
 
-For future work in this area, I think we would benefit from being precise about what we mean by “representational convergence.” For example, [Doshi et al. (2026)](https://arxiv.org/abs/2610.07168) distinguish *similarity*, where representations organize inputs into similar neighborhoods, from *alignment*, where the same inputs are represented in the same coordinates. Both capture meaningful overlap, but at different levels. Two representations can have similar structure without actually using the same coordinate system. Our results suggest that as models scale, they are not aligning at the most native coordinate system: the neuron basis.
+For future work in this area, I think we would benefit from being precise about what we mean by “representational convergence.” For example, [Doshi et al. (2026)](https://arxiv.org/abs/2610.07168) distinguish *similarity*, where representations organize inputs into similar neighborhoods, from *alignment*, where shared information is encoded along the same directions within a common representation space. Both capture meaningful overlap, but at different levels. Two representations can have similar structure without actually using the same coordinate system. Our results suggest that as models scale, they are not aligning at the most native coordinate system: the neuron basis.
 
 ### Bridging the “biology” and “physics” of AI
 
@@ -343,43 +343,41 @@ For this blog post, I’d like to thank my co-authors Yasaman Bahri, Alyosha Efr
 25. Kriegeskorte et al. (2008). [Representational Similarity Analysis – Connecting the Branches of Systems Neuroscience](https://doi.org/10.3389/neuro.06.004.2008).
 26. Dekel et al. (2015). [Best-Buddies Similarity for Robust Template Matching](https://openaccess.thecvf.com/content_cvpr_2015/html/Dekel_Best-Buddies_Similarity_for_2015_CVPR_paper.html).
 27. Gao et al. (2020). [The Pile: An 800GB Dataset of Diverse Text for Language Modeling](https://arxiv.org/abs/2101.00027).
-28. Stanley (1999). [Scaling, Universality, and Renormalization: Three Pillars of Modern Critical Phenomena](https://doi.org/10.1103/RevModPhys.71.S358).
-29. Qiu et al. (2025). [Scaling Collapse Reveals Universal Dynamics in Compute-Optimally Trained Neural Networks](https://arxiv.org/abs/2507.02119).
-30. Radovanović et al. (2010). [Hubs in Space: Popular Nearest Neighbors in High-Dimensional Data](https://jmlr.org/papers/v11/radovanovic10a.html).
-31. Bricken et al. (2023a). [Emergence of Sparse Representations from Noise](https://proceedings.mlr.press/v202/bricken23a.html).
-32. Cammarata (2026). [Neural Networks Are Already Clean](https://already-clean.goodfire.com/).
-33. Jacot et al. (2018). [Neural Tangent Kernel: Convergence and Generalization in Neural Networks](https://arxiv.org/abs/1806.07572).
-34. Saxe et al. (2014). [Exact Solutions to the Nonlinear Dynamics of Learning in Deep Linear Neural Networks](https://arxiv.org/abs/1312.6120).
-35. Saxe et al. (2019). [A Mathematical Theory of Semantic Development in Deep Neural Networks](https://doi.org/10.1073/pnas.1820226116).
-36. Olah et al. (2020). [Zoom In: An Introduction to Circuits](https://distill.pub/2020/circuits/zoom-in/).
-37. Gurnee et al. (2023). [Finding Neurons in a Haystack: Case Studies with Sparse Probing](https://arxiv.org/abs/2305.01610).
-38. Prieto et al. (2026). [From Data Statistics to Feature Geometry: How Correlations Shape Superposition](https://arxiv.org/abs/2603.09972).
-39. Avrahamy et al. (2026). [Disentangling MLP Neuron Weights in Vocabulary Space](https://arxiv.org/abs/2604.06005).
-40. nostalgebraist (2020). [Interpreting GPT: The Logit Lens](https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens).
-41. Gao (2026). [Neural Networks Are Not Already Clean](https://www.lesswrong.com/posts/Dkh7pXKjoNWkkxQDz/neural-networks-are-not-already-clean).
-42. Zeiler & Fergus (2014). [Visualizing and Understanding Convolutional Networks](https://arxiv.org/abs/1311.2901).
-43. Goh et al. (2021). [Multimodal Neurons in Artificial Neural Networks](https://distill.pub/2021/multimodal-neurons/).
-44. Geva et al. (2022). [Transformer Feed-Forward Layers Build Predictions by Promoting Concepts in the Vocabulary Space](https://arxiv.org/abs/2203.14680).
-45. Arora et al. (2026). [Language Model Circuits Are Sparse in the Neuron Basis](https://arxiv.org/abs/2601.22594).
-46. Tigges et al. (2026). [Neurons as an Interpretable Basis](https://www.goodfire.com/research/neurons-as-an-interpretable-basis).
-47. Shone & Dunlap (2026). [Returning to the Neuron Basis for Interpretability, Part 1: Answering Three Objections](https://alignment.anthropic.com/2026/neuron-basis-theory/).
-48. Bills et al. (2023). [Language Models Can Explain Neurons in Language Models](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html).
-49. Raghu et al. (2017). [SVCCA: Singular Vector Canonical Correlation Analysis for Deep Learning Dynamics and Interpretability](https://arxiv.org/abs/1706.05806).
-50. Morcos et al. (2018). [Insights on Representational Similarity in Neural Networks with Canonical Correlation](https://arxiv.org/abs/1806.05759).
-51. Kornblith et al. (2019). [Similarity of Neural Network Representations Revisited](https://arxiv.org/abs/1905.00414).
-52. Bansal et al. (2021). [Revisiting Model Stitching to Compare Neural Representations](https://arxiv.org/abs/2106.07682).
-53. Lenc & Vedaldi (2015). [Understanding Image Representations by Measuring Their Equivariance and Equivalence](https://arxiv.org/abs/1411.5908).
-54. Li et al. (2015). [Convergent Learning: Do Different Neural Networks Learn the Same Representations?](https://arxiv.org/abs/1511.07543).
-55. Haxby et al. (2011). [A Common, High-Dimensional Model of the Representational Space in Human Ventral Temporal Cortex](https://doi.org/10.1016/j.neuron.2011.08.026).
-56. Hasson et al. (2004). [Intersubject Synchronization of Cortical Activity During Natural Vision](https://doi.org/10.1126/science.1089506).
-57. Williams et al. (2021). [Generalized Shape Metrics on Neural Representations](https://arxiv.org/abs/2110.14739).
-58. Canatar et al. (2023). [A Spectral Theory of Neural Prediction and Alignment](https://arxiv.org/abs/2309.12821).
-59. Gröger et al. (2026). [Revisiting the Platonic Representation Hypothesis: An Aristotelian View](https://arxiv.org/abs/2602.14486).
-60. You et al. (2026). [What Converges in the Platonic Representation Hypothesis? Structure over Geometry](https://arxiv.org/abs/2609.27252).
-61. Koepke et al. (2026). [Back into Plato’s Cave: Examining Cross-modal Representational Convergence at Scale](https://arxiv.org/abs/2604.18572).
-62. Doshi et al. (2026). [A Theory of Platonic Representations in Language Models](https://arxiv.org/abs/2610.07168).
-63. Simon et al. (2026). [There Will Be a Scientific Theory of Deep Learning](https://arxiv.org/abs/2604.21691).
-64. Hernandez et al. (2022). [Scaling Laws and Interpretability of Learning from Repeated Data](https://arxiv.org/abs/2205.10487).
+28. Radovanović et al. (2010). [Hubs in Space: Popular Nearest Neighbors in High-Dimensional Data](https://jmlr.org/papers/v11/radovanovic10a.html).
+29. Bricken et al. (2023a). [Emergence of Sparse Representations from Noise](https://proceedings.mlr.press/v202/bricken23a.html).
+30. Cammarata (2026). [Neural Networks Are Already Clean](https://already-clean.goodfire.com/).
+31. Jacot et al. (2018). [Neural Tangent Kernel: Convergence and Generalization in Neural Networks](https://arxiv.org/abs/1806.07572).
+32. Saxe et al. (2014). [Exact Solutions to the Nonlinear Dynamics of Learning in Deep Linear Neural Networks](https://arxiv.org/abs/1312.6120).
+33. Saxe et al. (2019). [A Mathematical Theory of Semantic Development in Deep Neural Networks](https://doi.org/10.1073/pnas.1820226116).
+34. Olah et al. (2020). [Zoom In: An Introduction to Circuits](https://distill.pub/2020/circuits/zoom-in/).
+35. Gurnee et al. (2023). [Finding Neurons in a Haystack: Case Studies with Sparse Probing](https://arxiv.org/abs/2305.01610).
+36. Prieto et al. (2026). [From Data Statistics to Feature Geometry: How Correlations Shape Superposition](https://arxiv.org/abs/2603.09972).
+37. Avrahamy et al. (2026). [Disentangling MLP Neuron Weights in Vocabulary Space](https://arxiv.org/abs/2604.06005).
+38. nostalgebraist (2020). [Interpreting GPT: The Logit Lens](https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens).
+39. Gao (2026). [Neural Networks Are Not Already Clean](https://www.lesswrong.com/posts/Dkh7pXKjoNWkkxQDz/neural-networks-are-not-already-clean).
+40. Zeiler & Fergus (2014). [Visualizing and Understanding Convolutional Networks](https://arxiv.org/abs/1311.2901).
+41. Goh et al. (2021). [Multimodal Neurons in Artificial Neural Networks](https://distill.pub/2021/multimodal-neurons/).
+42. Geva et al. (2022). [Transformer Feed-Forward Layers Build Predictions by Promoting Concepts in the Vocabulary Space](https://arxiv.org/abs/2203.14680).
+43. Arora et al. (2026). [Language Model Circuits Are Sparse in the Neuron Basis](https://arxiv.org/abs/2601.22594).
+44. Tigges et al. (2026). [Neurons as an Interpretable Basis](https://www.goodfire.com/research/neurons-as-an-interpretable-basis).
+45. Shone & Dunlap (2026). [Returning to the Neuron Basis for Interpretability, Part 1: Answering Three Objections](https://alignment.anthropic.com/2026/neuron-basis-theory/).
+46. Bills et al. (2023). [Language Models Can Explain Neurons in Language Models](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html).
+47. Raghu et al. (2017). [SVCCA: Singular Vector Canonical Correlation Analysis for Deep Learning Dynamics and Interpretability](https://arxiv.org/abs/1706.05806).
+48. Morcos et al. (2018). [Insights on Representational Similarity in Neural Networks with Canonical Correlation](https://arxiv.org/abs/1806.05759).
+49. Kornblith et al. (2019). [Similarity of Neural Network Representations Revisited](https://arxiv.org/abs/1905.00414).
+50. Bansal et al. (2021). [Revisiting Model Stitching to Compare Neural Representations](https://arxiv.org/abs/2106.07682).
+51. Lenc & Vedaldi (2015). [Understanding Image Representations by Measuring Their Equivariance and Equivalence](https://arxiv.org/abs/1411.5908).
+52. Li et al. (2015). [Convergent Learning: Do Different Neural Networks Learn the Same Representations?](https://arxiv.org/abs/1511.07543).
+53. Haxby et al. (2011). [A Common, High-Dimensional Model of the Representational Space in Human Ventral Temporal Cortex](https://doi.org/10.1016/j.neuron.2011.08.026).
+54. Hasson et al. (2004). [Intersubject Synchronization of Cortical Activity During Natural Vision](https://doi.org/10.1126/science.1089506).
+55. Williams et al. (2021). [Generalized Shape Metrics on Neural Representations](https://arxiv.org/abs/2110.14739).
+56. Canatar et al. (2023). [A Spectral Theory of Neural Prediction and Alignment](https://arxiv.org/abs/2309.12821).
+57. Gröger et al. (2026). [Revisiting the Platonic Representation Hypothesis: An Aristotelian View](https://arxiv.org/abs/2602.14486).
+58. You et al. (2026). [What Converges in the Platonic Representation Hypothesis? Structure over Geometry](https://arxiv.org/abs/2609.27252).
+59. Koepke et al. (2026). [Back into Plato’s Cave: Examining Cross-modal Representational Convergence at Scale](https://arxiv.org/abs/2604.18572).
+60. Doshi et al. (2026). [A Theory of Platonic Representations in Language Models](https://arxiv.org/abs/2610.07168).
+61. Simon et al. (2026). [There Will Be a Scientific Theory of Deep Learning](https://arxiv.org/abs/2604.21691).
+62. Hernandez et al. (2022). [Scaling Laws and Interpretability of Learning from Repeated Data](https://arxiv.org/abs/2205.10487).
 
 ## Citation
 
@@ -397,7 +395,7 @@ url={https://openreview.net/forum?id=DSJ3gXMTGb}
 ```
 
 
-[^nobel]: This discovery earned them the [1981 Nobel Prize in Physiology or Medicine](https://www.nobelprize.org/prizes/medicine/1981/summary/).
+[^nobel]: This discovery earned them the [1981 Nobel Prize in Physiology or Medicine](https://www.nobelprize.org/prizes/medicine/1981/summary/). Watch a video account of this at: [youtube.com/watch?v=IOHayh06LJ4](https://www.youtube.com/watch?v=IOHayh06LJ4).
 
 [^neocognitron]: In fact, Hubel and Wiesel’s findings inspired one of the earliest neural networks: Fukushima’s Neocognitron (1980).
 
@@ -420,8 +418,6 @@ url={https://openreview.net/forum?id=DSJ3gXMTGb}
 [^physicslineage]: This is more of a “Physics of AI” lineage.
 
 [^biologylineage]: E.g., [Dravid\*, Gandelsman\* et al., 2023](https://arxiv.org/abs/2306.09346); [Dravid et al., 2024](https://arxiv.org/abs/2406.09413); [Jiang\*, Dravid\* et al., 2025](https://arxiv.org/abs/2506.08010), which are more “Biology of AI.”
-
-[^collapse]: This reminds me of scaling collapse in physics (e.g., see [Stanley, 1999](https://doi.org/10.1103/RevModPhys.71.S358)), where rescaling the axes brings different curves onto a master curve, revealing universal behavior across seemingly different systems. The analogy here is loose though, since we don’t apply a closed-form transformation to the axes. This is applied in some deep learning scaling law papers (e.g., [Qiu et al., 2025](https://arxiv.org/abs/2507.02119); [Cagnetta et al., 2026](https://arxiv.org/abs/2602.07488)).
 
 [^exponent]: It’s also what most people care about in understanding scaling laws (e.g., see [Bahri et al., 2024](https://arxiv.org/abs/2102.06701)).
 
