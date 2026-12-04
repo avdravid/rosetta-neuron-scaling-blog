@@ -427,7 +427,7 @@ url={https://openreview.net/forum?id=DSJ3gXMTGb}
 
 [^featdef]: See the discussion of what a feature is in [Elhage et al., 2022](https://transformer-circuits.pub/2022/toy_model/#motivation-features).
 
-[^theoryfeat]: A theorist may think of “features” as eigenvectors of the Neural Tangent Kernel ([Jacot et al., 2018](https://arxiv.org/abs/1806.07572)) or singular vectors of the input–output correlation matrix for deep linear networks ([Saxe et al., 2014](https://arxiv.org/abs/1312.6120); [Saxe et al., 2019](https://doi.org/10.1073/pnas.1820226116)).
+[^theoryfeat]: See discussion in [What is a feature](https://www.lesswrong.com/posts/yDQzMbbLdFaCTjCeJ/what-is-a-feature). In some theoretical works, analogous notions of “features” include eigenfunctions of the neural tangent kernel ([Jacot et al., 2018](https://arxiv.org/abs/1806.07572)) or singular modes of the input–output correlation matrix in deep linear networks ([Saxe et al., 2014](https://arxiv.org/abs/1312.6120); [Saxe et al., 2019](https://doi.org/10.1073/pnas.1820226116)), although they are not necessarily interpretable.
 
 [^phenom]: A good example of this is the Quantization Model of Neural Scaling ([Michaud et al., 2023](https://arxiv.org/abs/2303.13506)).
 
