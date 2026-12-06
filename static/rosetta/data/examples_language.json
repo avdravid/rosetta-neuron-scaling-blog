@@ -1526,305 +1526,6 @@
    "paper": null,
    "contexts": [
     {
-     "rank": 0,
-     "doc_id": "fd2d45554ef980eb90ea1c32e0250d7ec81b714f",
-     "in_paper_figure": false,
-     "paper_position": null,
-     "text": " Northern Virginia Thursday afternoon, parents found that their young son had drowned in a pond.\n\nA 3",
-     "models": [
-      {
-       "model": "EleutherAI/pythia-160m",
-       "display": "Pythia-160M",
-       "role": "anchor",
-       "tokens": [
-        {
-         "t": " Northern",
-         "a": -0.1689
-        },
-        {
-         "t": " Virginia",
-         "a": -0.024
-        },
-        {
-         "t": " Thursday",
-         "a": -0.0356
-        },
-        {
-         "t": " afternoon",
-         "a": -0.1602
-        },
-        {
-         "t": ",",
-         "a": -0.0454
-        },
-        {
-         "t": " parents",
-         "a": 0.9688
-        },
-        {
-         "t": " found",
-         "a": -0.1533
-        },
-        {
-         "t": " that",
-         "a": -0.168
-        },
-        {
-         "t": " their",
-         "a": 0.5859
-        },
-        {
-         "t": " young",
-         "a": 1.5156
-        },
-        {
-         "t": " son",
-         "a": 4.0938
-        },
-        {
-         "t": " had",
-         "a": -0.1328
-        },
-        {
-         "t": " drowned",
-         "a": -0.1533
-        },
-        {
-         "t": " in",
-         "a": -0.0046
-        },
-        {
-         "t": " a",
-         "a": -0.0347
-        },
-        {
-         "t": " pond",
-         "a": -0.1289
-        },
-        {
-         "t": ".",
-         "a": -0.0232
-        },
-        {
-         "t": "\n",
-         "a": -0.0315
-        },
-        {
-         "t": "\n",
-         "a": -0.0625
-        },
-        {
-         "t": "A",
-         "a": -0.0635
-        },
-        {
-         "t": " 3",
-         "a": -0.0391
-        }
-       ],
-       "focus": [
-        10,
-        11
-       ],
-       "focus_activation": 4.0938
-      },
-      {
-       "model": "gpt2",
-       "display": "GPT2-124M",
-       "role": "partner",
-       "tokens": [
-        {
-         "t": " Northern",
-         "a": -0.0549
-        },
-        {
-         "t": " Virginia",
-         "a": -0.1406
-        },
-        {
-         "t": " Thursday",
-         "a": -0.0874
-        },
-        {
-         "t": " afternoon",
-         "a": -0.0718
-        },
-        {
-         "t": ",",
-         "a": -0.105
-        },
-        {
-         "t": " parents",
-         "a": -0.0164
-        },
-        {
-         "t": " found",
-         "a": -0.0962
-        },
-        {
-         "t": " that",
-         "a": -0.0693
-        },
-        {
-         "t": " their",
-         "a": -0.1133
-        },
-        {
-         "t": " young",
-         "a": 2.0938
-        },
-        {
-         "t": " son",
-         "a": 1.7969
-        },
-        {
-         "t": " had",
-         "a": -0.0811
-        },
-        {
-         "t": " drowned",
-         "a": -0.1289
-        },
-        {
-         "t": " in",
-         "a": -0.0302
-        },
-        {
-         "t": " a",
-         "a": -0.1562
-        },
-        {
-         "t": " pond",
-         "a": -0.0605
-        },
-        {
-         "t": ".",
-         "a": -0.1187
-        },
-        {
-         "t": "\n",
-         "a": -0.0635
-        },
-        {
-         "t": "\n",
-         "a": -0.0635
-        },
-        {
-         "t": "A",
-         "a": -0.1099
-        },
-        {
-         "t": " 3",
-         "a": -0.1436
-        }
-       ],
-       "focus": [
-        10,
-        11
-       ],
-       "focus_activation": 1.7969,
-       "focus_activation_pooling": "single token"
-      },
-      {
-       "model": "facebook/opt-125m",
-       "display": "OPT-125M",
-       "role": "partner",
-       "tokens": [
-        {
-         "t": " Northern",
-         "a": 0.0
-        },
-        {
-         "t": " Virginia",
-         "a": 0.0
-        },
-        {
-         "t": " Thursday",
-         "a": 0.0
-        },
-        {
-         "t": " afternoon",
-         "a": 0.0
-        },
-        {
-         "t": ",",
-         "a": 0.0
-        },
-        {
-         "t": " parents",
-         "a": 0.0
-        },
-        {
-         "t": " found",
-         "a": 0.0
-        },
-        {
-         "t": " that",
-         "a": 0.0
-        },
-        {
-         "t": " their",
-         "a": 0.0
-        },
-        {
-         "t": " young",
-         "a": 0.125
-        },
-        {
-         "t": " son",
-         "a": 0.5234
-        },
-        {
-         "t": " had",
-         "a": 0.0
-        },
-        {
-         "t": " drowned",
-         "a": 0.0
-        },
-        {
-         "t": " in",
-         "a": 0.0
-        },
-        {
-         "t": " a",
-         "a": 0.0
-        },
-        {
-         "t": " pond",
-         "a": 0.0
-        },
-        {
-         "t": ".",
-         "a": 0.0
-        },
-        {
-         "t": "\n",
-         "a": 0.0
-        },
-        {
-         "t": "\n",
-         "a": 0.0
-        },
-        {
-         "t": "A",
-         "a": 0.0
-        },
-        {
-         "t": " 3",
-         "a": 0.0
-        }
-       ],
-       "focus": [
-        10,
-        11
-       ],
-       "focus_activation": 0.5234,
-       "focus_activation_pooling": "single token"
-      }
-     ]
-    },
-    {
      "rank": 1,
      "doc_id": "f668b166f3f4d6a2bfe06fff002f8b8f1e671b2e",
      "in_paper_figure": false,
@@ -3016,6 +2717,305 @@
         11
        ],
        "focus_activation": 0.4922,
+       "focus_activation_pooling": "single token"
+      }
+     ]
+    },
+    {
+     "rank": 5,
+     "doc_id": "066789a1c50cc64c4aa668fc3426604d1e54aec6",
+     "in_paper_figure": false,
+     "paper_position": null,
+     "text": " why most people don’t appreciate parents bringing their kids out at 10 p.m.: “Went",
+     "models": [
+      {
+       "model": "EleutherAI/pythia-160m",
+       "display": "Pythia-160M",
+       "role": "anchor",
+       "tokens": [
+        {
+         "t": " why",
+         "a": -0.0864
+        },
+        {
+         "t": " most",
+         "a": -0.1504
+        },
+        {
+         "t": " people",
+         "a": 2.5469
+        },
+        {
+         "t": " don",
+         "a": -0.1562
+        },
+        {
+         "t": "’",
+         "a": -0.0217
+        },
+        {
+         "t": "t",
+         "a": -0.165
+        },
+        {
+         "t": " appreciate",
+         "a": -0.0469
+        },
+        {
+         "t": " parents",
+         "a": 1.6328
+        },
+        {
+         "t": " bringing",
+         "a": -0.0938
+        },
+        {
+         "t": " their",
+         "a": 1.1328
+        },
+        {
+         "t": " kids",
+         "a": 3.9375
+        },
+        {
+         "t": " out",
+         "a": -0.0019
+        },
+        {
+         "t": " at",
+         "a": -0.1475
+        },
+        {
+         "t": " 10",
+         "a": -0.0034
+        },
+        {
+         "t": " p",
+         "a": -0.0139
+        },
+        {
+         "t": ".",
+         "a": -0.0008
+        },
+        {
+         "t": "m",
+         "a": -0.1406
+        },
+        {
+         "t": ".:",
+         "a": -0.1084
+        },
+        {
+         "t": " “",
+         "a": -0.1699
+        },
+        {
+         "t": "W",
+         "a": -0.0325
+        },
+        {
+         "t": "ent",
+         "a": -0.0442
+        }
+       ],
+       "focus": [
+        10,
+        11
+       ],
+       "focus_activation": 3.9375
+      },
+      {
+       "model": "gpt2",
+       "display": "GPT2-124M",
+       "role": "partner",
+       "tokens": [
+        {
+         "t": " most",
+         "a": -0.0835
+        },
+        {
+         "t": " people",
+         "a": 0.0258
+        },
+        {
+         "t": " don",
+         "a": -0.0369
+        },
+        {
+         "t": "’",
+         "a": -0.1338
+        },
+        {
+         "t": "’",
+         "a": 0.3867
+        },
+        {
+         "t": "t",
+         "a": -0.0713
+        },
+        {
+         "t": " appreciate",
+         "a": -0.0366
+        },
+        {
+         "t": " parents",
+         "a": -0.0942
+        },
+        {
+         "t": " bringing",
+         "a": -0.1001
+        },
+        {
+         "t": " their",
+         "a": -0.1279
+        },
+        {
+         "t": " kids",
+         "a": 2.2188
+        },
+        {
+         "t": " out",
+         "a": -0.0469
+        },
+        {
+         "t": " at",
+         "a": -0.0437
+        },
+        {
+         "t": " 10",
+         "a": -0.0579
+        },
+        {
+         "t": " p",
+         "a": -0.1689
+        },
+        {
+         "t": ".",
+         "a": -0.1641
+        },
+        {
+         "t": "m",
+         "a": 0.2715
+        },
+        {
+         "t": ".:",
+         "a": -0.166
+        },
+        {
+         "t": " “",
+         "a": -0.1699
+        },
+        {
+         "t": "“",
+         "a": -0.1641
+        },
+        {
+         "t": "W",
+         "a": -0.1602
+        }
+       ],
+       "focus": [
+        10,
+        11
+       ],
+       "focus_activation": 2.2188,
+       "focus_activation_pooling": "single token"
+      },
+      {
+       "model": "facebook/opt-125m",
+       "display": "OPT-125M",
+       "role": "partner",
+       "tokens": [
+        {
+         "t": " most",
+         "a": 0.0
+        },
+        {
+         "t": " people",
+         "a": 0.1201
+        },
+        {
+         "t": " don",
+         "a": 0.0
+        },
+        {
+         "t": "’",
+         "a": 0.0
+        },
+        {
+         "t": "’",
+         "a": 0.0
+        },
+        {
+         "t": "t",
+         "a": 0.0
+        },
+        {
+         "t": " appreciate",
+         "a": 0.0
+        },
+        {
+         "t": " parents",
+         "a": 0.0
+        },
+        {
+         "t": " bringing",
+         "a": 0.0
+        },
+        {
+         "t": " their",
+         "a": 0.0
+        },
+        {
+         "t": " kids",
+         "a": 0.3379
+        },
+        {
+         "t": " out",
+         "a": 0.0
+        },
+        {
+         "t": " at",
+         "a": 0.0
+        },
+        {
+         "t": " 10",
+         "a": 0.0
+        },
+        {
+         "t": " p",
+         "a": 0.0
+        },
+        {
+         "t": ".",
+         "a": 0.0
+        },
+        {
+         "t": "m",
+         "a": 0.0
+        },
+        {
+         "t": ".:",
+         "a": 0.0
+        },
+        {
+         "t": " “",
+         "a": 0.0
+        },
+        {
+         "t": "“",
+         "a": 0.0
+        },
+        {
+         "t": "W",
+         "a": 0.0
+        }
+       ],
+       "focus": [
+        10,
+        11
+       ],
+       "focus_activation": 0.3379,
        "focus_activation_pooling": "single token"
       }
      ]
