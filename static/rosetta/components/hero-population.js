@@ -29,7 +29,7 @@ export const css = true;
 
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 const RATIOS = [100, 200, 250, 500, 1000];
-const FIRST_HOLD_MS = 2500;   // autoplay: time 160M stays up before the growth starts
+const FIRST_HOLD_MS = 1250;   // autoplay: time 160M stays up before the growth starts
 
 // DESIGN VARIANTS (temporary, while choosing a look). data-variant on the
 // placeholder picks one, ?hero=<key> in the URL overrides it, and
