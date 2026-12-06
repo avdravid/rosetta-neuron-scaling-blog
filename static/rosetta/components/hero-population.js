@@ -29,6 +29,7 @@ export const css = true;
 
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 const RATIOS = [100, 200, 250, 500, 1000];
+const FIRST_HOLD_MS = 2500;   // autoplay: time 160M stays up before the growth starts
 
 // DESIGN VARIANTS (temporary, while choosing a look). data-variant on the
 // placeholder picks one, ?hero=<key> in the URL overrides it, and
@@ -996,7 +997,7 @@ export default async function mount(stage, ctx) {
     startTrans(i, performance.now());
   }
 
-  function play() {
+  function play({ firstView = false } = {}) {
     played = true;
     if (!motionOK()) { goTo(LAST); return; }
     playing = true;
@@ -1006,7 +1007,8 @@ export default async function mount(stage, ctx) {
     if (level === LAST) { level = 0; bgKey = ""; }
     for (let s = start + 1; s <= LAST; s++) queue.push(s);
     syncControls();
-    const t = performance.now() + (start === 0 ? 650 : 0);
+    // hold 160M before growing: longer on the first, automatic play so it registers
+    const t = performance.now() + (start === 0 ? (firstView ? FIRST_HOLD_MS : 650) : 0);
     if (queue.length) startTrans(queue.shift(), t);
     draw(performance.now());
     kick();
@@ -1250,7 +1252,7 @@ export default async function mount(stage, ctx) {
   loadPairs();                         // small (~33 KB): fetch now so the first hover card is instant
 
   // Autoplay once, the first time the hero is in view.
-  ctx.onVisible(() => { if (!played && motionOK() && !ctx.static) play(); }, { threshold: 0.35 });
+  ctx.onVisible(() => { if (!played && motionOK() && !ctx.static) play({ firstView: true }); }, { threshold: 0.35 });
 
   return { render };
 }
