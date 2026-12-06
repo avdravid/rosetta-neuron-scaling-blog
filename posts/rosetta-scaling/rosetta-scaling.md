@@ -10,7 +10,7 @@ paper_url: "https://arxiv.org/abs/2606.03990"
 project_url: "https://avdravid.github.io/rosetta-neuron-scaling/"
 code_url: "https://github.com/avdravid/rosetta-neuron-scaling"
 date: "2026-12-05"
-description: "Across language models up to 30B parameters and vision models up to 5B, the neurons that independently trained models share grow as a sublinear power law, become more selective with scale and, in language models, shift toward code and math."
+description: "I discuss our NeurIPS 2026 paper, Neuron Populations Exhibit Divergent Selectivity with Scale, sharing the motivation, thought process, and lore behind the work."
 tag: "Article"
 hidden: false
 thumbnail: "static/rosetta/thumbnail.png"
