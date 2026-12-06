@@ -917,8 +917,17 @@ export default async function mount(stage, ctx) {
       `Each cloud shows one dot per ${L ? L.ratio : 100} neurons; the arrangement is illustrative.`;
   }
 
+  // Scale the buttons mark. A click marks its target at once; during autoplay the mark follows
+  // the drawing (the current scale until the morph is halfway, as the model names do).
+  function markedScale(now = performance.now()) {
+    if (!trans) return level;
+    if (!trans.auto) return trans.to;
+    return (now - trans.t0) / trans.dur < 0.5 ? trans.from : trans.to;
+  }
+  let marked = -1;
   function syncControls() {
-    const target = trans ? trans.to : level;
+    const target = markedScale();
+    marked = target;
     btns.forEach((b, i) => {
       b.setAttribute("aria-checked", String(i === target));
       b.setAttribute("aria-pressed", String(i === target));
@@ -942,10 +951,11 @@ export default async function mount(stage, ctx) {
       level = trans.to; trans = null;
       live.textContent = describe(level);
       canvas.setAttribute("aria-label", describe(level));
-      if (queue.length) startTrans(queue.shift(), now + (ctx.reducedMotion ? 0 : 380));
+      if (queue.length) startTrans(queue.shift(), now + (ctx.reducedMotion ? 0 : 380), true);
       else { playing = false; }
       syncControls();
     }
+    if (trans && markedScale(now) !== marked) syncControls();
     if (!trans && motionOK()) ambient(now);
     draw(now);
     if (wantLoop()) raf = requestAnimationFrame(frame);
@@ -971,12 +981,12 @@ export default async function mount(stage, ctx) {
     }
   }
 
-  function startTrans(to, t0) {
+  function startTrans(to, t0, auto = false) {
     if (hover) setHover(null);
     const from = level;
     if (to === from) { syncControls(); return; }
     const steps = Math.abs(to - from);
-    trans = { from, to, t0, dur: 1250 + 250 * (steps - 1) };
+    trans = { from, to, t0, dur: 1250 + 250 * (steps - 1), auto };
     syncControls();
     kick();
   }
@@ -1009,7 +1019,7 @@ export default async function mount(stage, ctx) {
     syncControls();
     // hold 160M before growing: longer on the first, automatic play so it registers
     const t = performance.now() + (start === 0 ? (firstView ? FIRST_HOLD_MS : 650) : 0);
-    if (queue.length) startTrans(queue.shift(), t);
+    if (queue.length) startTrans(queue.shift(), t, true);
     draw(performance.now());
     kick();
   }
