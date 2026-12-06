@@ -1,0 +1,58 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      # Pinned to the pandoc version the site is developed with (2.0.6); newer
+      # pandoc changes the footnote/section HTML that ssg/post.py post-processes.
+      - name: Install Pandoc 2.0.6
+        run: |
+          wget -q https://github.com/jgm/pandoc/releases/download/2.0.6/pandoc-2.0.6-1-amd64.deb
+          sudo dpkg -i pandoc-2.0.6-1-amd64.deb
+          pandoc --version
+
+      - name: Install Python dependencies
+        run: pip install PyYAML
+
+      - name: Build site
+        run: |
+          python build.py | tee build.log
+          if grep -q "✗" build.log; then echo "Build reported errors"; exit 1; fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./build
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

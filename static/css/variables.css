@@ -1,0 +1,81 @@
+/* ============================================================
+   CSS custom properties — distill-inspired design system
+   ============================================================ */
+
+:root {
+  /* Typography: one system for prose and figures. Helvetica Neue (a system
+     font on macOS/iOS; Helvetica, then Arial elsewhere) for text and figure
+     labels (also static/rosetta/viz-theme.css --viz-font-sans); IBM Plex Mono
+     for tokens, chips and code (--viz-font-mono), from Google Fonts via
+     ssg/config.py WEB_FONT_URL. */
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+  /* Layout */
+  --col-width: 60px;
+  --col-gap:   32px;
+  --n-cols:    12;
+
+  /* Derived widths — all from column math so grid and hero stay in sync */
+  --text-width:   880px;                                                     /* was 8 cols + 7 gaps = 704px */
+  --gutter-width: calc(2 * var(--col-width) + 1 * var(--col-gap));          /* 152px */
+  --page-width:   calc(var(--text-width) + 2 * var(--gutter-width));        /* 1008px */
+
+  /* Light mode colors — closely matching distill.pub */
+  --text-color:       rgba(0, 0, 0, 0.8);
+  --heading-color:    rgba(0, 0, 0, 0.9);
+  --bg-color:         #fff;          /* = --viz-page (light) */
+  --link-color:       rgb(55, 174, 151);
+  --link-border:      rgba(0, 0, 0, 0.4);
+  --meta-color:       rgba(0, 0, 0, 0.55);
+  --border-color:     rgba(0, 0, 0, 0.1);
+  --border-medium:    rgba(0, 0, 0, 0.2);
+  --code-bg:          rgba(0, 0, 0, 0.04);
+  --blockquote-color: rgba(0, 0, 0, 0.6);
+  --hover-bg:         rgba(250, 250, 250, 0.95);
+  --tooltip-bg:       #fff;
+  --tooltip-shadow:   0 2px 10px rgba(0, 0, 0, 0.12);
+  --selection-bg:     rgba(0, 100, 255, 0.12);
+  --tag-color:        rgba(0, 0, 0, 0.6);
+  --tag-border:       rgba(0, 0, 0, 0.35);
+
+  /* Accent */
+  --accent-color: #009688;
+  --nav-bg:       rgb(40, 40, 40);
+  --nav-border:   rgba(0, 0, 0, 0.08);
+  --nav-shadow:   0 1px 6px rgba(0, 0, 0, 0.15);
+
+  color-scheme: light;
+}
+
+/* ------------------------------------------------------------
+   Dark mode. The site's single switch is <html data-theme="dark">
+   (set from localStorage before first paint, flipped by the nav
+   toggle; default light). The page ground equals viz-theme's dark
+   --viz-page (#111111), so figures sit on the page without a panel.
+   ------------------------------------------------------------ */
+:root[data-theme="dark"] {
+  --text-color:       rgba(255, 255, 255, 0.80);
+  --heading-color:    rgba(255, 255, 255, 0.92);
+  --bg-color:         #111111;       /* = --viz-page (dark) */
+  --link-color:       rgb(94, 206, 182);
+  --link-border:      rgba(255, 255, 255, 0.45);
+  --meta-color:       rgba(255, 255, 255, 0.56);
+  --border-color:     rgba(255, 255, 255, 0.12);
+  --border-medium:    rgba(255, 255, 255, 0.24);
+  --code-bg:          rgba(255, 255, 255, 0.06);
+  --blockquote-color: rgba(255, 255, 255, 0.66);
+  --hover-bg:         rgba(30, 30, 30, 0.95);
+  --tooltip-bg:       #1c1c1c;       /* = --viz-card-fill (dark) */
+  --tooltip-shadow:   0 2px 12px rgba(0, 0, 0, 0.6);
+  --selection-bg:     rgba(86, 162, 255, 0.30);
+  --tag-color:        rgba(255, 255, 255, 0.66);
+  --tag-border:       rgba(255, 255, 255, 0.35);
+
+  --accent-color: #26a69a;
+  --nav-bg:       #1a1a1a;
+  --nav-border:   rgba(255, 255, 255, 0.08);
+  --nav-shadow:   0 1px 0 rgba(255, 255, 255, 0.04);
+
+  color-scheme: dark;
+}

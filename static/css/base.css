@@ -1,0 +1,286 @@
+/* ============================================================
+   Base: reset, body, typography, links, code, math, tables
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size:   16px;
+  line-height: 1.6em;
+  color:       var(--text-color);
+  background:  var(--bg-color);
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Headings ---- */
+h1, h2, h3, h4, h5, h6 {
+  color:       var(--heading-color);
+  line-height: 1.1em;
+  font-family: var(--font-body);
+  margin-top:    1.5em;
+  margin-bottom: 0.5em;
+}
+
+h1 {
+  font-size:   2.5rem;
+  font-weight: 700;
+  line-height: 1.1em;
+  margin-top:  0;
+}
+
+h2 {
+  font-size:     1.5rem;
+  font-weight:   600;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.25em;
+}
+
+h3 {
+  font-size:   1.125rem;
+  font-weight: 700;
+}
+
+h4 {
+  font-size:      0.875rem;
+  font-weight:    600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+strong, b { font-weight: 700; }
+
+/* ---- Paragraphs ---- */
+p {
+  margin:    1em 0;
+  hyphens:   none;
+  word-wrap: break-word;
+}
+
+/* ---- Links ---- */
+a {
+  color:           var(--link-color);
+  font-weight:     500;
+  text-decoration: none;
+  border-bottom:   1px solid transparent;
+  transition:      border-color 0.15s ease;
+}
+
+a:hover {
+  border-bottom-color: var(--link-border);
+}
+
+a:visited {
+  color: var(--link-color);
+}
+
+/* ---- Lists ---- */
+ul, ol {
+  padding-left: 2em;
+  margin: 0.75em 0;
+}
+
+li {
+  margin-bottom: 0.3em;
+  line-height: 1.6em;
+}
+
+/* ---- Blockquotes ---- */
+blockquote {
+  margin:      1.5em 0;
+  padding:     0.5em 0 0.5em 1.25em;
+  border-left: 3px solid var(--border-color);
+  color:       var(--blockquote-color);
+  font-style:  italic;
+}
+
+blockquote p { margin: 0.4em 0; }
+
+/* ---- Code ---- */
+code {
+  font-family:   var(--font-mono);
+  font-size:     0.85em;
+  background:    var(--code-bg);
+  padding:       0.15em 0.35em;
+  border-radius: 2px;
+}
+
+pre {
+  background:    var(--code-bg);
+  border:        1px solid var(--border-color);
+  border-radius: 3px;
+  padding:       1em 1.25em;
+  overflow-x:    auto;
+  font-size:     0.85em;
+  line-height:   1.5;
+  margin:        1.5em 0;
+}
+
+pre code {
+  background: none;
+  padding:    0;
+  font-size:  1em;
+}
+
+/* ---- Horizontal rule ---- */
+hr {
+  border:     none;
+  border-top: 1px solid var(--border-color);
+  margin:     2em 0 0;
+}
+
+/* ---- Tables ---- */
+table {
+  width:           100%;
+  border-collapse: collapse;
+  font-size:       0.875em;
+  margin:          1.5em 0;
+}
+
+th {
+  font-weight:      600;
+  text-align:       left;
+  padding:          0.5em 0.75em;
+  border-bottom:    2px solid var(--border-medium);
+  color:            var(--heading-color);
+}
+
+td {
+  padding:       0.45em 0.75em;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* ---- Math (KaTeX) ---- */
+.katex         { font-size: 1.0em; }
+.katex-display {
+  padding: 0.5em 0;
+  margin:  1em 0;
+}
+
+/* ---- Text selection ---- */
+::selection {
+  background: var(--selection-bg);
+}
+
+/* ---- Figures / images ---- */
+figure {
+  margin: 2em 0;
+}
+
+figcaption {
+  font-size:   0.8rem;
+  line-height: 1.5em;
+  color:       var(--meta-color);
+  margin-top:  0.5em;
+}
+
+img {
+  max-width: 100%;
+  height:    auto;
+  display:   block;
+}
+
+/* ---- Pandoc code blocks ----
+   Pandoc wraps each source line in <a class="sourceLine">; without its own
+   highlighting CSS those would inherit link color and weight. */
+pre a.sourceLine {
+  display:        inline-block;
+  color:          inherit;
+  font-weight:    inherit;
+  border-bottom:  none;
+  pointer-events: none;
+  min-height:     1.2em;
+}
+div.sourceCode { margin: 1.5em 0; }
+div.sourceCode > pre { margin: 0; }
+code span.va, code span.kw { color: var(--heading-color); font-weight: 700; }
+code span.dt { color: var(--link-color); }
+code span.ot, code span.st { color: var(--text-color); }
+
+/* BibTeX and other citation blocks wrap instead of scrolling sideways:
+   each line becomes a hanging-indented block so wrapped values stay aligned. */
+pre.sourceCode.bibtex { white-space: pre-wrap; overflow-x: visible; font-size: 0.74em; padding: 0.9em 1em; }
+pre.sourceCode.bibtex > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+pre.sourceCode.bibtex a.sourceLine { padding-left: 4ch; text-indent: -4ch; }
+
+/* ---- Pandoc endnotes ([^name]) ---- */
+a.footnote-ref { border-bottom: none; }
+a.footnote-ref sup { font-size: 0.7em; line-height: 0; }
+section.footnotes {
+  font-size:   0.85rem;
+  line-height: 1.55em;
+  color:       var(--meta-color);
+  margin-top:  2.5em;
+  border-top:  1px solid var(--border-color);
+}
+section.footnotes::before {
+  content:        "Footnotes";
+  display:        block;
+  font-size:      0.7rem;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color:          var(--meta-color);
+  margin-top:     1.25em;
+}
+section.footnotes hr { display: none; }
+section.footnotes ol { padding-left: 1.4em; margin-top: 0.5em; }
+section.footnotes li p { margin: 0 0 0.4em 0; }
+a.footnote-back { margin-left: 0.3em; color: var(--meta-color); border-bottom: none; }
+
+/* Appendix headings after the closing rule (References, Citation) use the quiet label style. */
+.post-body h2#references {
+  font-size:      0.7rem;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color:          var(--meta-color);
+  margin-top:     1.25em;
+  margin-bottom:  0.5em;
+}
+.post-body h2#references + ol { font-size: 0.9rem; margin-bottom: 1.5em; }
+
+/* Acknowledgments and Citation: a quiet label + small grey text */
+.post-body h2#acknowledgments,
+.post-body h2#citation {
+  font-size:      0.85rem;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color:          var(--text-color);
+  margin-top:     2.25em;
+  margin-bottom:  0.5em;
+}
+.post-body h2#acknowledgments + p,
+.post-body h2#acknowledgments + p + p,
+.post-body h2#citation + p { font-size: 0.95rem; line-height: 1.65; color: var(--blockquote-color); }
+
+/* Margin footnotes (static/footnote-margin.js): the note shows in the empty
+   right margin beside its marker; a popover under the marker where the margin
+   is too narrow. */
+.fn-margin {
+  position:    absolute;
+  z-index:     50;
+  font-size:   0.8rem;
+  line-height: 1.5;
+  color:       var(--meta-color);
+}
+.fn-margin[hidden] { display: none; }
+.fn-margin p { display: inline; margin: 0; }
+.fn-margin-num { color: var(--text-color); font-weight: 600; margin-right: 0.35em; }
+.fn-margin a { color: var(--link-color); }
+.fn-margin--pop {
+  background:    var(--tooltip-bg);
+  border:        1px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow:    var(--tooltip-shadow);
+  padding:       0.6em 0.8em;
+  color:         var(--text-color);
+}

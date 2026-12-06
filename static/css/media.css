@@ -1,0 +1,233 @@
+/* ============================================================
+   Responsive breakpoints — mobile-first, matching distill.pub approach
+   ============================================================ */
+
+/* ---- Mobile default (< 768px) ---- */
+/* Grid: all named zones share the same lines, 8px edge padding.
+   Nothing can overflow because there are no fixed-px columns. */
+
+/* Text scale: the root size drives body text, captions, TOC, notes. Headings
+   (post title, section h1-h4) are sized off --hb instead, the previous root
+   size, so raising the text size leaves them exactly as they were. */
+:root { --hb: 14px; }
+html { font-size: 16px; }   /* was 14px */
+
+.post-grid {
+  grid-template-columns: [screen-start page-start kicker-start text-start gutter-start]
+                         1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr
+                         [text-end page-end gutter-end kicker-end screen-end];
+  padding: 0 20px;
+}
+
+.post-grid > * { grid-column: 1 / -1; }
+
+nav.post-toc       { display: none; }
+.post-body .l-body-outset,
+.post-body .l-page { margin-left: 0; margin-right: 0; }
+
+.site-page         { padding: 0 1.25em; }
+.site-footer       { padding: 1.5em 1.25em; }
+
+.site-nav          { height: auto; }
+.site-nav .nav-content {
+  max-width:   100%;
+  height:      auto;
+  padding:     0.6em 1.25em;
+  flex-wrap:   wrap;
+  gap:         0.4em 1em;
+}
+.site-nav .nav-logo { white-space: nowrap; }
+.site-nav .nav-links { flex-wrap: wrap; gap: 0.4em 1em; }
+.site-nav .nav-links a { white-space: nowrap; }
+
+.sequence-nav-bar  { padding-top: 1em; }
+.post-header       { margin-bottom: 1em; }
+.post-header--standalone { padding-top: 2em; }
+.byline            { margin-bottom: 0; }
+.post-header h1    { font-size: calc(1.75 * var(--hb)); }
+h1                 { font-size: calc(1.75 * var(--hb)); }
+h2                 { font-size: calc(1.25 * var(--hb)); }
+h3                 { font-size: calc(1.05 * var(--hb)); }
+.post-body h2      { font-size: calc(1.4 * var(--hb)); }
+.post-body h3      { font-size: calc(1.2 * var(--hb)); }
+.post-body h4      { font-size: calc(1 * var(--hb)); }
+
+.byline            { flex-direction: column; gap: 0.75em; }
+
+/* Stack post list vertically */
+.post-preview      { flex-wrap: wrap; }
+.post-meta         { flex: 0 0 100%; padding-right: 0; margin-bottom: 0.5em; }
+.post-body-col     { padding-right: 0; }
+.post-thumbnail    { flex: 0 0 100%; max-width: 100%; margin-top: 1em; }
+
+/* Footnote tooltip: constrain to viewport */
+span.fn-tooltip    { width: calc(100vw - 2.5em); left: 0; transform: none; }
+
+/* Sequence landing */
+.seq-landing       { margin-top: 2em; }
+.seq-landing-title { font-size: 1.75rem; }
+
+/* ---- Tablet (>= 768px) ---- */
+
+@media (min-width: 768px) {
+  :root { --hb: 16px; }
+  html { font-size: 18px; }   /* was 16px */
+
+  .post-grid {
+    grid-template-columns: [screen-start] 1fr
+                           [page-start kicker-start text-start gutter-start]
+                           repeat(8, 45px)
+                           [text-end gutter-end kicker-end page-end]
+                           1fr [screen-end];
+    grid-column-gap: 16px;
+    padding: 0;
+  }
+
+  .post-grid > * { grid-column: page; }
+
+  .site-page       { padding: 0 2em; }
+  .site-nav .nav-content { padding: 0 2em; }
+  .site-footer     { padding: 1.5em 2em; }
+}
+
+/* ---- Page scale on wide screens ----
+   On screens >= 1280px the whole page renders at 75%, the same as browser zoom
+   at 75%. Applied only at >= 1280px so every breakpoint below is already in its
+   widest state, and the layout matches real browser zoom. vw-based lengths are
+   divided by --page-zoom, because 100vw inside a zoomed page is only 75% of the
+   window. */
+@media (min-width: 1280px) {
+  html  { zoom: 0.75; }
+  :root { --page-zoom: 0.75; }
+}
+
+/* ---- Desktop (>= 1024px): full multi-column grid ---- */
+
+@media (min-width: 1024px) {
+  /* Figure outsets. --vw-in is the viewport without a classic scrollbar
+     (templates/post.html sets --sbw; 0 without JS). --outset is how far
+     l-body-outset / l-page reach past the text column: the 160px gutter plus
+     the column gap, shrunk so a figure always keeps 16px from the window edge
+     (the grid below is 1104px wide at its widest fixed tracks, so without the
+     clamp figures were clipped on the right below ~1100px). */
+  :root {
+    --vw-in:  calc((100vw - var(--sbw, 0px)) / var(--page-zoom, 1));
+    --outset: min(calc(96px + var(--col-gap)),
+                  calc((var(--vw-in) - var(--text-width)) / 2 - 16px));
+  }
+
+  /* Text column stays --text-width (800px) and centred; kicker/gutter shrink from 160px and
+     the outer margins from any size down to 16px, so the grid never exceeds
+     the viewport (percentages resolve against the grid's own width). */
+  .post-grid {
+    grid-template-columns: [screen-start] max(16px, calc((100% - var(--text-width)) / 2 - 160px))
+                           [page-start kicker-start]  min(160px, calc((100% - var(--text-width)) / 2 - 16px))
+                           [kicker-end text-start]     var(--text-width)
+                           [text-end gutter-start]     min(160px, calc((100% - var(--text-width)) / 2 - 16px))
+                           [gutter-end page-end]
+                           max(16px, calc((100% - var(--text-width)) / 2 - 160px)) [screen-end];
+    grid-column-gap: 0;
+    padding: 0;
+  }
+
+  .post-grid > *         { grid-column: text; }
+  /* The sticky TOC needs ~200px of left margin to be legible; below 1100px
+     there is not enough, so it stays hidden (as on tablets and phones).
+     With the 800px text column that point is 1200px (see the TOC block below). */
+  nav.post-toc           { display: none; }
+  /* centred on the text column: jut out half the outset on each side */
+  .post-body .l-body-outset { margin-left: calc(-0.5 * var(--outset)); margin-right: calc(-0.5 * var(--outset)); }
+  .post-body .l-page     { margin-left: calc(-1 * var(--outset)); margin-right: calc(-1 * var(--outset)); }
+
+  .site-page       { padding: 0 80px; }
+  .site-footer     { padding: 1.5em 80px; }
+
+  .site-nav          { height: 60px; }
+  .site-nav .nav-content {
+    max-width:  calc(var(--page-width) + 2 * 80px);
+    height:     60px;
+    padding:    0 80px;
+    flex-wrap:  nowrap;
+    gap:        0;
+  }
+  .site-nav .nav-links { flex-wrap: nowrap; gap: 1.5em; }
+  .site-nav .nav-links a { white-space: nowrap; }
+
+  .sequence-nav-bar { padding-top: 3em; }
+  .post-header h1  { font-size: calc(2.75 * var(--hb)); }
+  h1               { font-size: calc(2.5 * var(--hb)); }
+  h2               { font-size: calc(1.5 * var(--hb)); }
+  h3               { font-size: calc(1.125 * var(--hb)); }
+  .post-body h2    { font-size: calc(1.9 * var(--hb)); }
+  .post-body h3    { font-size: calc(1.75 * var(--hb)); }
+  .post-body h4    { font-size: calc(1.2 * var(--hb)); }
+
+  .byline          { flex-direction: row; gap: 0.5em 3em; }
+
+  .post-preview    { flex-wrap: nowrap; }
+  .post-meta       { flex: 0 0 130px; padding-right: 1.5em; margin-bottom: 0; }
+  .post-body-col   { padding-right: 2em; }
+  .post-thumbnail  { flex: 0 0 35%; max-width: 35%; margin-top: 4px; }
+
+  span.fn-tooltip  { width: 560px; left: 50%; transform: translateX(-50%); }
+
+  .seq-landing     { margin-top: 4em; }
+  .seq-landing-title { font-size: 2.25rem; }
+}
+
+/* ---- Sticky TOC (>= 1200px; was 1100px with the 704px text column) ----
+   The TOC sits in the left margin in a box at most --toc-w wide. An l-page
+   figure reaches left of the text column, so the two must never share
+   columns (the sticky TOC would print over or be cut by the figure):
+   - the l-page figure's left edge is clamped to start right of the TOC box,
+     so just above 1200px it is flush with the text column (like
+     l-body-outset) and from ~1600px up it gets its full symmetric outset;
+   - on wide screens the TOC moves in from the window edge to sit just left of
+     where an l-page figure begins, instead of far from the text.
+   --text-start is the text column's left edge (the grid keeps it centred). */
+
+@media (min-width: 1280px) {
+  /* The TOC needs the left margin, so instead of clamping figures against it,
+     the text column slides right (--shift) just far enough that every figure
+     can jut out equally on both sides of the text. --L0 is where the column
+     would start if centred; --outset shrinks so the shifted layout still fits. */
+  :root {
+    --toc-w:      248px;
+    --L0:         calc((var(--vw-in) - var(--text-width)) / 2);
+    --outset:     max(0px, min(calc(96px + var(--col-gap)),
+                    calc((var(--vw-in) - var(--text-width) - var(--toc-w) - 24px) / 2)));
+    --shift:      max(0px, calc(var(--toc-w) + 8px + var(--outset) - var(--L0)));
+    --text-start: calc(var(--L0) + var(--shift));
+  }
+  .post-grid > :not(.post-toc) { position: relative; left: var(--shift); }
+  nav.post-toc {
+    display:      block;
+    justify-self: end;
+    --toc-mr:     clamp(0px, calc(var(--L0) - var(--toc-w)), calc(var(--outset) + 8px - var(--shift)));
+    margin-right: var(--toc-mr);
+    /* less inner padding (more room for the titles, so fewer wrap); where the margin has space to spare,
+       the box also grows leftward by up to 80px, never past its grid area, and its right edge stays put */
+    padding-left:  0.6em;
+    padding-right: 0.9em;
+    width:        min(calc(100% - var(--toc-mr)), calc(var(--toc-w) + 80px));
+  }
+}
+
+/* ---- Tables: horizontal scroll on narrow screens ---- */
+
+@media (max-width: 860px) {
+  .post-body table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ---- Print ---- */
+
+@media print {
+  body { font-size: 12pt; color: black; background: white; }
+  .site-nav, .comments-section, .back-to-top, nav { display: none; }
+  a { color: black; text-decoration: underline; border-bottom: none; }
+  .post-grid { display: block; }
+}

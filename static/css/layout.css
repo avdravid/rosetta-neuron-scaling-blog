@@ -1,0 +1,788 @@
+/* ============================================================
+   Layout: distill-style CSS grid for post pages + homepage
+   ============================================================ */
+
+/* ---- Post page grid ---- */
+
+.post-grid {
+  display:               grid;
+  grid-template-columns: [screen-start] minmax(40px, 1fr)
+                         [page-start kicker-start]   160px
+                         [kicker-end text-start]      var(--text-width)
+                         [text-end gutter-start]      160px
+                         [gutter-end page-end]
+                         minmax(40px, 1fr) [screen-end];
+  row-gap:       0;
+  overflow-x:    clip;  /* clip, not hidden — hidden creates a scroll container that breaks position: sticky inside */
+}
+
+/* All direct children default to the text column */
+.post-grid > * {
+  grid-column: text;
+}
+
+/* Figure layout utility classes — usable inside post body */
+.l-body        { grid-column: text; }
+.l-body-outset { grid-column: text / gutter-end; }
+.l-page        { grid-column: page; }
+.l-screen      { grid-column: screen; }
+.l-gutter      { grid-column: gutter; }
+
+/* ---- Sidenotes ([^a] style) ---- */
+aside.sidenote {
+  float:        right;
+  clear:        right;
+  width:        240px;
+  margin-right: -260px;
+  margin-left:  1em;
+  margin-top:   0.2em;
+  font-size:    0.78rem;
+  line-height:  1.5em;
+  color:        var(--meta-color);
+}
+
+aside.sidenote p {
+  margin: 0;
+}
+
+/* On narrow screens, collapse sidenotes into indented block */
+@media (max-width: 1100px) {
+  aside.sidenote {
+    float:         none;
+    width:         auto;
+    margin-right:  0;
+    margin-left:   0;
+    margin-top:    0.5em;
+    margin-bottom: 0.5em;
+    padding:       0.4em 0.6em;
+    border-left:   2px solid var(--border-color);
+    font-size:     0.8rem;
+  }
+}
+
+/* ---- Math equation tooltips ---- */
+span.eq-tip {
+  position:      relative;
+  cursor:        help;
+}
+
+span.eq-tip.eq-tip--display {
+  display:       block;
+  border-bottom: none;
+  cursor:        help;
+}
+
+.eq-tip-tooltip {
+  display:               none;
+  position:              absolute;
+  left:                  50%;
+  bottom:                calc(100% + 8px);
+  transform:             translateX(-50%);
+  grid-template-columns: max-content 1fr;
+  column-gap:            1em;
+  row-gap:               0.25em;
+  min-width:             200px;
+  max-width:             480px;
+  width:                 max-content;
+  background:            var(--tooltip-bg);
+  border:                1px solid var(--border-color);
+  border-radius:         4px;
+  padding:               0.55em 0.8em;
+  font-size:             0.8rem;
+  line-height:           1.7em;
+  color:                 var(--text-color);
+  box-shadow:            var(--tooltip-shadow);
+  white-space:           normal;
+  z-index:               200;
+  pointer-events:        none;
+}
+
+span.eq-tip:hover .eq-tip-tooltip,
+span.eq-tip:focus .eq-tip-tooltip,
+span.eq-tip.eq-tip--open .eq-tip-tooltip {
+  display: grid;
+}
+
+.eq-tip-entry {
+  display: contents;
+}
+.eq-tip-math {
+  justify-self: start;
+}
+.eq-tip-desc {
+  color:        var(--meta-color);
+  justify-self: start;
+}
+
+/* ---- Hover footnotes ([^1] style) ---- */
+span.fn {
+  position:    relative;
+  cursor:      pointer;
+  white-space: nowrap;
+}
+
+span.fn sup {
+  color:       var(--link-color);
+  font-size:   0.7em;
+  font-weight: 500;
+}
+
+span.fn-tooltip {
+  display:       none;
+  position:      absolute;
+  left:          50%;
+  bottom:        calc(100% + 6px);
+  transform:     translateX(-50%);
+  width:         560px;
+  background:    var(--tooltip-bg);
+  border:        1px solid var(--border-color);
+  border-radius: 4px;
+  padding:       0.6em 0.8em;
+  font-size:     0.78rem;
+  line-height:   1.5em;
+  color:         var(--text-color);
+  box-shadow:    var(--tooltip-shadow);
+  white-space:   normal;
+  z-index:       100;
+}
+
+span.fn:hover span.fn-tooltip,
+span.fn:focus span.fn-tooltip,
+span.fn.fn--open span.fn-tooltip {
+  display: block;
+}
+
+span.fn sup a {
+  color:           var(--link-color);
+  text-decoration: none;
+}
+
+/* ---- Footnotes section at end of post ---- */
+.footnotes-section {
+  margin-top: 2.5em;
+  font-size:  0.88rem;
+  color:      var(--text-color);
+}
+
+.footnotes-section hr {
+  border:     none;
+  border-top: 1px solid var(--border-color);
+  margin-bottom: 1em;
+}
+
+.footnotes-section h2 {
+  font-size:     1.1rem;
+  font-weight:   600;
+  margin-top:    0;
+  margin-bottom: 0.6em;
+  border-bottom: none;
+}
+
+.footnotes-list {
+  padding-left: 1.4em;
+  line-height:  1.6em;
+}
+
+.footnotes-list li {
+  margin-bottom: 0.5em;
+}
+
+.footnotes-list li p {
+  display: inline;
+}
+
+.fn-backref {
+  text-decoration: none;
+  margin-left:     0.2em;
+  color:           var(--meta-color);
+}
+
+/* Post article element fills the grid */
+.post-grid > article,
+.post-grid > .comments-section,
+.post-grid > .sequence-toc-container {
+  grid-column: text;
+}
+
+/* ---- Post header (title block) ---- */
+
+.post-header {
+  grid-column:  text;
+  margin-bottom: 2em;
+  padding-top:   0.5em;
+}
+
+.post-header--standalone {
+  padding-top: 1.5em;
+}
+
+.post-header h1 {
+  font-size:   calc(1.75 * var(--hb));
+  font-weight: 600;
+  line-height: 1.2em;
+  margin:      0 0 0.5em 0;
+  color:       var(--heading-color);
+}
+
+/* ---- Byline ---- */
+
+.byline {
+  display:        flex;
+  flex-wrap:      wrap;
+  gap:            0.5em 3em;
+  font-size:      0.8rem;
+  line-height:    1.8em;
+  color:          var(--meta-color);
+  border-top:     1px solid var(--border-color);
+  border-bottom:  1px solid var(--border-color);
+  padding:        0.75em 0;
+  margin-bottom:  2em;
+}
+
+.byline-section {
+  display:        flex;
+  flex-direction: column;
+  flex:           1 1 0;
+  min-width:      100px;
+}
+
+.byline-label {
+  font-size:      0.625rem;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color:          var(--meta-color);
+  line-height:    1.4em;
+}
+
+.byline-value {
+  font-size:   0.8rem;
+  line-height: 1.4em;
+  color:       var(--text-color);
+}
+
+.byline-value a {
+  color:        var(--text-color);
+  border-bottom: none;
+}
+
+.byline-value a:hover {
+  border-bottom: 1px solid var(--link-border);
+}
+
+/* Plain one-line byline (front matter `byline:`), used instead of the boxed byline */
+.byline-plain {
+  font-size:     1rem;
+  line-height:   1.4em;
+  color:         var(--meta-color);
+  margin:        0 0 2em 0;
+}
+
+/* Paper / Project Page / Code links under the byline (front matter paper_url etc.).
+   Plain underlined text links in a row, in the style of goodfire.com research posts. */
+.byline-plain:has(+ .post-links) { margin-bottom: 0.6em; }
+
+/* Optional second byline line (front matter `byline_note:`), e.g. paper co-authors */
+.byline-plain:has(+ .byline-note) { margin-bottom: 0.25em; }
+.byline-note {
+  font-size:   0.9rem;
+  line-height: 1.45em;
+  color:       var(--meta-color);
+  margin:      0 0 2em 0;
+}
+.byline-note:has(+ .post-links) { margin-bottom: 0.6em; }
+.byline-note a {
+  color:           inherit;
+  text-decoration: none;
+  border-bottom:   1px solid var(--link-border);
+}
+.byline-note a:hover { color: var(--text-color); }
+
+.post-links {
+  display:     flex;
+  flex-wrap:   wrap;
+  gap:         0.5em 1.4em;
+  margin:      0 0 2em 0;
+  font-size:   0.9rem;
+  line-height: 1.5;
+}
+
+.post-links a,
+.post-links a:visited {
+  color:                     var(--text-color);
+  font-weight:               400;
+  border-bottom:             none;
+  text-decoration:           underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset:     0.2em;
+  transition:                color 0.15s ease;
+}
+
+.post-links a:hover {
+  color:         var(--link-color);
+  border-bottom: none;
+}
+
+/* ---- Sequence nav (above title for sequence posts) ---- */
+
+.sequence-nav-bar {
+  grid-column:   text;
+  font-size:     0.8rem;
+  color:         var(--meta-color);
+  margin-bottom: 0.4em;
+  padding-top:   3em;
+}
+
+.sequence-nav-bar a {
+  color:        var(--meta-color);
+  border-bottom: none;
+  white-space:  nowrap;
+}
+
+.sequence-nav-bar a:hover {
+  color:        var(--link-color);
+  border-bottom: 1px solid var(--link-border);
+}
+
+/* Sequence name header (first post only) */
+.sequence-name-header {
+  grid-column:  text;
+  text-align:   center;
+  padding-top:  3em;
+  margin-bottom: 0;
+}
+
+.sequence-name-header h1 {
+  font-size:   2rem;
+  font-weight: 700;
+  color:       var(--meta-color);
+  margin:      0;
+}
+
+/* ---- Article body ---- */
+
+.post-body--wide {
+  grid-column:   screen;
+  width:         min(880px, 100vw / var(--page-zoom, 1) - 4em);
+  justify-self:  center;
+  padding-top:   2em;
+}
+
+.post-body {
+  grid-column: text;
+  font-size:   1.0625rem; /* 17px */
+  line-height: 1.7em;
+  color:       var(--text-color);
+}
+
+.post-body > * + * {
+  margin-top: 0;
+}
+
+.post-body p {
+  margin: 0 0 1em 0;
+}
+
+.post-body h2 {
+  font-size:      calc(1.9 * var(--hb));
+  font-weight:    700;
+  margin-top:     1.8em;
+  margin-bottom:  0.6em;
+  border-bottom:  none;
+  padding-bottom: 0;
+}
+
+.post-body h3 {
+  font-size:     calc(1.75 * var(--hb));
+  font-weight:   700;
+  margin-top:    1.5em;
+  margin-bottom: 0.5em;
+  border-bottom: none;
+}
+
+.post-body h4 {
+  font-size:      calc(1.2 * var(--hb));
+  font-weight:    600;
+  text-transform: none;
+  letter-spacing: normal;
+  margin-top:     1.3em;
+  margin-bottom:  0.35em;
+  color:          var(--heading-color);
+}
+
+/* ---- Figure layout within post body ---- */
+
+.post-body figure {
+  margin: 2em 0;
+}
+
+/* These classes on a figure inside .post-body push it into wider columns */
+.post-body .l-body-outset {
+  margin-left:  0;
+  margin-right: calc(-160px - var(--col-gap));
+}
+
+.post-body .l-page {
+  margin-left:  calc(-160px - var(--col-gap));
+  margin-right: calc(-160px - var(--col-gap));
+}
+
+/* ---- Appendix (citation block) ---- */
+
+.post-appendix {
+  grid-column:    text;
+  border-top:     1px solid var(--border-color);
+  margin-top:     3em;
+  padding-top:    1.5em;
+  font-size:      0.85em;
+  line-height:    1.7em;
+  color:          var(--meta-color);
+}
+
+.post-appendix h2 {
+  font-size:      0.7rem;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color:          var(--meta-color);
+  border-bottom:  none;
+  margin-top:     0;
+  margin-bottom:  0.75em;
+}
+
+.post-appendix pre {
+  font-size:  0.85em;
+  background: var(--code-bg);
+  border:     1px solid var(--border-color);
+}
+
+
+/* ---- Homepage layout ---- */
+
+.site-page {
+  max-width: calc(var(--page-width) + 2 * 80px);
+  margin:    0 auto;
+  padding:   0 80px;
+}
+
+.site-header {
+  padding:       3em 0 2em;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 2.5em;
+}
+
+.site-header h1 {
+  font-size:     2.5rem;
+  font-weight:   700;
+  margin:        0 0 0.2em 0;
+  color:         var(--heading-color);
+}
+
+.site-subtitle {
+  font-size:  1rem;
+  color:      var(--meta-color);
+  margin:     0 0 1.5em 0;
+  font-style: italic;
+}
+
+.site-description {
+  font-size:   1rem;
+  line-height: 1.7em;
+  color:       var(--text-color);
+}
+
+.site-description p { margin: 0.5em 0; }
+
+/* ---- TOC sidebar (sequence end-of-post) ---- */
+
+.sequence-toc-container {
+  grid-column:   text;
+  border-top:    1px solid var(--border-color);
+  margin-top:    3em;
+  padding-top:   1.5em;
+}
+
+/* ---- Sticky footer: push footer to bottom on short pages ---- */
+
+body {
+  display:        flex;
+  flex-direction: column;
+  min-height:     calc(100vh / var(--page-zoom, 1));
+}
+
+body > * { flex-shrink: 0; }
+
+footer.site-footer {
+  margin-top: auto;
+}
+
+/* ---- Footer ---- */
+
+footer.site-footer {
+  border-top: 1px solid var(--border-color);
+  padding:    1.5em 80px 2em;
+  font-size:  0.8rem;
+  color:      var(--meta-color);
+}
+
+.site-footer-inner {
+  max-width: calc(var(--text-width) + 2 * 80px);
+  margin:    0 auto;
+  display:   flex;
+  flex-direction: column;
+  align-items: center;
+  gap:       1em;
+}
+
+/* Inline subscribe row */
+.footer-subscribe-row {
+  display:     flex;
+  align-items: center;
+  gap:         0.5em;
+  flex-wrap:   wrap;
+}
+
+.footer-subscribe-label {
+  color:      var(--meta-color);
+  font-size:  0.8rem;
+  white-space: nowrap;
+}
+
+.footer-links {
+  display:         flex;
+  gap:             1.25em;
+  flex-wrap:       wrap;
+  justify-content: center;
+}
+
+.footer-links a {
+  color:         var(--meta-color);
+  border-bottom: none;
+}
+
+.footer-links a:hover {
+  color:         var(--link-color);
+  border-bottom: 1px solid var(--link-border);
+}
+
+.footer-subscribe-success {
+  color:     var(--meta-color);
+  font-size: 0.8rem;
+  margin:    0;
+}
+
+@media (max-width: 700px) {
+  footer.site-footer {
+    padding: 1.5em 1.5em 2em;
+  }
+}
+
+/* ---- Floating TOC sidebar ---- */
+
+/* Invisible kicker-column placeholder; one per header row above the article.
+   Occupies a grid cell so that nav.post-toc auto-places into the article row. */
+.toc-spacer {
+  grid-column: screen-start / kicker-end;
+}
+
+nav.post-toc {
+  grid-column:   screen-start / kicker-end;
+  grid-row:      auto / span 100;  /* auto-placed after spacers; spans through article + comments */
+  align-self:    start;
+  position:      sticky;
+  top:           5em;
+  max-height:    calc(100vh / var(--page-zoom, 1) - 6em);
+  overflow-y:    auto;
+  font-size:     0.82rem;
+  line-height:   1.6em;
+  color:         var(--meta-color);
+  padding-left:  1.5em;
+  padding-right: 1.5em;
+}
+
+nav.post-toc h3 {
+  font-size:      0.6rem;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color:          var(--meta-color);
+  margin:         0 0 0.6em 0;
+  border:         none;
+  padding:        0;
+}
+
+nav.post-toc a {
+  display:         block;
+  color:           var(--meta-color);
+  opacity:         0.7;
+  text-decoration: none;
+  border-bottom:   none;
+  padding:         0.15em 0;
+  transition:      color 0.15s ease, opacity 0.15s ease;
+}
+
+nav.post-toc a:hover {
+  color:   var(--link-color);
+  opacity: 1;
+}
+
+nav.post-toc a.toc-active {
+  color:       var(--link-color);
+  font-weight: 500;
+  opacity:     1;
+}
+
+nav.post-toc .toc-h2 {
+  margin-top: 0.3em;
+}
+
+nav.post-toc .toc-h3 {
+  padding-left: 0.75em;
+  font-size:    0.78rem;
+}
+
+nav.post-toc .toc-h4 {
+  padding-left: 1.5em;
+  font-size:    0.75rem;
+}
+
+/* ---- Section numbers (front matter `number_sections: true`) ---- */
+
+.post-body .section-number {
+  color:        var(--meta-color);
+  font-weight:  400;
+  margin-right: 0.35em;
+  font-variant-numeric: tabular-nums;
+}
+
+nav.post-toc a:has(> .toc-number) {
+  display:      flex;          /* wrapped titles hang-indent past the number */
+}
+
+nav.post-toc .toc-number {
+  flex:         none;
+  min-width:    1.6em;
+  font-variant-numeric: tabular-nums;
+}
+
+nav.post-toc .toc-h3 .toc-number {
+  min-width:    2em;
+}
+
+/* ---- Sequence landing page ---- */
+
+.seq-landing {
+  max-width:  var(--text-width);
+  margin:     4em auto 0;
+}
+
+.seq-landing-title {
+  font-size:   2.25rem;
+  font-weight: 700;
+  margin:      0 0 0.3em 0;
+  color:       var(--heading-color);
+}
+
+.seq-landing-date {
+  margin-bottom: 0.5em;
+}
+
+.seq-landing-posts {
+  display:        flex;
+  flex-direction: column;
+  margin-top:     0.75em;
+}
+
+.seq-landing-posts .post-link {
+  padding:     0.75em 0;
+  border-top:  1px solid var(--border-color);
+}
+
+.seq-landing-posts .post-link-title {
+  font-size:   1.1rem;
+  font-weight: 600;
+  color:       var(--heading-color);
+  line-height: 1.3em;
+}
+
+.seq-landing-posts .post-link:hover .post-link-title {
+  color: var(--link-color);
+}
+
+.seq-landing-posts .post-link-author {
+  font-size:  0.75rem;
+  color:      var(--meta-color);
+  margin-top: 0.05em;
+}
+
+.seq-landing-posts .post-link-author a,
+.seq-landing-posts .post-link-author a:visited {
+  color:              var(--meta-color);
+  border-bottom:      none;
+}
+
+.seq-landing-posts .post-link-author a:hover {
+  color:              var(--meta-color);
+  border-bottom:      none;
+  border-bottom-color: transparent;
+}
+
+/* An author with no listed affiliation keeps an empty, row-height cell so the
+   name and affiliation columns stay aligned (no placeholder dash). */
+.byline-value--empty { min-height: 1.4em; }
+@media (max-width: 1023px) {
+  .byline-value--empty { display: none; }
+}
+
+/* Roadmap box at the end of an introduction (posts/*: <div class="post-roadmap">) */
+.post-body .post-roadmap {
+  margin: 1.5em 0 2em;
+  padding: 1em 1.4em 1em 1.2em;
+  background: var(--code-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+.post-body .post-roadmap ul { margin: 0; padding-left: 1.2em; }
+.post-body .post-roadmap li { margin: 0 0 0.55em; }
+.post-body .post-roadmap li:last-child { margin-bottom: 0; }
+.post-body .post-roadmap li p { margin: 0; }
+.post-body .post-roadmap .post-roadmap-title {
+  margin: 0 0 0.6em;
+  text-align: center;
+  font-size: 1.25em;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+.post-body .post-roadmap .roadmap-num {
+  margin-right: 0.45em;
+  font-weight: 600;   /* part of the link: same colour, so it reads as clickable */
+}
+
+/* TL;DR box at the top of a section (posts/*: <div class="post-tldr">) */
+.post-body .post-tldr {
+  margin: 1.2em 0 1.8em;
+  padding: 0.95em 1.35em 1.05em;
+  background: color-mix(in srgb, var(--accent-color) 5%, var(--bg-color));
+  border: 1px solid color-mix(in srgb, var(--accent-color) 22%, transparent);
+  border-radius: 12px;
+}
+.post-body .post-tldr p { margin: 0; font-style: italic; }
+.post-body .post-tldr .post-tldr-label { font-style: normal; }
+.post-body .post-tldr .post-tldr-label {
+  margin: 0 0 0.4em;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+}
+
+/* A key question set apart in the prose (posts/*: <p class="post-question">) */
+.post-body p.post-question {
+  margin: 1.4em 0 1.5em;
+  text-align: center;
+  font-size: 1.2em;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--heading-color);
+}
