@@ -24,6 +24,7 @@
 
     var hideTimer = 0;
     var current = null;
+    var far = false;   // note opened away from its marker (below a figure): give the pointer longer to reach it
 
     function contentFor(ref) {
       var id = (ref.getAttribute("href") || "").replace(/^#/, "");
@@ -57,19 +58,27 @@
       var text = box(article);
       var r = box(ref);
       var vw = html.clientWidth / z;
-      var room = vw - text.right - 16;
+      // A marker inside a wide figure (e.g. in its caption) has that figure
+      // beside it in the margin, so the note starts past the figure's right edge.
+      var host = ref.closest(".l-body-outset, .l-page, .l-screen");
+      var hostBox = host && box(host);
+      var noteL = text.right + 32;
+      if (hostBox && hostBox.right + 16 > noteL) noteL = hostBox.right + 16;
+      var room = vw - noteL - 16;
+      far = false;
       note.classList.remove("fn-margin--pop");
-      if (room >= 180) {
-        var w = Math.min(300, room - 32);
+      if (room >= 148) {
+        var w = Math.min(300, room);
         note.style.width = w + "px";
-        note.style.left = (text.right + 32) + "px";
+        note.style.left = noteL + "px";
         var top = r.top - 3;
         note.style.top = top + "px";
         // A wide figure (l-body-outset / l-page) can reach into the margin: if the
         // note would run into one, lift it so it ends just above the figure.
         var h = note.offsetHeight;
-        var noteL = text.right + 32, noteR = noteL + w;
+        var noteR = noteL + w;
         article.querySelectorAll(".l-body-outset, .l-page, .l-screen").forEach(function (fig) {
+          if (fig === host) return;
           var f = box(fig);
           if (f.right <= noteL || f.left >= noteR) return;      // not in the margin column
           if (f.bottom <= top || f.top >= top + h) return;      // no vertical overlap
@@ -83,6 +92,12 @@
         note.style.width = pw + "px";
         note.style.left = left + "px";
         var ptop = r.bottom + 8, ph = note.offsetHeight;
+        if (host) {
+          // no room beside the figure: open just below it, not over its caption
+          note.style.top = (hostBox.bottom + 8) + "px";
+          far = true;
+          return;
+        }
         // flip above the marker if the popover would cover a figure below it
         var hit = Array.prototype.some.call(article.querySelectorAll(".rv-figure, .l-body-outset, .l-page, .l-screen"), function (fig) {
           var f = box(fig);
@@ -106,7 +121,7 @@
     }
     function hideSoon() {
       clearTimeout(hideTimer);
-      hideTimer = setTimeout(function () { note.hidden = true; current = null; }, 250);
+      hideTimer = setTimeout(function () { note.hidden = true; current = null; }, far ? 600 : 250);
     }
 
     refs.forEach(function (ref) {
