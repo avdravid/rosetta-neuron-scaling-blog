@@ -332,59 +332,60 @@ For this blog post, I’d like to thank my co-authors Yasaman Bahri, Alyosha Efr
 13. Cagnetta et al. (2026). [Deriving Neural Scaling Laws from the Statistics of Natural Language](https://arxiv.org/abs/2602.07488).
 14. Bahri et al. (2024). [Explaining Neural Scaling Laws](https://arxiv.org/abs/2102.06701).
 15. Liu et al. (2025). [Superposition Yields Robust Neural Scaling](https://arxiv.org/abs/2505.10465).
-16. Bahri et al. (2020). [Statistical Mechanics of Deep Learning](https://www.annualreviews.org/content/journals/10.1146/annurev-conmatphys-031119-050745).
-17. Olah et al. (2020). [Zoom In: An Introduction to Circuits](https://distill.pub/2020/circuits/zoom-in/).
-18. Bricken et al. (2023b). [Towards Monosemanticity: Decomposing Language Models With Dictionary Learning](https://transformer-circuits.pub/2023/monosemantic-features).
-19. Cunningham et al. (2023). [Sparse Autoencoders Find Highly Interpretable Features in Language Models](https://arxiv.org/abs/2309.08600).
-20. Olshausen & Field (1997). [Sparse Coding with an Overcomplete Basis Set: A Strategy Employed by V1?](https://www.sciencedirect.com/science/article/pii/S0042698997001697).
-21. Elhage et al. (2021). [A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/index.html).
-22. Sharma & Kaplan (2020). [A Neural Scaling Law from the Dimension of the Data Manifold](https://arxiv.org/abs/2004.10802).
-23. Dravid et al. (2024). [Interpreting the Weight Space of Customized Diffusion Models](https://arxiv.org/abs/2406.09413).
-24. Jiang\*, Dravid\* et al. (2025). [Vision Transformers Don’t Need Trained Registers](https://arxiv.org/abs/2506.08010).
-25. Liu et al. (2026). [What Do Language Models Learn and When? The Implicit Curriculum Hypothesis](https://arxiv.org/abs/2604.08510).
-26. Elhage et al. (2022). [Toy Models of Superposition](https://transformer-circuits.pub/2022/toy_model/index.html).
-27. Gurnee et al. (2024). [Universal Neurons in GPT2 Language Models](https://arxiv.org/abs/2401.12181).
-28. Kriegeskorte et al. (2008). [Representational Similarity Analysis – Connecting the Branches of Systems Neuroscience](https://doi.org/10.3389/neuro.06.004.2008).
-29. Dekel et al. (2015). [Best-Buddies Similarity for Robust Template Matching](https://openaccess.thecvf.com/content_cvpr_2015/html/Dekel_Best-Buddies_Similarity_for_2015_CVPR_paper.html).
-30. Gao et al. (2020). [The Pile: An 800GB Dataset of Diverse Text for Language Modeling](https://arxiv.org/abs/2101.00027).
-31. Radovanović et al. (2010). [Hubs in Space: Popular Nearest Neighbors in High-Dimensional Data](https://jmlr.org/papers/v11/radovanovic10a.html).
-32. Bricken et al. (2023a). [Emergence of Sparse Representations from Noise](https://proceedings.mlr.press/v202/bricken23a.html).
-33. Cammarata (2026). [Neural Networks Are Already Clean](https://already-clean.goodfire.com/).
-34. Jacot et al. (2018). [Neural Tangent Kernel: Convergence and Generalization in Neural Networks](https://arxiv.org/abs/1806.07572).
-35. Saxe et al. (2014). [Exact Solutions to the Nonlinear Dynamics of Learning in Deep Linear Neural Networks](https://arxiv.org/abs/1312.6120).
-36. Saxe et al. (2019). [A Mathematical Theory of Semantic Development in Deep Neural Networks](https://doi.org/10.1073/pnas.1820226116).
-37. Gurnee et al. (2023). [Finding Neurons in a Haystack: Case Studies with Sparse Probing](https://arxiv.org/abs/2305.01610).
-38. Field (1987). [Relations Between the Statistics of Natural Images and the Response Properties of Cortical Cells](https://doi.org/10.1364/JOSAA.4.002379).
-39. Olshausen & Field (1996). [Emergence of Simple-Cell Receptive Field Properties by Learning a Sparse Code for Natural Images](https://doi.org/10.1038/381607a0).
-40. Bell & Sejnowski (1997). [The “Independent Components” of Natural Scenes Are Edge Filters](<https://doi.org/10.1016/S0042-6989(97)00121-1>).
-41. Wainwright & Simoncelli (1999). [Scale Mixtures of Gaussians and the Statistics of Natural Images](https://papers.nips.cc/paper_files/paper/1999/hash/6a5dfac4be1502501489fc0f5a24b667-Abstract.html).
-42. Prieto et al. (2026). [From Data Statistics to Feature Geometry: How Correlations Shape Superposition](https://arxiv.org/abs/2603.09972).
-43. Avrahamy et al. (2026). [Disentangling MLP Neuron Weights in Vocabulary Space](https://arxiv.org/abs/2604.06005).
-44. nostalgebraist (2020). [Interpreting GPT: The Logit Lens](https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens).
-45. Gao (2026). [Neural Networks Are Not Already Clean](https://www.lesswrong.com/posts/Dkh7pXKjoNWkkxQDz/neural-networks-are-not-already-clean).
-46. Zeiler & Fergus (2014). [Visualizing and Understanding Convolutional Networks](https://arxiv.org/abs/1311.2901).
-47. Goh et al. (2021). [Multimodal Neurons in Artificial Neural Networks](https://distill.pub/2021/multimodal-neurons/).
-48. Geva et al. (2022). [Transformer Feed-Forward Layers Build Predictions by Promoting Concepts in the Vocabulary Space](https://arxiv.org/abs/2203.14680).
-49. Arora et al. (2026). [Language Model Circuits Are Sparse in the Neuron Basis](https://arxiv.org/abs/2601.22594).
-50. Tigges et al. (2026). [Neurons as an Interpretable Basis](https://www.goodfire.com/research/neurons-as-an-interpretable-basis).
-51. Shone & Dunlap (2026). [Returning to the Neuron Basis for Interpretability, Part 1: Answering Three Objections](https://alignment.anthropic.com/2026/neuron-basis-theory/).
-52. Bills et al. (2023). [Language Models Can Explain Neurons in Language Models](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html).
-53. Raghu et al. (2017). [SVCCA: Singular Vector Canonical Correlation Analysis for Deep Learning Dynamics and Interpretability](https://arxiv.org/abs/1706.05806).
-54. Morcos et al. (2018). [Insights on Representational Similarity in Neural Networks with Canonical Correlation](https://arxiv.org/abs/1806.05759).
-55. Kornblith et al. (2019). [Similarity of Neural Network Representations Revisited](https://arxiv.org/abs/1905.00414).
-56. Bansal et al. (2021). [Revisiting Model Stitching to Compare Neural Representations](https://arxiv.org/abs/2106.07682).
-57. Lenc & Vedaldi (2015). [Understanding Image Representations by Measuring Their Equivariance and Equivalence](https://arxiv.org/abs/1411.5908).
-58. Li et al. (2015). [Convergent Learning: Do Different Neural Networks Learn the Same Representations?](https://arxiv.org/abs/1511.07543).
-59. Haxby et al. (2011). [A Common, High-Dimensional Model of the Representational Space in Human Ventral Temporal Cortex](https://doi.org/10.1016/j.neuron.2011.08.026).
-60. Hasson et al. (2004). [Intersubject Synchronization of Cortical Activity During Natural Vision](https://doi.org/10.1126/science.1089506).
-61. Williams et al. (2021). [Generalized Shape Metrics on Neural Representations](https://arxiv.org/abs/2110.14739).
-62. Canatar et al. (2023). [A Spectral Theory of Neural Prediction and Alignment](https://arxiv.org/abs/2309.12821).
-63. Gröger et al. (2026). [Revisiting the Platonic Representation Hypothesis: An Aristotelian View](https://arxiv.org/abs/2602.14486).
-64. You et al. (2026). [What Converges in the Platonic Representation Hypothesis? Structure over Geometry](https://arxiv.org/abs/2609.27252).
-65. Koepke et al. (2026). [Back into Plato’s Cave: Examining Cross-modal Representational Convergence at Scale](https://arxiv.org/abs/2604.18572).
-66. Doshi et al. (2026). [A Theory of Platonic Representations in Language Models](https://arxiv.org/abs/2610.07168).
-67. Simon et al. (2026). [There Will Be a Scientific Theory of Deep Learning](https://arxiv.org/abs/2604.21691).
-68. Hernandez et al. (2022). [Scaling Laws and Interpretability of Learning from Repeated Data](https://arxiv.org/abs/2205.10487).
+16. Lindsey et al. (2025). [On the Biology of a Large Language Model](https://transformer-circuits.pub/2025/attribution-graphs/biology.html).
+17. Simon et al. (2026). [There Will Be a Scientific Theory of Deep Learning](https://arxiv.org/abs/2604.21691).
+18. Bahri et al. (2020). [Statistical Mechanics of Deep Learning](https://www.annualreviews.org/content/journals/10.1146/annurev-conmatphys-031119-050745).
+19. Olah et al. (2020). [Zoom In: An Introduction to Circuits](https://distill.pub/2020/circuits/zoom-in/).
+20. Bricken et al. (2023b). [Towards Monosemanticity: Decomposing Language Models With Dictionary Learning](https://transformer-circuits.pub/2023/monosemantic-features).
+21. Cunningham et al. (2023). [Sparse Autoencoders Find Highly Interpretable Features in Language Models](https://arxiv.org/abs/2309.08600).
+22. Olshausen & Field (1997). [Sparse Coding with an Overcomplete Basis Set: A Strategy Employed by V1?](https://www.sciencedirect.com/science/article/pii/S0042698997001697).
+23. Elhage et al. (2021). [A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/index.html).
+24. Sharma & Kaplan (2020). [A Neural Scaling Law from the Dimension of the Data Manifold](https://arxiv.org/abs/2004.10802).
+25. Dravid et al. (2024). [Interpreting the Weight Space of Customized Diffusion Models](https://arxiv.org/abs/2406.09413).
+26. Jiang\*, Dravid\* et al. (2025). [Vision Transformers Don’t Need Trained Registers](https://arxiv.org/abs/2506.08010).
+27. Liu et al. (2026). [What Do Language Models Learn and When? The Implicit Curriculum Hypothesis](https://arxiv.org/abs/2604.08510).
+28. Elhage et al. (2022). [Toy Models of Superposition](https://transformer-circuits.pub/2022/toy_model/index.html).
+29. Gurnee et al. (2024). [Universal Neurons in GPT2 Language Models](https://arxiv.org/abs/2401.12181).
+30. Kriegeskorte et al. (2008). [Representational Similarity Analysis – Connecting the Branches of Systems Neuroscience](https://doi.org/10.3389/neuro.06.004.2008).
+31. Dekel et al. (2015). [Best-Buddies Similarity for Robust Template Matching](https://openaccess.thecvf.com/content_cvpr_2015/html/Dekel_Best-Buddies_Similarity_for_2015_CVPR_paper.html).
+32. Gao et al. (2020). [The Pile: An 800GB Dataset of Diverse Text for Language Modeling](https://arxiv.org/abs/2101.00027).
+33. Radovanović et al. (2010). [Hubs in Space: Popular Nearest Neighbors in High-Dimensional Data](https://jmlr.org/papers/v11/radovanovic10a.html).
+34. Bricken et al. (2023a). [Emergence of Sparse Representations from Noise](https://proceedings.mlr.press/v202/bricken23a.html).
+35. Cammarata (2026). [Neural Networks Are Already Clean](https://already-clean.goodfire.com/).
+36. Jacot et al. (2018). [Neural Tangent Kernel: Convergence and Generalization in Neural Networks](https://arxiv.org/abs/1806.07572).
+37. Saxe et al. (2014). [Exact Solutions to the Nonlinear Dynamics of Learning in Deep Linear Neural Networks](https://arxiv.org/abs/1312.6120).
+38. Saxe et al. (2019). [A Mathematical Theory of Semantic Development in Deep Neural Networks](https://doi.org/10.1073/pnas.1820226116).
+39. Gurnee et al. (2023). [Finding Neurons in a Haystack: Case Studies with Sparse Probing](https://arxiv.org/abs/2305.01610).
+40. Field (1987). [Relations Between the Statistics of Natural Images and the Response Properties of Cortical Cells](https://doi.org/10.1364/JOSAA.4.002379).
+41. Olshausen & Field (1996). [Emergence of Simple-Cell Receptive Field Properties by Learning a Sparse Code for Natural Images](https://doi.org/10.1038/381607a0).
+42. Bell & Sejnowski (1997). [The “Independent Components” of Natural Scenes Are Edge Filters](<https://doi.org/10.1016/S0042-6989(97)00121-1>).
+43. Wainwright & Simoncelli (1999). [Scale Mixtures of Gaussians and the Statistics of Natural Images](https://papers.nips.cc/paper_files/paper/1999/hash/6a5dfac4be1502501489fc0f5a24b667-Abstract.html).
+44. Prieto et al. (2026). [From Data Statistics to Feature Geometry: How Correlations Shape Superposition](https://arxiv.org/abs/2603.09972).
+45. Avrahamy et al. (2026). [Disentangling MLP Neuron Weights in Vocabulary Space](https://arxiv.org/abs/2604.06005).
+46. nostalgebraist (2020). [Interpreting GPT: The Logit Lens](https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens).
+47. Gao (2026). [Neural Networks Are Not Already Clean](https://www.lesswrong.com/posts/Dkh7pXKjoNWkkxQDz/neural-networks-are-not-already-clean).
+48. Zeiler & Fergus (2014). [Visualizing and Understanding Convolutional Networks](https://arxiv.org/abs/1311.2901).
+49. Goh et al. (2021). [Multimodal Neurons in Artificial Neural Networks](https://distill.pub/2021/multimodal-neurons/).
+50. Geva et al. (2022). [Transformer Feed-Forward Layers Build Predictions by Promoting Concepts in the Vocabulary Space](https://arxiv.org/abs/2203.14680).
+51. Arora et al. (2026). [Language Model Circuits Are Sparse in the Neuron Basis](https://arxiv.org/abs/2601.22594).
+52. Tigges et al. (2026). [Neurons as an Interpretable Basis](https://www.goodfire.com/research/neurons-as-an-interpretable-basis).
+53. Shone & Dunlap (2026). [Returning to the Neuron Basis for Interpretability, Part 1: Answering Three Objections](https://alignment.anthropic.com/2026/neuron-basis-theory/).
+54. Bills et al. (2023). [Language Models Can Explain Neurons in Language Models](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html).
+55. Raghu et al. (2017). [SVCCA: Singular Vector Canonical Correlation Analysis for Deep Learning Dynamics and Interpretability](https://arxiv.org/abs/1706.05806).
+56. Morcos et al. (2018). [Insights on Representational Similarity in Neural Networks with Canonical Correlation](https://arxiv.org/abs/1806.05759).
+57. Kornblith et al. (2019). [Similarity of Neural Network Representations Revisited](https://arxiv.org/abs/1905.00414).
+58. Bansal et al. (2021). [Revisiting Model Stitching to Compare Neural Representations](https://arxiv.org/abs/2106.07682).
+59. Lenc & Vedaldi (2015). [Understanding Image Representations by Measuring Their Equivariance and Equivalence](https://arxiv.org/abs/1411.5908).
+60. Li et al. (2015). [Convergent Learning: Do Different Neural Networks Learn the Same Representations?](https://arxiv.org/abs/1511.07543).
+61. Haxby et al. (2011). [A Common, High-Dimensional Model of the Representational Space in Human Ventral Temporal Cortex](https://doi.org/10.1016/j.neuron.2011.08.026).
+62. Hasson et al. (2004). [Intersubject Synchronization of Cortical Activity During Natural Vision](https://doi.org/10.1126/science.1089506).
+63. Williams et al. (2021). [Generalized Shape Metrics on Neural Representations](https://arxiv.org/abs/2110.14739).
+64. Canatar et al. (2023). [A Spectral Theory of Neural Prediction and Alignment](https://arxiv.org/abs/2309.12821).
+65. Gröger et al. (2026). [Revisiting the Platonic Representation Hypothesis: An Aristotelian View](https://arxiv.org/abs/2602.14486).
+66. You et al. (2026). [What Converges in the Platonic Representation Hypothesis? Structure over Geometry](https://arxiv.org/abs/2609.27252).
+67. Koepke et al. (2026). [Back into Plato’s Cave: Examining Cross-modal Representational Convergence at Scale](https://arxiv.org/abs/2604.18572).
+68. Doshi et al. (2026). [A Theory of Platonic Representations in Language Models](https://arxiv.org/abs/2610.07168).
+69. Hernandez et al. (2022). [Scaling Laws and Interpretability of Learning from Repeated Data](https://arxiv.org/abs/2205.10487).
 
 ## Citation
 
@@ -409,12 +410,12 @@ url={https://openreview.net/forum?id=DSJ3gXMTGb}
 [^localist]: These findings relate to a longstanding debate in neuroscience regarding localist versus distributed accounts of neural representation.
 
 [^analogies]: For more discussion on these analogies to scientific disciplines, check out:\
-    [physicsoflearning.org](https://www.physicsoflearning.org/)\
-    [*On the Biology of a Large Language Model*](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)\
-    [*There Will Be a Scientific Theory of Deep Learning*](https://arxiv.org/pdf/2604.21691)\
-    [learningmechanics.pub/about](https://learningmechanics.pub/about/)\
-    [*Statistical Mechanics of Deep Learning*](https://www.annualreviews.org/content/journals/10.1146/annurev-conmatphys-031119-050745) ([Bahri et al., 2020](https://www.annualreviews.org/content/journals/10.1146/annurev-conmatphys-031119-050745))\
-    [*Zoom In: An Introduction to Circuits*](https://distill.pub/2020/circuits/zoom-in/) ([Olah et al., 2020](https://distill.pub/2020/circuits/zoom-in/))
+    [physicsoflearning.org](https://www.physicsoflearning.org/),\
+    [*On the Biology of a Large Language Model*](https://transformer-circuits.pub/2025/attribution-graphs/biology.html) ([Lindsey et al., 2025](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)),\
+    [*There Will Be a Scientific Theory of Deep Learning*](https://arxiv.org/pdf/2604.21691) ([Simon et al., 2026](https://arxiv.org/abs/2604.21691)),\
+    [learningmechanics.pub/about](https://learningmechanics.pub/about/),\
+    [*Statistical Mechanics of Deep Learning*](https://www.annualreviews.org/content/journals/10.1146/annurev-conmatphys-031119-050745) ([Bahri et al., 2020](https://www.annualreviews.org/content/journals/10.1146/annurev-conmatphys-031119-050745)),\
+    [*Zoom In: An Introduction to Circuits*](https://distill.pub/2020/circuits/zoom-in/) ([Olah et al., 2020](https://distill.pub/2020/circuits/zoom-in/)).
 
 [^sparsecoding]: This approach draws on a much older tradition of sparse coding in neuroscience: e.g., [Olshausen & Field, 1997](https://www.sciencedirect.com/science/article/pii/S0042698997001697).
 
