@@ -413,8 +413,8 @@ url={https://openreview.net/forum?id=DSJ3gXMTGb}
     [transformer-circuits.pub/2025/attribution-graphs/biology.html](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)\
     [arxiv.org/pdf/2604.21691](https://arxiv.org/pdf/2604.21691)\
     [learningmechanics.pub/about](https://learningmechanics.pub/about/)\
-    [annualreviews.org/content/journals/10.1146/annurev-conmatphys-031119-050745](https://www.annualreviews.org/content/journals/10.1146/annurev-conmatphys-031119-050745) ([Bahri et al., 2020](https://www.annualreviews.org/content/journals/10.1146/annurev-conmatphys-031119-050745))\
-    [distill.pub/2020/circuits/zoom-in](https://distill.pub/2020/circuits/zoom-in/) ([Olah et al., 2020](https://distill.pub/2020/circuits/zoom-in/))
+    [*Statistical Mechanics of Deep Learning*](https://www.annualreviews.org/content/journals/10.1146/annurev-conmatphys-031119-050745) ([Bahri et al., 2020](https://www.annualreviews.org/content/journals/10.1146/annurev-conmatphys-031119-050745))\
+    [*Zoom In: An Introduction to Circuits*](https://distill.pub/2020/circuits/zoom-in/) ([Olah et al., 2020](https://distill.pub/2020/circuits/zoom-in/))
 
 [^sparsecoding]: This approach draws on a much older tradition of sparse coding in neuroscience: e.g., [Olshausen & Field, 1997](https://www.sciencedirect.com/science/article/pii/S0042698997001697).
 
