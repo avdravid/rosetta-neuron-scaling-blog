@@ -155,6 +155,7 @@ export default async function mount(stage, ctx) {
   const tFracLab = mk("hp-lab");
   const tNameA = mk("hp-name");
   const tNameB = mk("hp-name");
+  const tHint = mk("hp-hint");
   tCountLab.textContent = "Rosetta Neurons";
   // faint trend arrows: the count grows with scale, the share shrinks
   const withArrow = (el, glyph) => {
@@ -406,7 +407,7 @@ export default async function mount(stage, ctx) {
     let H, cy, Rx, Ry, gap, cxL, cxR, top;
     const pad = 6;
     if (!mobile) {
-      const head = 86;                                        // count + share, side by side above the clouds
+      const head = 108;                                       // count + share, side by side above the clouds
       H = Math.round(Math.max(340, Math.min(430, W * 0.42))) + head;
       top = 14 + head;
       const bottom = H - 36;
@@ -416,7 +417,7 @@ export default async function mount(stage, ctx) {
       gap = Math.min(340, W - 4 * Rx - 2 * pad);
       cy = (top + bottom) / 2;
     } else {
-      top = 80;
+      top = 100;
       gap = Math.max(26, Math.round(W * 0.08));
       Rx = (W - gap - 2 * pad) / 4;
       Ry = Math.min(Rx * 1.45, 140);
@@ -899,12 +900,18 @@ export default async function mount(stage, ctx) {
       set(tCountLab, W / 2 - dx, 72, "middle");
       set(tFrac, W / 2 + dx, 46, "middle");
       set(tFracLab, W / 2 + dx, 72, "middle");
+      set(tHint, W / 2, 104, "middle");
     } else {
       set(tCount, 2, 34, "start");
       set(tCountLab, 2, 56, "start");
       set(tFrac, W - 2, 34, "end");
       set(tFracLab, W - 2, 56, "end");
+      set(tHint, W / 2, 86, "middle");
     }
+    // pointer devices hover; touch screens tap
+    tHint.textContent = window.matchMedia("(hover: hover)").matches
+      ? "Hover over the blue dots to explore them"
+      : "Tap the blue dots to explore them";
     tFracLab.setAttribute("class", "hp-lab");
     set(tNameA, cxL, H - 10, "middle");
     set(tNameB, cxR, H - 10, "middle");

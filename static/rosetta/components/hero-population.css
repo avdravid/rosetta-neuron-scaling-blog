@@ -33,6 +33,14 @@
   font-weight: var(--viz-w-light, 300);
   fill: var(--viz-ink-2, #525252);
 }
+.hp .hp-hint {
+  font-size: 14px;
+  font-style: italic;
+  font-weight: var(--viz-w-light, 300);
+  fill: var(--viz-ink-2, #525252);
+  fill-opacity: 0.75;
+}
+.hp .hp-ov.is-mobile .hp-hint { font-size: 13px; }
 .hp .hp-ros-lab { fill: var(--viz-rosetta-text, #155dfc); font-weight: var(--viz-w-regular, 400); }
 .hp .hp-name {
   font-size: 18px;
